@@ -1,0 +1,136 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+
+const title = 'Checkout | Toko-On Bandung';
+const description = 'Complete your purchase at Toko-On';
+---
+
+<MainLayout {title} {description}>
+  <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+    <h1 class="mb-12 text-4xl font-bold text-white">Checkout</h1>
+
+    <div class="grid grid-cols-1 gap-8 lg:grid-cols-3">
+      <!-- Cart Items -->
+      <div class="lg:col-span-2">
+        <div class="card mb-8">
+          <h2 class="mb-6 text-2xl font-bold text-white">Order Summary</h2>
+          <div class="space-y-4 border-b border-dark-secondary pb-6">
+            <div class="flex items-center justify-between rounded-lg bg-dark-bg p-4">
+              <div>
+                <p class="font-semibold text-white">Product Name</p>
+                <p class="text-sm text-gray-400">Size: M | Color: Black | Qty: 1</p>
+              </div>
+              <p class="text-lg font-bold text-indigo-400">$99.99</p>
+            </div>
+          </div>
+          <div class="pt-4 text-sm text-gray-400">
+            <p>Your cart is empty. Add items to continue.</p>
+          </div>
+        </div>
+
+        <!-- Shipping Form -->
+        <div class="card">
+          <h2 class="mb-6 text-2xl font-bold text-white">Shipping Information</h2>
+          <form class="space-y-4">
+            <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+              <div>
+                <label for="firstName" class="mb-2 block text-sm font-medium text-gray-300">
+                  First Name
+                </label>
+                <input type="text" id="firstName" class="input w-full" />
+              </div>
+              <div>
+                <label for="lastName" class="mb-2 block text-sm font-medium text-gray-300">
+                  Last Name
+                </label>
+                <input type="text" id="lastName" class="input w-full" />
+              </div>
+            </div>
+
+            <div>
+              <label for="email" class="mb-2 block text-sm font-medium text-gray-300">
+                Email Address
+              </label>
+              <input type="email" id="email" class="input w-full" />
+            </div>
+
+            <div>
+              <label for="address" class="mb-2 block text-sm font-medium text-gray-300">
+                Street Address
+              </label>
+              <input type="text" id="address" class="input w-full" />
+            </div>
+
+            <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
+              <div>
+                <label for="city" class="mb-2 block text-sm font-medium text-gray-300">
+                  City
+                </label>
+                <input type="text" id="city" class="input w-full" />
+              </div>
+              <div>
+                <label for="state" class="mb-2 block text-sm font-medium text-gray-300">
+                  State/Province
+                </label>
+                <input type="text" id="state" class="input w-full" />
+              </div>
+              <div>
+                <label for="zip" class="mb-2 block text-sm font-medium text-gray-300">
+                  Postal Code
+                </label>
+                <input type="text" id="zip" class="input w-full" />
+              </div>
+            </div>
+
+            <div>
+              <label for="phone" class="mb-2 block text-sm font-medium text-gray-300">
+                Phone Number
+              </label>
+              <input type="tel" id="phone" class="input w-full" />
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Order Total -->
+      <div class="h-fit">
+        <div class="card space-y-6">
+          <div>
+            <h2 class="mb-6 text-2xl font-bold text-white">Order Total</h2>
+          </div>
+
+          <div class="space-y-3 border-b border-dark-secondary pb-6 text-sm">
+            <div class="flex justify-between text-gray-400">
+              <span>Subtotal</span>
+              <span>$0.00</span>
+            </div>
+            <div class="flex justify-between text-gray-400">
+              <span>Shipping</span>
+              <span>$0.00</span>
+            </div>
+            <div class="flex justify-between text-gray-400">
+              <span>Tax</span>
+              <span>$0.00</span>
+            </div>
+          </div>
+
+          <div class="flex justify-between text-xl font-bold text-white">
+            <span>Total</span>
+            <span class="text-indigo-400">$0.00</span>
+          </div>
+
+          <button class="btn-primary w-full justify-center">
+            Proceed to Payment
+          </button>
+
+          <a
+            href="/"
+            class="btn-secondary w-full justify-center"
+          >
+            Continue Shopping
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</MainLayout>

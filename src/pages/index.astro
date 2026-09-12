@@ -1,0 +1,110 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+
+const title = 'Home | Toko-On Bandung';
+const description = 'Welcome to Toko-On Bandung - Your premier destination for elegant products';
+---
+
+<MainLayout {title} {description}>
+  <section class="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+    <!-- Hero Section -->
+    <div class="grid grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-8">
+      <div class="flex flex-col justify-center gap-6">
+        <h1 class="text-4xl font-bold text-white sm:text-5xl lg:text-6xl">
+          Welcome to Toko-On
+        </h1>
+        <p class="text-lg text-gray-400">
+          Discover our curated collection of elegant, high-quality products from Bandung. Experience
+          premium craftsmanship and style in every item.
+        </p>
+        <div class="flex flex-col gap-4 sm:flex-row">
+          <a href="/#products" class="btn-primary">
+            Explore Products
+          </a>
+          <a href="/about" class="btn-secondary">
+            Learn More
+          </a>
+        </div>
+      </div>
+
+      <!-- Hero Image Placeholder -->
+      <div class="flex items-center justify-center">
+        <div class="h-96 w-full rounded-2xl border-2 border-dashed border-dark-secondary bg-dark-primary">
+          <div class="flex h-full items-center justify-center text-gray-500">
+            <span>Hero Image</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Features Section -->
+    <section id="features" class="mt-20 border-t border-dark-secondary pt-20">
+      <h2 class="mb-12 text-center text-3xl font-bold text-white sm:text-4xl">
+        Why Choose Toko-On?
+      </h2>
+      <div class="grid grid-cols-1 gap-8 md:grid-cols-3">
+        <div class="card">
+          <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-indigo-500/20">
+            <svg class="h-6 w-6 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+            </svg>
+          </div>
+          <h3 class="mb-2 text-lg font-semibold text-white">Fast Shipping</h3>
+          <p class="text-sm text-gray-400">
+            Quick and reliable delivery to your doorstep within 2-5 business days.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-purple-500/20">
+            <svg class="h-6 w-6 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+          </div>
+          <h3 class="mb-2 text-lg font-semibold text-white">Quality Assured</h3>
+          <p class="text-sm text-gray-400">
+            Every product is carefully selected and tested for premium quality.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-pink-500/20">
+            <svg class="h-6 w-6 text-pink-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z"></path>
+            </svg>
+          </div>
+          <h3 class="mb-2 text-lg font-semibold text-white">24/7 Support</h3>
+          <p class="text-sm text-gray-400">
+            Dedicated customer support available round the clock for your convenience.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Products Preview Section -->
+    <section id="products" class="mt-20 border-t border-dark-secondary pt-20">
+      <h2 class="mb-12 text-center text-3xl font-bold text-white sm:text-4xl">
+        Featured Products
+      </h2>
+      <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {[1, 2, 3].map((item) => (
+          <div class="card group overflow-hidden">
+            <div class="mb-4 aspect-square w-full rounded-lg border border-dark-secondary bg-dark-bg group-hover:border-indigo-400/50">
+              <div class="flex h-full items-center justify-center text-gray-500">
+                <span>Product Image</span>
+              </div>
+            </div>
+            <h3 class="mb-2 text-lg font-semibold text-white">Product {item}</h3>
+            <p class="mb-4 text-sm text-gray-400">High-quality product description goes here</p>
+            <div class="flex items-center justify-between">
+              <span class="text-xl font-bold text-indigo-400">$99.99</span>
+              <a href={`/product/product-${item}`} class="rounded-lg bg-indigo-500/20 px-4 py-2 text-sm font-medium text-indigo-400 hover:bg-indigo-500/30">
+                View Details
+              </a>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  </section>
+</MainLayout>

@@ -1,0 +1,60 @@
+---
+import '../styles/global.css';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title = 'Toko-On Bandung', description = 'Elegant dark-themed ecommerce store' } =
+  Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-dark-bg text-gray-200">
+    <Navbar />
+    <main class="min-h-screen">
+      <slot />
+    </main>
+    <Footer />
+
+    <script>
+      // Initialize cart store observer on client-side only
+      if (typeof window !== 'undefined') {
+        import('../store/cart').then(({ cartStore, getCartItemCount }) => {
+          const updateCartBadge = () => {
+            const cart = cartStore.get();
+            const count = getCartItemCount(cart);
+            const badge = document.querySelector('[data-cart-badge]');
+            if (badge) {
+              if (count > 0) {
+                badge.textContent = count.toString();
+                badge.classList.remove('hidden');
+              } else {
+                badge.classList.add('hidden');
+              }
+            }
+          };
+
+          cartStore.subscribe(updateCartBadge);
+          updateCartBadge();
+        });
+      }
+    </script>
+  </body>
+</html>
