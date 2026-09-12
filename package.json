@@ -1,0 +1,27 @@
+{
+  "name": "toko-on-bandung",
+  "version": "1.0.0",
+  "description": "Elegant dark-themed ecommerce store built with Astro, Tailwind CSS, Nano Stores, and Cloudflare adapter",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "astro": "^4.8.0",
+    "@astrojs/cloudflare": "^7.3.0",
+    "@astrojs/tailwind": "^0.4.1",
+    "tailwindcss": "^3.4.1",
+    "nanostores": "^0.10.3",
+    "@nanostores/persistent": "^0.10.2"
+  },
+  "devDependencies": {
+    "typescript": "^5.3.3",
+    "@types/node": "^20.10.6"
+  },
+  "engines": {
+    "node": ">=18.17.0"
+  }
+}
