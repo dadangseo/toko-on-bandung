@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+Disallow: /keystatic/
+Disallow: /api/
+
+Sitemap: https://toko-on-bandung.dadangsupriadi104.workers.dev/sitemap-index.xml

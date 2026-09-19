@@ -1,0 +1,26 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import { site, absoluteUrl } from '../data/site';
+
+const title = `Halaman tidak ditemukan | ${site.name}`;
+const description = 'Halaman yang Anda cari tidak ditemukan. Jelajahi koleksi kaos polos Bandung, blog, atau hubungi kami langsung.';
+---
+
+<MainLayout {title} {description} canonicalUrl={absoluteUrl('/404')} noindex>
+  <section class="mx-auto flex max-w-3xl flex-col items-center px-4 py-24 text-center sm:px-6 lg:px-8">
+    <p class="eyebrow mb-4">Error 404</p>
+    <h1 class="text-4xl font-bold tracking-tight text-white sm:text-5xl">
+      Halaman tidak ditemukan
+    </h1>
+    <p class="mt-5 max-w-xl text-sm leading-6 text-gray-400 sm:text-base">
+      Halaman yang Anda cari mungkin sudah dipindahkan atau tidak pernah ada. Silakan lanjut menjelajah dari tautan di bawah ini.
+    </p>
+
+    <div class="mt-8 flex flex-wrap justify-center gap-3">
+      <a href="/" class="btn-primary">Ke Beranda</a>
+      <a href="/#catalog" class="btn-secondary">Lihat Koleksi</a>
+      <a href="/blog/" class="btn-secondary">Baca Blog</a>
+      <a href="/contact/" class="btn-secondary">Hubungi Kami</a>
+    </div>
+  </section>
+</MainLayout>

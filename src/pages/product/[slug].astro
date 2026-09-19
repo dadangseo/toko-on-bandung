@@ -1,69 +1,141 @@
 ---
 import MainLayout from '../../layouts/MainLayout.astro';
-import { addToCart } from '../../store/cart';
+import RelatedProducts from '../../components/RelatedProducts.astro';
+import { getProductBySlug, products } from '../../data/products';
+import { site, absoluteUrl } from '../../data/site';
 
-interface Props {
-  params: {
-    slug: string;
-  };
+export const prerender = true;
+
+export function getStaticPaths() {
+  return products.map((product) => ({ params: { slug: product.slug } }));
 }
 
-const { slug } = Astro.params;
+const productData = getProductBySlug(Astro.params.slug);
 
-// Mock product data - in a real app, this would come from a database
-const productData = {
-  id: slug || 'product-1',
-  name: `Premium ${slug?.split('-').join(' ')}`,
-  price: 99.99,
-  rating: 4.5,
-  reviews: 128,
-  description:
-    'This is a high-quality product from our curated collection. Crafted with premium materials and attention to detail.',
-  details: [
-    'Made from premium materials',
-    'Eco-friendly production process',
-    'Lifetime warranty included',
-    'Free shipping on orders over $100',
+if (!productData) {
+  throw new Error(`Product not found: ${Astro.params.slug}`);
+}
+
+const title = `${productData.name} | ${site.name}`;
+const description = productData.description;
+const canonicalUrl = absoluteUrl(`/product/${productData.slug}`);
+const ogImage = absoluteUrl(productData.image.replace(/\.svg$/, '.png'));
+const cartProduct = {
+  id: productData.id,
+  name: productData.name,
+  image: productData.image,
+  price: productData.price,
+  weight: productData.weight,
+};
+const productSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Product',
+  '@id': `${canonicalUrl}#product`,
+  name: productData.name,
+  description: productData.description,
+  url: canonicalUrl,
+  image: [ogImage, absoluteUrl(productData.image)],
+  sku: `KPB-${String(productData.id).padStart(3, '0')}`,
+  mpn: `KPB-${String(productData.id).padStart(3, '0')}`,
+  brand: { '@type': 'Brand', name: site.name },
+  category: 'Apparel & Accessories > Clothing > Shirts & Tops',
+  material: 'Cotton',
+  color: productData.colors.join(', '),
+  size: productData.sizes,
+  weight: { '@type': 'QuantitativeValue', value: productData.weight, unitCode: 'GRM' },
+  additionalProperty: [
+    { '@type': 'PropertyValue', name: 'Available sizes', value: productData.sizes.join(', ') },
+    { '@type': 'PropertyValue', name: 'Weight', value: `${productData.weight} g` },
   ],
-  sizes: ['S', 'M', 'L', 'XL'],
-  colors: ['Black', 'Navy', 'Gray', 'Charcoal'],
-  weight: 250, // in grams
+  aggregateRating: {
+    '@type': 'AggregateRating',
+    ratingValue: productData.rating,
+    bestRating: 5,
+    worstRating: 1,
+    reviewCount: productData.reviews,
+  },
+  offers: {
+    '@type': 'Offer',
+    url: canonicalUrl,
+    price: productData.price,
+    priceCurrency: 'IDR',
+    priceValidUntil: '2027-12-31',
+    availability: 'https://schema.org/InStock',
+    itemCondition: 'https://schema.org/NewCondition',
+    seller: { '@id': `${site.url}/#organization` },
+  },
+};
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Beranda', item: absoluteUrl('/') },
+    { '@type': 'ListItem', position: 2, name: 'Koleksi', item: `${absoluteUrl('/')}#products` },
+    { '@type': 'ListItem', position: 3, name: productData.name, item: canonicalUrl },
+  ],
 };
 
-const title = `${productData.name} | Toko-On Bandung`;
-const description = `Buy ${productData.name} - Premium quality product from Toko-On`;
+const paymentMethods = [
+  { label: 'QRIS', image: '/images/payments/qris.svg' },
+  { label: 'BCA', image: '/images/payments/bca.svg' },
+  { label: 'ShopeePay', image: '/images/payments/shopeepay.svg' },
+  { label: 'DANA', image: '/images/payments/dana.svg' },
+  { label: 'GoPay', image: '/images/payments/gopay.svg' },
+  { label: 'SPayLater', image: '/images/payments/spaylater.svg' },
+  { label: 'Kredivo', image: '/images/payments/kredivo.svg' },
+  { label: 'Akulaku', image: '/images/payments/akulaku.svg' },
+  { label: 'COD', image: '/images/payments/cod.svg' },
+];
 ---
 
-<MainLayout {title} {description}>
-  <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-    <a href="/" class="mb-8 inline-flex items-center gap-2 text-indigo-400 hover:text-indigo-300">
-      <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
-      </svg>
-      Back to Home
-    </a>
+<MainLayout
+  {title}
+  {description}
+  {canonicalUrl}
+  ogType="product"
+  {ogImage}
+  ogImageWidth={800}
+  ogImageHeight={1000}
+  ogImageAlt={productData.name}
+  schema={[productSchema, breadcrumbSchema]}
+>
+  <section class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+    <nav aria-label="Breadcrumb" class="mb-6">
+      <ol class="flex flex-wrap items-center gap-2 text-sm text-gray-500">
+        <li><a href="/" class="text-emerald-400 hover:text-emerald-300">Beranda</a></li>
+        <li aria-hidden="true">/</li>
+        <li><a href="/#products" class="text-emerald-400 hover:text-emerald-300">Koleksi</a></li>
+        <li aria-hidden="true">/</li>
+        <li class="truncate text-gray-400" aria-current="page">{productData.name}</li>
+      </ol>
+    </nav>
 
-    <div class="grid grid-cols-1 gap-12 lg:grid-cols-2">
+    <div class="grid grid-cols-1 gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12">
       <!-- Product Image -->
-      <div class="flex items-center justify-center">
-        <div class="aspect-square w-full max-w-md rounded-2xl border-2 border-dashed border-dark-secondary bg-dark-primary">
-          <div class="flex h-full items-center justify-center text-gray-500">
-            <span>Product Image</span>
-          </div>
-        </div>
+      <div>
+        <img
+          src={productData.image}
+          alt={`${productData.name} — kaos polos premium Bandung`}
+          width="800"
+          height="800"
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
+          class="aspect-square w-full rounded-md border border-dark-secondary bg-dark-primary object-cover shadow-2xl shadow-black/20"
+        />
       </div>
 
       <!-- Product Info -->
-      <div class="flex flex-col gap-8">
+      <div class="flex flex-col gap-6">
         <div>
-          <h1 class="mb-2 text-4xl font-bold text-white">{productData.name}</h1>
+          <p class="eyebrow mb-2">{site.name}</p>
+          <h1 class="mb-3 text-3xl font-bold tracking-tight text-white sm:text-4xl">{productData.name}</h1>
           <div class="flex items-center gap-4">
-            <div class="flex items-center gap-1">
+            <div class="flex items-center gap-1" aria-hidden="true">
               {[...Array(5)].map((_, i) => (
                 <svg
-                  key={i}
                   class={`h-5 w-5 ${
-                    i < Math.floor(productData.rating) ? 'text-yellow-400' : 'text-gray-600'
+                    i < Math.floor(productData.rating) ? 'text-emerald-400' : 'text-gray-600'
                   }`}
                   fill="currentColor"
                   viewBox="0 0 20 20"
@@ -73,25 +145,27 @@ const description = `Buy ${productData.name} - Premium quality product from Toko
               ))}
             </div>
             <span class="text-sm text-gray-400">
-              {productData.rating} ({productData.reviews} reviews)
+              {productData.rating} dari 5 ({productData.reviews} ulasan)
             </span>
           </div>
         </div>
 
-        <p class="text-lg text-gray-300">{productData.description}</p>
+        <p class="text-sm leading-6 text-gray-400">{productData.description}</p>
 
         <div>
-          <h3 class="mb-4 text-xl font-semibold text-white">Price</h3>
-          <p class="text-4xl font-bold text-indigo-400">${productData.price.toFixed(2)}</p>
+          <h2 class="mb-2 text-xs font-semibold uppercase tracking-widest text-gray-500">Harga</h2>
+          <p class="text-3xl font-bold text-emerald-400">Rp {productData.price.toLocaleString('id-ID')}</p>
         </div>
 
         <div>
-          <h3 class="mb-4 text-xl font-semibold text-white">Size</h3>
+          <h2 class="mb-3 text-sm font-semibold text-white">Ukuran</h2>
           <div class="grid grid-cols-4 gap-3">
-            {productData.sizes.map((size) => (
+            {productData.sizes.map((size, index) => (
               <button
-                key={size}
-                class="rounded-lg border-2 border-dark-secondary bg-dark-primary px-4 py-2 font-medium text-gray-300 transition-all hover:border-indigo-400 hover:text-indigo-400"
+                type="button"
+                data-size={size}
+                aria-pressed={index === 0 ? 'true' : 'false'}
+                class={`variant-button rounded-md border px-4 py-2 text-sm font-medium transition-all ${index === 0 ? 'border-emerald-400 bg-emerald-400/10 text-emerald-300' : 'border-dark-secondary bg-dark-primary text-gray-300 hover:border-emerald-400 hover:text-emerald-300'}`}
               >
                 {size}
               </button>
@@ -100,12 +174,14 @@ const description = `Buy ${productData.name} - Premium quality product from Toko
         </div>
 
         <div>
-          <h3 class="mb-4 text-xl font-semibold text-white">Color</h3>
+          <h2 class="mb-3 text-sm font-semibold text-white">Warna</h2>
           <div class="flex flex-wrap gap-3">
-            {productData.colors.map((color) => (
+            {productData.colors.map((color, index) => (
               <button
-                key={color}
-                class="rounded-lg border-2 border-dark-secondary bg-dark-primary px-4 py-2 font-medium text-gray-300 transition-all hover:border-indigo-400 hover:text-indigo-400"
+                type="button"
+                data-color={color}
+                aria-pressed={index === 0 ? 'true' : 'false'}
+                class={`variant-button rounded-md border px-4 py-2 text-sm font-medium transition-all ${index === 0 ? 'border-emerald-400 bg-emerald-400/10 text-emerald-300' : 'border-dark-secondary bg-dark-primary text-gray-300 hover:border-emerald-400 hover:text-emerald-300'}`}
               >
                 {color}
               </button>
@@ -113,16 +189,48 @@ const description = `Buy ${productData.name} - Premium quality product from Toko
           </div>
         </div>
 
-        <button class="btn-primary">
-          Add to Cart
+        <div>
+          <label for="seller-note" class="mb-3 block text-sm font-semibold text-white">
+            Catatan Untuk Penjual
+          </label>
+          <textarea
+            id="seller-note"
+            name="seller-note"
+            rows="3"
+            placeholder="Contoh: mohon dikemas rapi dan disertakan kartu ucapan."
+            class="input w-full resize-y text-sm"
+          ></textarea>
+        </div>
+
+        <button id="add-to-cart" type="button" class="btn-primary w-full">
+          Tambah ke Keranjang
         </button>
 
-        <div class="border-t border-dark-secondary pt-6">
-          <h3 class="mb-4 text-lg font-semibold text-white">Product Details</h3>
-          <ul class="space-y-3">
+        <div>
+          <h2 class="mb-3 text-xs font-semibold uppercase tracking-widest text-gray-500">
+            Metode Pembayaran
+          </h2>
+          <div class="flex flex-wrap items-center gap-2">
+            {paymentMethods.map((method) => (
+              <img
+                src={method.image}
+                alt={`Metode pembayaran ${method.label}`}
+                width="84"
+                height="28"
+                loading="lazy"
+                decoding="async"
+                class="h-7 w-auto rounded"
+              />
+            ))}
+          </div>
+        </div>
+
+        <div class="border-t border-dark-secondary pt-5">
+          <h2 class="mb-4 text-base font-semibold text-white">Detail Produk</h2>
+          <ul class="space-y-3 text-sm">
             {productData.details.map((detail) => (
-              <li key={detail} class="flex items-start gap-3 text-gray-400">
-                <svg class="mt-1 h-5 w-5 flex-shrink-0 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <li class="flex items-start gap-3 text-gray-400">
+                <svg class="mt-1 h-5 w-5 flex-shrink-0 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
                 </svg>
                 <span>{detail}</span>
@@ -133,4 +241,65 @@ const description = `Buy ${productData.name} - Premium quality product from Toko
       </div>
     </div>
   </section>
+
+  <div class="mx-auto max-w-7xl px-4 pb-14 sm:px-6 lg:px-8">
+    <RelatedProducts excludeSlug={productData.slug} />
+  </div>
+
+  <div id="product-data" data-product={JSON.stringify(cartProduct)} hidden></div>
 </MainLayout>
+
+<script>
+  import { addToCart } from '../../store/cart';
+
+  const productElement = document.getElementById('product-data');
+  const product = JSON.parse(productElement?.dataset.product ?? '{}');
+
+  const sizeButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-size]'));
+  const colorButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-color]'));
+  let selectedSize = sizeButtons[0]?.getAttribute('data-size') ?? '';
+  let selectedColor = colorButtons[0]?.getAttribute('data-color') ?? '';
+
+  const selectVariant = (
+    buttons: HTMLButtonElement[],
+    value: string,
+    attribute: 'data-size' | 'data-color'
+  ) => {
+    buttons.forEach((button) => {
+      const selected = button.getAttribute(attribute) === value;
+      button.classList.toggle('border-emerald-400', selected);
+      button.classList.toggle('bg-emerald-400/10', selected);
+      button.classList.toggle('text-emerald-300', selected);
+      button.classList.toggle('border-dark-secondary', !selected);
+      button.classList.toggle('bg-dark-primary', !selected);
+      button.classList.toggle('text-gray-300', !selected);
+      button.setAttribute('aria-pressed', selected ? 'true' : 'false');
+    });
+  };
+
+  sizeButtons.forEach((button) =>
+    button.addEventListener('click', () => {
+      selectedSize = button.getAttribute('data-size') ?? '';
+      selectVariant(sizeButtons, selectedSize, 'data-size');
+    })
+  );
+
+  colorButtons.forEach((button) =>
+    button.addEventListener('click', () => {
+      selectedColor = button.getAttribute('data-color') ?? '';
+      selectVariant(colorButtons, selectedColor, 'data-color');
+    })
+  );
+
+  const sellerNoteInput = document.querySelector<HTMLTextAreaElement>('#seller-note');
+
+  document.querySelector('#add-to-cart')?.addEventListener('click', () => {
+    addToCart({
+      ...product,
+      size: selectedSize,
+      color: selectedColor,
+      note: sellerNoteInput?.value ?? '',
+    });
+    window.location.href = '/checkout/';
+  });
+</script>

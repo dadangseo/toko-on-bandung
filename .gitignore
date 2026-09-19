@@ -29,3 +29,20 @@ lerna-debug.log*
 
 # IDE
 .turbo/
+
+# wrangler files
+.wrangler
+.dev.vars*
+!.dev.vars.example
+!.env.example
+
+# astro generated
+.astro/
+
+# tooling
+.commandcode/
+
+# logs
+*.log
+devlog.txt
+.install.log

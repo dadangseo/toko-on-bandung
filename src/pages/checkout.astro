@@ -1,136 +1,401 @@
 ---
 import MainLayout from '../layouts/MainLayout.astro';
+import RelatedProducts from '../components/RelatedProducts.astro';
+import { site, absoluteUrl } from '../data/site';
 
-const title = 'Checkout | Toko-On Bandung';
-const description = 'Complete your purchase at Toko-On';
+export const prerender = true;
+
+const title = 'Checkout | Kaos Polos Bandung';
+const description = 'Checkout kaos polos Bandung dengan proses cepat dan aman';
+
+const codLabel = 'COD (Cash On Delivery)';
+const shippingMethods = ['JNE Express', 'J&T Express', 'SiCepat Ekspres', 'CARGO', codLabel];
+const paymentMethods = [
+  'QRIS',
+  'BCA',
+  'SHOPEEPAY',
+  'DANA',
+  'GOPAY',
+  'SPAYLATER',
+  'KREDIVO',
+  'AKULAKU',
+  codLabel,
+];
 ---
 
-<MainLayout {title} {description}>
-  <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-    <h1 class="mb-12 text-4xl font-bold text-white">Checkout</h1>
+<MainLayout {title} {description} canonicalUrl={absoluteUrl('/checkout')} noindex>
+  <section class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+    <p class="eyebrow mb-2">Checkout</p>
+    <h1 class="mb-8 text-3xl font-bold tracking-tight text-white sm:text-4xl">Checkout</h1>
 
-    <div class="grid grid-cols-1 gap-8 lg:grid-cols-3">
+    <div class="grid grid-cols-1 gap-5 lg:grid-cols-[1fr_22rem]">
       <!-- Cart Items -->
       <div class="lg:col-span-2">
-        <div class="card mb-8">
-          <h2 class="mb-6 text-2xl font-bold text-white">Order Summary</h2>
-          <div class="space-y-4 border-b border-dark-secondary pb-6">
-            <div class="flex items-center justify-between rounded-lg bg-dark-bg p-4">
-              <div>
-                <p class="font-semibold text-white">Product Name</p>
-                <p class="text-sm text-gray-400">Size: M | Color: Black | Qty: 1</p>
-              </div>
-              <p class="text-lg font-bold text-indigo-400">$99.99</p>
-            </div>
+        <div class="card mb-5">
+          <div class="mb-5 flex items-center justify-between">
+            <h2 class="text-lg font-bold text-white">Ringkasan Pesanan</h2>
+            <span class="text-xs text-gray-500">Keranjang Anda</span>
           </div>
-          <div class="pt-4 text-sm text-gray-400">
-            <p>Your cart is empty. Add items to continue.</p>
+          <div id="cart-items" class="space-y-3 border-b border-dark-secondary pb-5">
+          </div>
+          <div id="empty-message" class="pt-4 text-sm text-gray-400">
+            <p>Keranjang masih kosong. Tambahkan produk untuk melanjutkan.</p>
           </div>
         </div>
 
         <!-- Shipping Form -->
-        <div class="card">
-          <h2 class="mb-6 text-2xl font-bold text-white">Shipping Information</h2>
+        <div class="card mb-5">
+          <h2 class="mb-6 text-lg font-bold text-white">Data Pengiriman</h2>
           <form class="space-y-4">
-            <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
-              <div>
-                <label for="firstName" class="mb-2 block text-sm font-medium text-gray-300">
-                  First Name
-                </label>
-                <input type="text" id="firstName" class="input w-full" />
-              </div>
-              <div>
-                <label for="lastName" class="mb-2 block text-sm font-medium text-gray-300">
-                  Last Name
-                </label>
-                <input type="text" id="lastName" class="input w-full" />
-              </div>
-            </div>
-
             <div>
-              <label for="email" class="mb-2 block text-sm font-medium text-gray-300">
-                Email Address
+              <label for="fullName" class="mb-2 block text-sm font-medium text-gray-300">
+                Nama Lengkap
               </label>
-              <input type="email" id="email" class="input w-full" />
+              <input type="text" id="fullName" name="fullName" class="input w-full" autocomplete="name" />
             </div>
 
             <div>
               <label for="address" class="mb-2 block text-sm font-medium text-gray-300">
-                Street Address
+                Alamat Lengkap
               </label>
-              <input type="text" id="address" class="input w-full" />
+              <input type="text" id="address" name="address" class="input w-full" autocomplete="street-address" />
             </div>
 
             <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
               <div>
                 <label for="city" class="mb-2 block text-sm font-medium text-gray-300">
-                  City
+                  Kota/Kabupaten
                 </label>
-                <input type="text" id="city" class="input w-full" />
+                <input type="text" id="city" name="city" class="input w-full" autocomplete="address-level2" />
               </div>
               <div>
                 <label for="state" class="mb-2 block text-sm font-medium text-gray-300">
-                  State/Province
+                  Provinsi
                 </label>
-                <input type="text" id="state" class="input w-full" />
+                <input type="text" id="state" name="state" class="input w-full" autocomplete="address-level1" />
               </div>
               <div>
                 <label for="zip" class="mb-2 block text-sm font-medium text-gray-300">
-                  Postal Code
+                  Kode Pos
                 </label>
-                <input type="text" id="zip" class="input w-full" />
+                <input type="text" id="zip" name="zip" class="input w-full" autocomplete="postal-code" />
               </div>
             </div>
 
             <div>
               <label for="phone" class="mb-2 block text-sm font-medium text-gray-300">
-                Phone Number
+                Nomor Telepon
               </label>
-              <input type="tel" id="phone" class="input w-full" />
+              <input type="tel" id="phone" name="phone" class="input w-full" autocomplete="tel" />
             </div>
           </form>
+        </div>
+
+        <!-- Shipping Method Selector -->
+        <div class="card mb-5">
+          <h2 class="mb-4 text-lg font-bold text-white">Metode Pengiriman</h2>
+          <div class="flex flex-wrap gap-2" role="group" aria-label="Pilih metode pengiriman" data-shipping-options>
+            {shippingMethods.map((method) => (
+              <button
+                type="button"
+                data-shipping-option={method}
+                aria-pressed={method === shippingMethods[0] ? 'true' : 'false'}
+                class="rounded-md border px-3 py-2 text-xs font-medium transition-colors border-dark-secondary bg-dark-primary text-gray-300 hover:border-emerald-400 hover:text-emerald-300"
+              >
+                {method}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <!-- Payment Method Selector with dynamic lock rule -->
+        <div class="card">
+          <h2 class="mb-4 text-lg font-bold text-white">Metode Pembayaran</h2>
+          <div class="flex flex-wrap gap-2" role="group" aria-label="Pilih metode pembayaran" data-payment-options>
+            {paymentMethods.map((method) => (
+              <button
+                type="button"
+                data-payment-option={method}
+                aria-pressed={method === paymentMethods[0] ? 'true' : 'false'}
+                class="rounded-md border px-3 py-2 text-xs font-medium transition-colors border-dark-secondary bg-dark-primary text-gray-300 hover:border-emerald-400 hover:text-emerald-300"
+              >
+                {method}
+              </button>
+            ))}
+          </div>
+          <p id="payment-lock-note" class="mt-4 hidden text-xs text-gray-500" aria-live="polite">
+            Metode pembayaran terkunci ke COD (Cash On Delivery) karena pengiriman menggunakan COD.
+          </p>
         </div>
       </div>
 
       <!-- Order Total -->
       <div class="h-fit">
-        <div class="card space-y-6">
+        <div class="card space-y-5 lg:sticky lg:top-24">
           <div>
-            <h2 class="mb-6 text-2xl font-bold text-white">Order Total</h2>
+            <h2 class="mb-5 text-lg font-bold text-white">Total Pesanan</h2>
           </div>
 
           <div class="space-y-3 border-b border-dark-secondary pb-6 text-sm">
             <div class="flex justify-between text-gray-400">
               <span>Subtotal</span>
-              <span>$0.00</span>
+              <span id="subtotal">Rp 0</span>
             </div>
             <div class="flex justify-between text-gray-400">
-              <span>Shipping</span>
-              <span>$0.00</span>
+              <span>Berat Total</span>
+              <span id="total-weight">0 Gram</span>
             </div>
-            <div class="flex justify-between text-gray-400">
-              <span>Tax</span>
-              <span>$0.00</span>
-            </div>
+            <p class="text-xs text-gray-500">Harga belum termasuk ongkos kirim</p>
           </div>
 
           <div class="flex justify-between text-xl font-bold text-white">
             <span>Total</span>
-            <span class="text-indigo-400">$0.00</span>
+            <span id="total" class="text-emerald-400">Rp 0</span>
           </div>
 
-          <button class="btn-primary w-full justify-center">
-            Proceed to Payment
+          <button
+            id="whatsapp-checkout"
+            type="button"
+            class="btn-primary w-full justify-center"
+            data-whatsapp={site.whatsapp}
+          >
+            Lanjut ke Pembayaran
           </button>
 
           <a
             href="/"
             class="btn-secondary w-full justify-center"
           >
-            Continue Shopping
+            Lanjut Belanja
           </a>
         </div>
       </div>
     </div>
+
+    <!-- Bundling Produk -->
+    <RelatedProducts title="Kamu Mungkin Juga Suka" eyebrow="Lengkapi pesananmu" limit={4} />
   </section>
 </MainLayout>
+
+<script>
+  import {
+    cartStore,
+    getCartTotal,
+    getCartTotalWeight,
+    removeFromCart,
+    updateCartItemQuantity,
+  } from '../store/cart';
+  import type { Cart, CartItem } from '../store/cart';
+
+  const cartItems = document.querySelector<HTMLElement>('#cart-items');
+  const subtotalElement = document.querySelector<HTMLElement>('#subtotal');
+  const totalWeightElement = document.querySelector<HTMLElement>('#total-weight');
+  const totalElement = document.querySelector<HTMLElement>('#total');
+  const checkoutButton = document.querySelector<HTMLButtonElement>('#whatsapp-checkout');
+  const customerForm = document.querySelector<HTMLFormElement>('form');
+  const emptyMessage = document.querySelector<HTMLElement>('#empty-message');
+  const formatPrice = (value: number) => `Rp ${value.toLocaleString('id-ID')}`;
+  const formatWeight = (value: number) => `${value.toLocaleString('id-ID')} Gram`;
+  const escapeHtml = (value: string) =>
+    value.replace(
+      /[&<>"']/g,
+      (char) =>
+        ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char] ?? char
+    );
+
+  const renderCart = (cart: Cart) => {
+    if (!cartItems) return;
+    cartItems.innerHTML = cart.items
+      .map(
+        (item: CartItem) => `
+        <div class="flex items-center gap-3 rounded-md bg-dark-bg p-3">
+          <img src="${item.image || '/images/product-fallback.svg'}" alt="${item.name}" width="56" height="56" loading="lazy" decoding="async" class="h-14 w-14 rounded-md border border-dark-secondary object-cover" />
+          <div class="min-w-0 flex-1">
+            <p class="truncate text-sm font-semibold text-white">${item.name}</p>
+            <p class="text-xs text-gray-500">Size: ${item.size} | Warna: ${item.color}</p>
+            ${item.note ? `<p class="mt-1 text-xs text-gray-400">Catatan: ${escapeHtml(item.note)}</p>` : ''}
+            <p class="mt-1 text-xs font-bold text-emerald-400">${formatPrice(item.price)}</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" data-decrease="${item.id}" aria-label="Kurangi jumlah" class="h-7 w-7 rounded border border-dark-secondary text-gray-300">−</button>
+            <span class="w-4 text-center text-xs text-white">${item.quantity}</span>
+            <button type="button" data-increase="${item.id}" aria-label="Tambah jumlah" class="h-7 w-7 rounded border border-dark-secondary text-gray-300">+</button>
+          </div>
+          <button type="button" data-remove="${item.id}" aria-label="Hapus ${item.name}" class="flex h-7 w-7 shrink-0 items-center justify-center rounded border border-dark-secondary text-gray-500 transition-colors hover:border-red-400/60 hover:text-red-400">
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7h16M9 7V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M10 11v6M14 11v6" />
+            </svg>
+          </button>
+        </div>`
+      )
+      .join('');
+
+    if (emptyMessage) emptyMessage.classList.toggle('hidden', cart.items.length > 0);
+    const subtotal = getCartTotal(cart);
+    if (subtotalElement) subtotalElement.textContent = formatPrice(subtotal);
+    if (totalWeightElement) totalWeightElement.textContent = formatWeight(getCartTotalWeight(cart));
+    if (totalElement) totalElement.textContent = formatPrice(subtotal);
+
+    cartItems.querySelectorAll<HTMLButtonElement>('[data-increase]').forEach((button) =>
+      button.addEventListener('click', () => {
+        const item = cart.items.find(
+          (entry) => String(entry.id) === button.getAttribute('data-increase')
+        );
+        if (item) updateCartItemQuantity(item.id, item.quantity + 1);
+      })
+    );
+    cartItems.querySelectorAll<HTMLButtonElement>('[data-decrease]').forEach((button) =>
+      button.addEventListener('click', () => {
+        const item = cart.items.find(
+          (entry) => String(entry.id) === button.getAttribute('data-decrease')
+        );
+        if (item) updateCartItemQuantity(item.id, item.quantity - 1);
+      })
+    );
+    cartItems.querySelectorAll<HTMLButtonElement>('[data-remove]').forEach((button) =>
+      button.addEventListener('click', () => {
+        const itemId = button.getAttribute('data-remove');
+        if (itemId) removeFromCart(itemId);
+      })
+    );
+  };
+
+  cartStore.subscribe(renderCart);
+  renderCart(cartStore.get());
+
+  const codValue = 'COD (Cash On Delivery)';
+  const shippingButtons = Array.from(
+    document.querySelectorAll<HTMLButtonElement>('[data-shipping-option]')
+  );
+  const paymentButtons = Array.from(
+    document.querySelectorAll<HTMLButtonElement>('[data-payment-option]')
+  );
+  const paymentLockNote = document.querySelector<HTMLElement>('#payment-lock-note');
+
+  const SELECTED_STYLE = ['border-emerald-400', 'bg-emerald-400/10', 'text-emerald-300'];
+  const IDLE_STYLE = ['border-dark-secondary', 'bg-dark-primary', 'text-gray-300'];
+  const DISABLED_STYLE = [
+    'border-dark-secondary',
+    'bg-dark-bg',
+    'text-gray-600',
+    'opacity-50',
+    'cursor-not-allowed',
+  ];
+  const LOCKED_STYLE = [
+    'border-gray-600',
+    'bg-gray-700/40',
+    'text-gray-400',
+    'opacity-70',
+    'cursor-not-allowed',
+  ];
+
+  let selectedShipping = shippingButtons[0]?.getAttribute('data-shipping-option') ?? '';
+  let selectedPayment = paymentButtons[0]?.getAttribute('data-payment-option') ?? '';
+
+  const applyStyle = (button: HTMLButtonElement, styles: string[]) => {
+    button.classList.remove(
+      ...SELECTED_STYLE,
+      ...IDLE_STYLE,
+      ...DISABLED_STYLE,
+      ...LOCKED_STYLE
+    );
+    button.classList.add(...styles);
+  };
+
+  const isCodShipping = () => selectedShipping === codValue;
+
+  const renderSelectors = () => {
+    const locked = isCodShipping();
+
+    shippingButtons.forEach((button) => {
+      const isSelected = button.getAttribute('data-shipping-option') === selectedShipping;
+      applyStyle(button, isSelected ? SELECTED_STYLE : IDLE_STYLE);
+      button.setAttribute('aria-pressed', String(isSelected));
+    });
+
+    paymentButtons.forEach((button) => {
+      const isSelected = button.getAttribute('data-payment-option') === selectedPayment;
+      button.disabled = locked;
+      button.setAttribute('aria-disabled', String(locked));
+      applyStyle(button, locked ? (isSelected ? LOCKED_STYLE : DISABLED_STYLE) : isSelected ? SELECTED_STYLE : IDLE_STYLE);
+      button.setAttribute('aria-pressed', String(isSelected));
+    });
+
+    paymentLockNote?.classList.toggle('hidden', !locked);
+  };
+
+  shippingButtons.forEach((button) =>
+    button.addEventListener('click', () => {
+      selectedShipping = button.getAttribute('data-shipping-option') ?? '';
+
+      if (isCodShipping()) {
+        selectedPayment = codValue;
+      } else if (selectedPayment === codValue) {
+        selectedPayment = paymentButtons[0]?.getAttribute('data-payment-option') ?? '';
+      }
+
+      renderSelectors();
+    })
+  );
+
+  paymentButtons.forEach((button) =>
+    button.addEventListener('click', () => {
+      if (isCodShipping()) return;
+
+      selectedPayment = button.getAttribute('data-payment-option') ?? '';
+      if (selectedPayment === codValue) {
+        selectedShipping = codValue;
+      }
+
+      renderSelectors();
+    })
+  );
+
+  renderSelectors();
+
+  checkoutButton?.addEventListener('click', () => {
+    const cart = cartStore.get();
+    if (!cart.items.length) {
+      window.alert('Keranjang masih kosong. Tambahkan produk untuk melanjutkan.');
+      return;
+    }
+
+    const formData = customerForm ? new FormData(customerForm) : new FormData();
+    const customerDetails = [
+      `Nama: ${formData.get('fullName') || '-'}`,
+      `Alamat: ${formData.get('address') || '-'}, ${formData.get('city') || '-'}, ${formData.get('state') || '-'} ${formData.get('zip') || '-'}`,
+      `Telepon: ${formData.get('phone') || '-'}`,
+    ];
+    const orderDetails = cart.items.map((item) => {
+      const lines = [
+        `- ${item.name} | Size: ${item.size} | Warna: ${item.color} | Qty: ${item.quantity} | ${formatPrice(item.price * item.quantity)}`,
+      ];
+      if (item.note) lines.push(`  Catatan: ${item.note}`);
+      return lines.join('\n');
+    });
+    const total = getCartTotal(cart);
+    const totalWeight = getCartTotalWeight(cart);
+    const message = [
+      'Halo Kaos Polos Bandung, saya ingin melakukan pemesanan:',
+      '',
+      ...orderDetails,
+      '',
+      `Total: ${formatPrice(total)}`,
+      `Berat Total: ${formatWeight(totalWeight)}`,
+      'Harga belum termasuk ongkos kirim.',
+      '',
+      `Metode Pengiriman: ${selectedShipping}`,
+      `Metode Pembayaran: ${selectedPayment}`,
+      '',
+      'Data Pengiriman:',
+      ...customerDetails,
+    ].join('\n');
+
+    const whatsappNumber = checkoutButton.dataset.whatsapp ?? '';
+    window.open(
+      `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`,
+      '_blank',
+      'noopener,noreferrer'
+    );
+  });
+</script>

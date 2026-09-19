@@ -5,14 +5,14 @@ export default {
     extend: {
       colors: {
         dark: {
-          bg: '#090d16',
-          primary: '#1a1f2e',
-          secondary: '#2d3748',
-          accent: '#4f46e5',
+          bg: '#050912',
+          primary: '#0d1523',
+          secondary: '#243146',
+          accent: '#35d399',
         },
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif'],
+        sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
       },
     },
   },

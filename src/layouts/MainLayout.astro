@@ -2,29 +2,151 @@
 import '../styles/global.css';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
+import { site, absoluteUrl, resolveImageUrl, imageMimeType } from '../data/site';
 
 interface Props {
   title?: string;
   description?: string;
+  keywords?: string;
+  canonicalUrl?: string;
+  ogType?: string;
+  ogImage?: string;
+  ogImageWidth?: number;
+  ogImageHeight?: number;
+  ogImageAlt?: string;
+  noindex?: boolean;
+  schema?: Record<string, unknown> | Record<string, unknown>[];
 }
 
-const { title = 'Toko-On Bandung', description = 'Elegant dark-themed ecommerce store' } =
-  Astro.props;
+const {
+  title = `${site.name} | ${site.tagline}`,
+  description = site.description,
+  keywords = site.keywords,
+  canonicalUrl,
+  ogType = 'website',
+  ogImage = site.defaultOgImage,
+  ogImageWidth = site.ogImageWidth,
+  ogImageHeight = site.ogImageHeight,
+  ogImageAlt = title,
+  noindex = false,
+  schema,
+} = Astro.props;
+
+const currentUrl = canonicalUrl || absoluteUrl(Astro.url.pathname);
+const ogImageUrl = resolveImageUrl(ogImage);
+const ogImageType = imageMimeType(ogImageUrl);
+const logoUrl = resolveImageUrl(site.logo);
+const pageSchemas = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
+const globalSchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': `${site.url}/#organization`,
+      name: site.name,
+      url: site.url,
+      logo: {
+        '@type': 'ImageObject',
+        url: logoUrl,
+        width: 512,
+        height: 512,
+      },
+      image: logoUrl,
+      description: site.description,
+      sameAs: [site.social.instagram],
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: site.address.locality,
+        addressRegion: site.address.region,
+        addressCountry: site.address.country,
+      },
+      areaServed: { '@type': 'Country', name: 'Indonesia' },
+      contactPoint: {
+        '@type': 'ContactPoint',
+        contactType: 'sales',
+        telephone: site.contact.telephone,
+        email: site.contact.email,
+        areaServed: 'ID',
+        availableLanguage: ['id'],
+      },
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${site.url}/#website`,
+      url: site.url,
+      name: site.name,
+      description: site.description,
+      publisher: { '@id': `${site.url}/#organization` },
+      inLanguage: site.locale,
+    },
+    {
+      '@type': 'WebPage',
+      '@id': `${currentUrl}#webpage`,
+      url: currentUrl,
+      name: title,
+      description,
+      isPartOf: { '@id': `${site.url}/#website` },
+      about: { '@id': `${site.url}/#organization` },
+      inLanguage: site.locale,
+    },
+  ],
+};
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={site.language}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content={description} />
     <title>{title}</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
+    <meta name="description" content={description} />
+    <meta name="keywords" content={keywords} />
+    <meta
+      name="robots"
+      content={`${noindex ? 'noindex, follow' : 'index, follow'}, max-image-preview:large, max-snippet:-1, max-video-preview:-1`}
     />
+    <meta name="googlebot" content={noindex ? 'noindex, follow' : 'index, follow'} />
+    <meta name="author" content={site.author.name} />
+    <meta name="theme-color" content={site.themeColor} />
+    <meta name="language" content={site.language} />
+    <meta name="content-language" content={site.locale} />
+    <meta name="geo.region" content="ID-JB" />
+    <meta name="geo.placename" content={site.address.locality} />
+    <link rel="canonical" href={currentUrl} />
+    <link rel="alternate" hreflang="id-ID" href={currentUrl} />
+    <link rel="alternate" hreflang="x-default" href={currentUrl} />
+    <link rel="alternate" type="application/rss+xml" title={`${site.name} — Blog`} href={absoluteUrl(site.rss)} />
+
+    <link rel="icon" type="image/svg+xml" href={site.logoMark} />
+    <link rel="icon" type="image/png" sizes="512x512" href={site.logo} />
+    <link rel="apple-touch-icon" href={site.logo} />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={currentUrl} />
+    <meta property="og:locale" content={site.ogLocale} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:secure_url" content={ogImageUrl} />
+    <meta property="og:image:type" content={ogImageType} />
+    <meta property="og:image:width" content={String(ogImageWidth)} />
+    <meta property="og:image:height" content={String(ogImageHeight)} />
+    <meta property="og:image:alt" content={ogImageAlt} />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
+    {site.twitter && <meta name="twitter:site" content={site.twitter} />}
+    {site.twitter && <meta name="twitter:creator" content={site.twitter} />}
+
+    <script type="application/ld+json" set:html={JSON.stringify(globalSchema)} />
+    {pageSchemas.map((pageSchema) => (
+      <script type="application/ld+json" set:html={JSON.stringify(pageSchema)} />
+    ))}
   </head>
   <body class="bg-dark-bg text-gray-200">
     <Navbar />
@@ -33,28 +155,40 @@ const { title = 'Toko-On Bandung', description = 'Elegant dark-themed ecommerce 
     </main>
     <Footer />
 
-    <script>
-      // Initialize cart store observer on client-side only
-      if (typeof window !== 'undefined') {
-        import('../store/cart').then(({ cartStore, getCartItemCount }) => {
-          const updateCartBadge = () => {
-            const cart = cartStore.get();
-            const count = getCartItemCount(cart);
-            const badge = document.querySelector('[data-cart-badge]');
-            if (badge) {
-              if (count > 0) {
-                badge.textContent = count.toString();
-                badge.classList.remove('hidden');
-              } else {
-                badge.classList.add('hidden');
+    <script is:inline>
+      (function () {
+        var STORAGE_KEY = 'kaos-polos-bandung-cart';
+        var badge = document.querySelector('[data-cart-badge]');
+        if (!badge) return;
+
+        function renderBadge() {
+          var count = 0;
+          try {
+            var raw = window.localStorage.getItem(STORAGE_KEY);
+            var cart = raw ? JSON.parse(raw) : null;
+            if (cart && Array.isArray(cart.items)) {
+              for (var i = 0; i < cart.items.length; i += 1) {
+                count += Number(cart.items[i].quantity) || 0;
               }
             }
-          };
+          } catch (error) {
+            count = 0;
+          }
 
-          cartStore.subscribe(updateCartBadge);
-          updateCartBadge();
+          if (count > 0) {
+            badge.textContent = String(count);
+            badge.classList.remove('hidden');
+          } else {
+            badge.classList.add('hidden');
+          }
+        }
+
+        renderBadge();
+        window.addEventListener('pageshow', renderBadge);
+        window.addEventListener('storage', function (event) {
+          if (event.key === null || event.key === STORAGE_KEY) renderBadge();
         });
-      }
+      })();
     </script>
   </body>
 </html>

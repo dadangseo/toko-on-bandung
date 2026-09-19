@@ -1,109 +1,233 @@
 ---
 import MainLayout from '../layouts/MainLayout.astro';
+import ProductGallery from '../components/ProductGallery.astro';
+import { products } from '../data/products';
+import { site, absoluteUrl } from '../data/site';
+import { formatSold } from '../utils/format';
 
-const title = 'Home | Toko-On Bandung';
-const description = 'Welcome to Toko-On Bandung - Your premier destination for elegant products';
+export const prerender = true;
+
+const title = 'Kaos Polos Bandung | Toko Kaos Polos Premium Bandung';
+const description = 'Beli kaos polos Bandung premium, nyaman dipakai, cocok untuk kebutuhan harian, komunitas, dan merchandise event. Toko kaos polos Bandung berkualitas dengan bahan cotton premium.';
+const keywords = 'kaos polos Bandung, toko kaos polos Bandung, kaos premium Bandung, kaos polos premium, kaos Bandung, baju polos Bandung, jual kaos polos Bandung, kaos komunitas Bandung, barang kaos Bandung';
+
+const itemListSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  '@id': `${absoluteUrl('/')}#koleksi`,
+  name: 'Koleksi Kaos Polos Bandung',
+  numberOfItems: products.length,
+  itemListElement: products.map((product, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    url: absoluteUrl(`/product/${product.slug}`),
+    item: {
+      '@type': 'Product',
+      name: product.name,
+      image: absoluteUrl(product.image),
+      brand: { '@type': 'Brand', name: site.name },
+      aggregateRating: {
+        '@type': 'AggregateRating',
+        ratingValue: product.rating,
+        bestRating: 5,
+        worstRating: 1,
+        reviewCount: product.reviews,
+      },
+      offers: {
+        '@type': 'Offer',
+        price: product.price,
+        priceCurrency: 'IDR',
+        availability: 'https://schema.org/InStock',
+        url: absoluteUrl(`/product/${product.slug}`),
+      },
+    },
+  })),
+};
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Beranda', item: absoluteUrl('/') },
+  ],
+};
 ---
 
-<MainLayout {title} {description}>
-  <section class="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+<MainLayout {title} {description} {keywords} canonicalUrl={absoluteUrl('/')} schema={[itemListSchema, breadcrumbSchema]}>
+
+  <section class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
     <!-- Hero Section -->
-    <div class="grid grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-8">
-      <div class="flex flex-col justify-center gap-6">
-        <h1 class="text-4xl font-bold text-white sm:text-5xl lg:text-6xl">
-          Welcome to Toko-On
-        </h1>
-        <p class="text-lg text-gray-400">
-          Discover our curated collection of elegant, high-quality products from Bandung. Experience
-          premium craftsmanship and style in every item.
+    <div class="grid min-h-[27rem] grid-cols-1 items-center gap-8 bg-[url('/images/hero-background.svg')] bg-cover bg-center bg-no-repeat py-12 sm:py-16 lg:grid-cols-[1fr_0.82fr] lg:gap-16">
+      <div class="flex flex-col items-start gap-5">
+        <p class="eyebrow">
+          Kaos Polos Bandung
         </p>
-        <div class="flex flex-col gap-4 sm:flex-row">
+        <h1 class="max-w-xl text-4xl font-bold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-6xl">
+          Nyaman dipakai, pas untuk sehari-hari.
+        </h1>
+        <p class="max-w-lg text-sm leading-6 text-gray-400 sm:text-base">
+          Koleksi kaos polos premium Bandung dengan bahan nyaman, fit pas, dan kualitas jahitan rapi. Cocok untuk kebutuhan harian, komunitas, hingga merchandise acara.
+        </p>
+        <div class="flex flex-col gap-3 sm:flex-row">
           <a href="/#products" class="btn-primary">
-            Explore Products
+            Lihat Koleksi
           </a>
-          <a href="/about" class="btn-secondary">
-            Learn More
+          <a href="#features" class="btn-secondary">
+            Kenapa Kami
           </a>
         </div>
       </div>
 
-      <!-- Hero Image Placeholder -->
-      <div class="flex items-center justify-center">
-        <div class="h-96 w-full rounded-2xl border-2 border-dashed border-dark-secondary bg-dark-primary">
-          <div class="flex h-full items-center justify-center text-gray-500">
-            <span>Hero Image</span>
-          </div>
-        </div>
+      <!-- Hero Image -->
+      <div class="relative flex items-center justify-center lg:justify-end">
+        <img
+          src="/images/hero-fallback.svg"
+          alt="Koleksi kaos polos premium Bandung"
+          width="1200"
+          height="900"
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
+          class="h-[22rem] w-full max-w-md rounded-md border border-dark-secondary bg-dark-primary object-cover shadow-2xl shadow-black/30"
+        />
       </div>
     </div>
 
+    <ProductGallery />
+
+    <!-- Products Preview Section -->
+    <section id="products" class="section-shell">
+      <div class="mb-6 flex items-end justify-between gap-4">
+        <div>
+          <p class="eyebrow mb-2">Pilihan Populer</p>
+          <h2 class="text-2xl font-bold tracking-tight text-white sm:text-3xl">
+            Koleksi Terfavorit
+          </h2>
+        </div>
+        <a href="#catalog" class="text-xs font-semibold text-emerald-400 hover:text-emerald-300">Lihat semua koleksi →</a>
+      </div>
+      <div class="flex snap-x gap-4 overflow-x-auto pb-3">
+        {products.slice(0, 4).map((product) => (
+          <a href={`/product/${product.slug}/`} class="group min-w-[13.5rem] snap-start sm:min-w-[16rem]">
+            <div class="overflow-hidden rounded-xl border border-dark-secondary bg-dark-primary shadow-lg shadow-black/10 transition-all duration-300 group-hover:-translate-y-1 group-hover:border-emerald-400/60">
+              <div class="aspect-square overflow-hidden">
+                <img
+                  src={product.image}
+                  alt={`${product.name} — kaos polos Bandung`}
+                  width="800"
+                  height="800"
+                  loading="lazy"
+                  decoding="async"
+                  class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+              </div>
+              <div class="p-3">
+                <h3 class="truncate text-xs font-semibold text-white">{product.name}</h3>
+                <p class="mt-1 text-xs font-bold text-emerald-400">Rp {product.price.toLocaleString('id-ID')}</p>
+                <p class="mt-1 text-[10px] text-gray-500">
+                  <span class="text-amber-300" aria-hidden="true">★</span> {product.rating} ({formatSold(product.sold)} Terjual)
+                </p>
+              </div>
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section id="catalog" class="section-shell">
+      <div class="mb-6 flex items-end justify-between gap-4">
+        <div>
+          <p class="eyebrow mb-2">Katalog Lengkap</p>
+          <h2 class="text-2xl font-bold tracking-tight text-white sm:text-3xl">
+            Semua Kaos Polos Bandung
+          </h2>
+        </div>
+        <p class="hidden max-w-xs text-right text-xs leading-5 text-gray-500 sm:block">Koleksi kaos polos premium Bandung dengan bahan nyaman, fit pas, dan kualitas jahitan rapi.</p>
+      </div>
+      <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+        {products.map((product) => (
+          <a href={`/product/${product.slug}/`} class="group min-w-0">
+            <div class="overflow-hidden rounded-xl border border-dark-secondary bg-dark-primary shadow-lg shadow-black/10 transition-all duration-300 group-hover:-translate-y-1 group-hover:border-emerald-400/60">
+              <div class="aspect-square overflow-hidden">
+                <img
+                  src={product.image}
+                  alt={`${product.name} — kaos polos Bandung`}
+                  width="800"
+                  height="800"
+                  loading="lazy"
+                  decoding="async"
+                  class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+              </div>
+              <div class="p-3">
+                <h3 class="truncate text-xs font-semibold text-white">{product.name}</h3>
+                <p class="mt-1 text-xs font-bold text-emerald-400">Rp {product.price.toLocaleString('id-ID')}</p>
+                <p class="mt-1 text-[10px] text-gray-500">
+                  <span class="text-amber-300" aria-hidden="true">★</span> {product.rating} ({formatSold(product.sold)} Terjual)
+                </p>
+              </div>
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+
     <!-- Features Section -->
-    <section id="features" class="mt-20 border-t border-dark-secondary pt-20">
-      <h2 class="mb-12 text-center text-3xl font-bold text-white sm:text-4xl">
-        Why Choose Toko-On?
-      </h2>
-      <div class="grid grid-cols-1 gap-8 md:grid-cols-3">
+    <section id="features" class="section-shell">
+      <div class="mb-8 text-center">
+        <p class="eyebrow mb-2">Kenapa kami</p>
+        <h2 class="text-2xl font-bold text-white sm:text-3xl">
+        Kenapa pilih Kaos Polos Bandung?
+        </h2>
+      </div>
+      <div class="grid grid-cols-1 gap-3 md:grid-cols-3">
         <div class="card">
-          <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-indigo-500/20">
-            <svg class="h-6 w-6 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <div class="mb-4 flex h-9 w-9 items-center justify-center rounded-md bg-emerald-400/10">
+            <svg class="h-5 w-5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
             </svg>
           </div>
-          <h3 class="mb-2 text-lg font-semibold text-white">Fast Shipping</h3>
-          <p class="text-sm text-gray-400">
-            Quick and reliable delivery to your doorstep within 2-5 business days.
+          <h3 class="mb-2 text-sm font-semibold text-white">Bahan Nyaman</h3>
+          <p class="text-xs leading-5 text-gray-400">
+            Katun combed dan cotton premium yang halus, dingin, dan tahan lama untuk dipakai sehari-hari.
           </p>
         </div>
 
         <div class="card">
-          <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-purple-500/20">
-            <svg class="h-6 w-6 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <div class="mb-4 flex h-9 w-9 items-center justify-center rounded-md bg-emerald-400/10">
+            <svg class="h-5 w-5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
             </svg>
           </div>
-          <h3 class="mb-2 text-lg font-semibold text-white">Quality Assured</h3>
-          <p class="text-sm text-gray-400">
-            Every product is carefully selected and tested for premium quality.
+          <h3 class="mb-2 text-sm font-semibold text-white">Kualitas Terjamin</h3>
+          <p class="text-xs leading-5 text-gray-400">
+            Setiap produk kami melalui proses quality check agar hasil jahitan dan warna tetap konsisten.
           </p>
         </div>
 
         <div class="card">
-          <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-pink-500/20">
-            <svg class="h-6 w-6 text-pink-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z"></path>
+          <div class="mb-4 flex h-9 w-9 items-center justify-center rounded-md bg-emerald-400/10">
+            <svg class="h-5 w-5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h10M9 5h6a2 2 0 012 2v12a2 2 0 01-2 2H9a2 2 0 01-2-2V7a2 2 0 012-2z"></path>
             </svg>
           </div>
-          <h3 class="mb-2 text-lg font-semibold text-white">24/7 Support</h3>
-          <p class="text-sm text-gray-400">
-            Dedicated customer support available round the clock for your convenience.
+          <h3 class="mb-2 text-sm font-semibold text-white">Pesan Mudah</h3>
+          <p class="text-xs leading-5 text-gray-400">
+            Proses pemesanan cepat, pengiriman terjamin, dan siap melayani kebutuhan pribadi maupun komunitas.
           </p>
         </div>
       </div>
     </section>
 
-    <!-- Products Preview Section -->
-    <section id="products" class="mt-20 border-t border-dark-secondary pt-20">
-      <h2 class="mb-12 text-center text-3xl font-bold text-white sm:text-4xl">
-        Featured Products
-      </h2>
-      <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {[1, 2, 3].map((item) => (
-          <div class="card group overflow-hidden">
-            <div class="mb-4 aspect-square w-full rounded-lg border border-dark-secondary bg-dark-bg group-hover:border-indigo-400/50">
-              <div class="flex h-full items-center justify-center text-gray-500">
-                <span>Product Image</span>
-              </div>
-            </div>
-            <h3 class="mb-2 text-lg font-semibold text-white">Product {item}</h3>
-            <p class="mb-4 text-sm text-gray-400">High-quality product description goes here</p>
-            <div class="flex items-center justify-between">
-              <span class="text-xl font-bold text-indigo-400">$99.99</span>
-              <a href={`/product/product-${item}`} class="rounded-lg bg-indigo-500/20 px-4 py-2 text-sm font-medium text-indigo-400 hover:bg-indigo-500/30">
-                View Details
-              </a>
-            </div>
-          </div>
-        ))}
+    <section class="section-shell">
+      <div class="card flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
+        <div>
+          <h2 class="text-lg font-bold text-white">Butuh panduan ukuran atau info pengiriman?</h2>
+          <p class="mt-1 text-xs text-gray-400">Baca artikel dan pertanyaan umum seputar kaos polos Bandung sebelum memesan.</p>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <a href="/blog/" class="btn-secondary">Baca Blog</a>
+          <a href="/faq/" class="btn-secondary">Lihat FAQ</a>
+        </div>
       </div>
     </section>
   </section>

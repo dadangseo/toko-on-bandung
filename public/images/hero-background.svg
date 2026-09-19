@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 640" width="1440" height="640" preserveAspectRatio="xMidYMid slice" role="presentation" focusable="false">
+  <defs>
+    <linearGradient id="hbBase" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#050912"/>
+      <stop offset="0.45" stop-color="#070e1a"/>
+      <stop offset="1" stop-color="#0b1424"/>
+    </linearGradient>
+
+    <radialGradient id="hbGlowEmerald" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#35d399" stop-opacity="0.45"/>
+      <stop offset="0.4" stop-color="#35d399" stop-opacity="0.15"/>
+      <stop offset="1" stop-color="#35d399" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="hbGlowCyan" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#38bdf8" stop-opacity="0.3"/>
+      <stop offset="0.45" stop-color="#38bdf8" stop-opacity="0.09"/>
+      <stop offset="1" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="hbGlowViolet" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#8b5cf6" stop-opacity="0.24"/>
+      <stop offset="0.5" stop-color="#8b5cf6" stop-opacity="0.07"/>
+      <stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="hbGridFade" cx="0.72" cy="0.28" r="0.78">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.6"/>
+      <stop offset="0.5" stop-color="#ffffff" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+
+    <mask id="hbGridMask">
+      <rect width="1440" height="640" fill="url(#hbGridFade)"/>
+    </mask>
+
+    <pattern id="hbGrid" width="60" height="60" patternUnits="userSpaceOnUse">
+      <path d="M60 0H0V60" fill="none" stroke="#5eead4" stroke-opacity="0.14" stroke-width="1"/>
+    </pattern>
+
+    <linearGradient id="hbStreak" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#5eead4" stop-opacity="0"/>
+      <stop offset="0.45" stop-color="#5eead4" stop-opacity="0.5"/>
+      <stop offset="0.72" stop-color="#38bdf8" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#38bdf8" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="hbRibbon" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#35d399" stop-opacity="0.05"/>
+      <stop offset="0.5" stop-color="#5eead4" stop-opacity="0.2"/>
+      <stop offset="1" stop-color="#8b5cf6" stop-opacity="0.05"/>
+    </linearGradient>
+
+    <linearGradient id="hbScrimLeft" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#050912" stop-opacity="0.88"/>
+      <stop offset="0.4" stop-color="#050912" stop-opacity="0.4"/>
+      <stop offset="0.75" stop-color="#050912" stop-opacity="0.06"/>
+      <stop offset="1" stop-color="#050912" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="hbFadeTop" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#050912" stop-opacity="0.8"/>
+      <stop offset="1" stop-color="#050912" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="hbFadeBottom" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#050912" stop-opacity="0"/>
+      <stop offset="0.6" stop-color="#050912" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#050912" stop-opacity="0.9"/>
+    </linearGradient>
+
+    <linearGradient id="hbFadeRight" x1="1" y1="0" x2="0" y2="0">
+      <stop offset="0" stop-color="#050912" stop-opacity="0.55"/>
+      <stop offset="0.35" stop-color="#050912" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1440" height="640" fill="url(#hbBase)"/>
+  <rect width="1440" height="640" fill="url(#hbGrid)" mask="url(#hbGridMask)"/>
+
+  <ellipse cx="1128" cy="228" rx="430" ry="352" fill="url(#hbGlowEmerald)"/>
+  <ellipse cx="742" cy="524" rx="432" ry="296" fill="url(#hbGlowCyan)"/>
+  <ellipse cx="724" cy="104" rx="368" ry="252" fill="url(#hbGlowViolet)"/>
+
+  <g fill="none" stroke="url(#hbStreak)" stroke-width="1">
+    <path d="M600 700 L1180 -60"/>
+    <path d="M712 720 L1260 -20" stroke-opacity="0.75"/>
+    <path d="M828 740 L1340 40" stroke-opacity="0.5"/>
+    <path d="M944 760 L1420 110" stroke-opacity="0.3"/>
+  </g>
+
+  <path
+    d="M980 -40 C1108 96 1268 140 1500 168"
+    fill="none"
+    stroke="url(#hbRibbon)"
+    stroke-width="1.5"
+  />
+  <path
+    d="M1012 -40 C1140 128 1300 176 1500 210"
+    fill="none"
+    stroke="url(#hbRibbon)"
+    stroke-width="1"
+    stroke-opacity="0.7"
+  />
+
+  <g fill="#5eead4">
+    <circle cx="900" cy="164" r="2.6" fill-opacity="0.55"/>
+    <circle cx="1080" cy="284" r="2.6" fill-opacity="0.45"/>
+    <circle cx="960" cy="404" r="2.2" fill-opacity="0.35"/>
+    <circle cx="1200" cy="164" r="2.2" fill-opacity="0.4"/>
+    <circle cx="1140" cy="464" r="2" fill-opacity="0.3"/>
+    <circle cx="780" cy="104" r="2" fill-opacity="0.3"/>
+  </g>
+  <g fill="none" stroke="#5eead4" stroke-width="1">
+    <circle cx="1080" cy="284" r="9" stroke-opacity="0.22"/>
+    <circle cx="960" cy="404" r="14" stroke-opacity="0.12"/>
+  </g>
+
+  <rect width="1440" height="640" fill="url(#hbScrimLeft)"/>
+  <rect width="300" height="640" x="1140" fill="url(#hbFadeRight)"/>
+  <rect width="1440" height="130" fill="url(#hbFadeTop)"/>
+  <rect width="1440" height="300" y="340" fill="url(#hbFadeBottom)"/>
+</svg>

@@ -3,11 +3,13 @@ import { persistentAtom } from '@nanostores/persistent';
 export interface CartItem {
   id: string;
   name: string;
+  image?: string;
   price: number;
   size: string;
   color: string;
   quantity: number;
   weight: number; // in grams
+  note?: string;
 }
 
 export interface Cart {
@@ -24,7 +26,7 @@ const defaultCart: Cart = {
  * Persistent Nano Store for shopping cart
  * Uses browser localStorage to persist cart state across sessions
  */
-export const cartStore = persistentAtom<Cart>('toko-on-bandung-cart', defaultCart, {
+export const cartStore = persistentAtom<Cart>('kaos-polos-bandung-cart', defaultCart, {
   encode: JSON.stringify,
   decode: JSON.parse,
 });
@@ -34,33 +36,36 @@ export const cartStore = persistentAtom<Cart>('toko-on-bandung-cart', defaultCar
  * @param item - The cart item to add
  */
 export const addToCart = (item: Omit<CartItem, 'quantity'> & { quantity?: number }): void => {
-  cartStore.set((currentCart) => {
-    const existingItem = currentCart.items.find(
-      (cartItem) =>
-        cartItem.id === item.id &&
-        cartItem.size === item.size &&
-        cartItem.color === item.color
-    );
+  const currentCart = cartStore.get();
+  const quantity = item.quantity || 1;
+  const existingItem = currentCart.items.find(
+    (cartItem) =>
+      String(cartItem.id) === String(item.id) &&
+      cartItem.size === item.size &&
+      cartItem.color === item.color
+  );
+  const items = existingItem
+    ? currentCart.items.map((cartItem) =>
+        cartItem === existingItem
+          ? { ...cartItem, quantity: cartItem.quantity + quantity }
+          : cartItem
+      )
+    : [
+        ...currentCart.items,
+        {
+          id: String(item.id),
+          name: item.name,
+          image: item.image,
+          price: item.price,
+          size: item.size,
+          color: item.color,
+          quantity,
+          weight: item.weight,
+          note: item.note?.trim() || undefined,
+        },
+      ];
 
-    if (existingItem) {
-      existingItem.quantity += item.quantity || 1;
-    } else {
-      currentCart.items.push({
-        id: item.id,
-        name: item.name,
-        price: item.price,
-        size: item.size,
-        color: item.color,
-        quantity: item.quantity || 1,
-        weight: item.weight,
-      });
-    }
-
-    return {
-      ...currentCart,
-      lastUpdated: Date.now(),
-    };
-  });
+  cartStore.set({ items, lastUpdated: Date.now() });
 };
 
 /**
@@ -68,11 +73,12 @@ export const addToCart = (item: Omit<CartItem, 'quantity'> & { quantity?: number
  * @param itemId - The unique identifier of the cart item
  */
 export const removeFromCart = (itemId: string): void => {
-  cartStore.set((currentCart) => ({
+  const currentCart = cartStore.get();
+  cartStore.set({
     ...currentCart,
-    items: currentCart.items.filter((item) => item.id !== itemId),
+    items: currentCart.items.filter((item) => String(item.id) !== String(itemId)),
     lastUpdated: Date.now(),
-  }));
+  });
 };
 
 /**
@@ -81,23 +87,14 @@ export const removeFromCart = (itemId: string): void => {
  * @param quantity - The new quantity (0 removes the item)
  */
 export const updateCartItemQuantity = (itemId: string, quantity: number): void => {
-  cartStore.set((currentCart) => {
-    if (quantity <= 0) {
-      return {
-        ...currentCart,
-        items: currentCart.items.filter((item) => item.id !== itemId),
-        lastUpdated: Date.now(),
-      };
-    }
+  const currentCart = cartStore.get();
+  const items = quantity <= 0
+    ? currentCart.items.filter((item) => String(item.id) !== String(itemId))
+    : currentCart.items.map((item) =>
+      String(item.id) === String(itemId) ? { ...item, quantity } : item
+      );
 
-    return {
-      ...currentCart,
-      items: currentCart.items.map((item) =>
-        item.id === itemId ? { ...item, quantity } : item
-      ),
-      lastUpdated: Date.now(),
-    };
-  });
+  cartStore.set({ ...currentCart, items, lastUpdated: Date.now() });
 };
 
 /**

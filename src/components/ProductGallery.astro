@@ -1,0 +1,80 @@
+---
+import { products } from '../data/products';
+import { formatSold } from '../utils/format';
+
+interface Props {
+  limit?: number;
+  title?: string;
+  eyebrow?: string;
+  description?: string;
+  id?: string;
+}
+
+const {
+  limit = 4,
+  title = 'Galeri Kaos Polos Bandung',
+  eyebrow = 'Galeri produk',
+  description = 'Lihat lebih dekat tekstur bahan, warna, dan potongan kaos polos premium Bandung sebelum memesan.',
+  id = 'galeri',
+} = Astro.props;
+
+const headingId = `${id}-heading`;
+const galleryItems = products.slice(0, limit);
+const gallerySizes = '(min-width: 1024px) 22vw, (min-width: 640px) 30vw, 45vw';
+const webpWidths = [400, 800];
+
+const webpSrcset = (src: string) =>
+  webpWidths
+    .map((width) => `${src.replace(/\.(png|jpe?g)$/i, `-${width}.webp`)} ${width}w`)
+    .join(', ');
+---
+
+<section id={id} class="section-shell" aria-labelledby={headingId}>
+  <div class="mb-6 flex items-end justify-between gap-4">
+    <div>
+      <p class="eyebrow mb-2">{eyebrow}</p>
+      <h2 id={headingId} class="text-2xl font-bold tracking-tight text-white sm:text-3xl">
+        {title}
+      </h2>
+    </div>
+    <p class="hidden max-w-xs text-right text-xs leading-5 text-gray-500 sm:block">{description}</p>
+  </div>
+
+  <ul class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+    {galleryItems.map((product) => (
+      <li class="min-w-0">
+        <a href={`/product/${product.slug}/`} class="group block min-w-0">
+          <figure class="overflow-hidden rounded-xl border border-dark-secondary bg-dark-primary shadow-lg shadow-black/10 transition-all duration-300 group-hover:-translate-y-1 group-hover:border-emerald-400/60">
+            <div class="aspect-square overflow-hidden">
+              <picture>
+                <source
+                  type="image/webp"
+                  srcset={webpSrcset(product.galleryImage)}
+                  sizes={gallerySizes}
+                />
+                <img
+                  src={product.galleryImage}
+                  alt={`${product.name} — kaos polos premium Bandung`}
+                  width="800"
+                  height="800"
+                  loading="lazy"
+                  decoding="async"
+                  class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+              </picture>
+            </div>
+            <figcaption class="p-3">
+              <h3 class="truncate text-xs font-semibold text-white">{product.name}</h3>
+              <p class="mt-1 text-xs font-bold text-emerald-400">
+                Rp {product.price.toLocaleString('id-ID')}
+              </p>
+              <p class="mt-1 text-[10px] text-gray-500">
+                <span class="text-amber-300" aria-hidden="true">★</span> {product.rating} ({formatSold(product.sold)} Terjual)
+              </p>
+            </figcaption>
+          </figure>
+        </a>
+      </li>
+    ))}
+  </ul>
+</section>

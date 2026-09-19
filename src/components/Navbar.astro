@@ -1,81 +1,115 @@
 ---
 import type { Cart } from '../store/cart';
+import { site } from '../data/site';
 
 interface Props {
   cartItemCount?: number;
 }
 
 const { cartItemCount = 0 } = Astro.props;
+
+const navLinks = [
+  { href: '/', label: 'Beranda' },
+  { href: '/#products', label: 'Koleksi' },
+  { href: '/blog/', label: 'Blog' },
+  { href: '/faq/', label: 'FAQ' },
+  { href: '/contact/', label: 'Kontak' },
+];
 ---
 
-<nav class="sticky top-0 z-50 border-b border-dark-secondary bg-dark-bg">
-  <div class="mx-auto max-w-7xl px-4 py-4 sm:px-6 lg:px-8">
-    <div class="flex items-center justify-between">
+<nav class="sticky top-0 z-50 border-b border-dark-secondary/70 bg-dark-bg/95 backdrop-blur" aria-label="Navigasi utama">
+  <div class="mx-auto max-w-7xl px-4 py-3 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between gap-4">
       <!-- Logo -->
-      <a href="/" class="flex items-center gap-2">
-        <div
-          class="flex h-10 w-10 items-center justify-center rounded-lg bg-gradient-to-br from-indigo-500 to-purple-600"
-        >
-          <span class="text-lg font-bold text-white">TB</span>
-        </div>
-        <span class="text-xl font-bold text-white">Toko-On</span>
+      <a href="/" class="flex min-w-0 items-center gap-2" aria-label={`${site.name} — Beranda`}>
+        <img
+          src={site.logoMark}
+          alt=""
+          width="36"
+          height="36"
+          decoding="async"
+          class="h-9 w-9 shrink-0"
+        />
+        <span class="truncate text-sm font-bold tracking-tight text-white">{site.name}</span>
       </a>
 
       <!-- Navigation Links -->
-      <div class="hidden gap-8 md:flex">
-        <a
-          href="/"
-          class="text-sm font-medium text-gray-300 transition-colors hover:text-white"
-        >
-          Home
-        </a>
-        <a
-          href="/#products"
-          class="text-sm font-medium text-gray-300 transition-colors hover:text-white"
-        >
-          Products
-        </a>
-        <a
-          href="/about"
-          class="text-sm font-medium text-gray-300 transition-colors hover:text-white"
-        >
-          About
-        </a>
-        <a
-          href="/contact"
-          class="text-sm font-medium text-gray-300 transition-colors hover:text-white"
-        >
-          Contact
-        </a>
+      <div class="hidden gap-7 md:flex">
+        {navLinks.map((link) => (
+          <a
+            href={link.href}
+            class="text-xs font-medium text-gray-300 transition-colors hover:text-emerald-300"
+          >
+            {link.label}
+          </a>
+        ))}
       </div>
 
-      <!-- Cart Button -->
-      <a
-        href="/checkout"
-        class="relative flex items-center gap-2 rounded-lg bg-dark-accent/10 px-4 py-2 text-sm font-medium text-indigo-400 transition-colors hover:bg-dark-accent/20"
-      >
-        <svg
-          class="h-5 w-5"
-          fill="none"
-          stroke="currentColor"
-          viewBox="0 0 24 24"
+      <div class="flex shrink-0 items-center gap-2">
+        <!-- Cart Button -->
+        <a
+          href="/checkout/"
+          aria-label="Keranjang belanja"
+          class="relative flex items-center gap-2 rounded-md border border-dark-secondary bg-dark-primary px-3 py-2 text-xs font-medium text-gray-200 transition-colors hover:border-emerald-400"
         >
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="2"
-            d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2 9m10 0h2m-2 0a2 2 0 100 4 2 2 0 000-4zm-10 0a2 2 0 100 4 2 2 0 000-4z"
-          ></path>
-        </svg>
-        <span>Cart</span>
-        {cartItemCount > 0 && (
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007zM8.625 10.5a.375.375 0 11-.75 0 .375.375 0 01.75 0zm7.5 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"></path>
+          </svg>
+          <span class="hidden sm:inline">Keranjang</span>
           <span
-            class="absolute -right-2 -top-2 flex h-5 w-5 items-center justify-center rounded-full bg-red-500 text-xs font-bold text-white"
+            data-cart-badge
+            class="hidden absolute -right-2 -top-2 flex h-5 min-w-5 items-center justify-center rounded-full bg-emerald-400 px-1 text-[10px] font-bold text-slate-950"
+            aria-live="polite"
           >
-            {cartItemCount}
+            {cartItemCount > 0 ? cartItemCount : 0}
           </span>
-        )}
-      </a>
+        </a>
+
+        <!-- Mobile Hamburger Button -->
+        <button
+          type="button"
+          id="mobile-menu-toggle"
+          class="inline-flex h-10 w-10 items-center justify-center rounded-md border border-dark-secondary bg-dark-primary text-gray-200 transition-colors hover:border-emerald-400 hover:text-emerald-300 md:hidden"
+          aria-label="Buka menu navigasi"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+        >
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden border-t border-dark-secondary/70 pt-3 md:hidden">
+      <div class="grid gap-1 pb-1">
+        {navLinks.map((link) => (
+          <a
+            href={link.href}
+            class="rounded-md px-3 py-2 text-sm font-medium text-gray-300 transition-colors hover:bg-dark-primary hover:text-emerald-300"
+          >
+            {link.label}
+          </a>
+        ))}
+        <a
+          href="/checkout/"
+          class="rounded-md px-3 py-2 text-sm font-medium text-gray-300 transition-colors hover:bg-dark-primary hover:text-emerald-300"
+        >
+          Checkout
+        </a>
+      </div>
     </div>
   </div>
 </nav>
+
+<script>
+  const menuToggle = document.querySelector<HTMLButtonElement>('#mobile-menu-toggle');
+  const mobileMenu = document.querySelector<HTMLElement>('#mobile-menu');
+
+  menuToggle?.addEventListener('click', () => {
+    const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
+    menuToggle.setAttribute('aria-expanded', String(!isOpen));
+    menuToggle.setAttribute('aria-label', isOpen ? 'Buka menu navigasi' : 'Tutup menu navigasi');
+    mobileMenu?.classList.toggle('hidden', isOpen);
+  });
+</script>

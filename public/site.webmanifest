@@ -1,0 +1,24 @@
+{
+  "name": "Kaos Polos Bandung",
+  "short_name": "Kaos Polos Bandung",
+  "description": "Toko kaos polos premium Bandung untuk kebutuhan harian, event, dan merchandise.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#050912",
+  "theme_color": "#050912",
+  "lang": "id",
+  "icons": [
+    {
+      "src": "/images/logo-mark.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/images/logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

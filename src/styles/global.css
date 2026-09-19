@@ -1,3 +1,8 @@
+@import '@fontsource/plus-jakarta-sans/latin-400.css';
+@import '@fontsource/plus-jakarta-sans/latin-500.css';
+@import '@fontsource/plus-jakarta-sans/latin-600.css';
+@import '@fontsource/plus-jakarta-sans/latin-700.css';
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -8,28 +13,41 @@
   }
 
   body {
-    @apply bg-dark-bg text-gray-200;
+    @apply bg-dark-bg text-gray-200 antialiased;
+    background-image: linear-gradient(180deg, rgba(13, 21, 35, 0.45), transparent 28rem);
   }
 
   a {
     @apply transition-colors duration-200;
   }
+
+  img {
+    @apply max-w-full;
+  }
 }
 
 @layer components {
   .btn-primary {
-    @apply inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-indigo-500 to-purple-600 px-6 py-3 font-medium text-white transition-all hover:shadow-lg hover:shadow-indigo-500/50 active:scale-95;
+    @apply inline-flex items-center justify-center gap-2 rounded-md bg-emerald-400 px-5 py-3 text-sm font-bold text-slate-950 transition-all hover:bg-emerald-300 active:scale-95;
   }
 
   .btn-secondary {
-    @apply inline-flex items-center gap-2 rounded-lg border border-dark-secondary bg-dark-primary px-6 py-3 font-medium text-gray-300 transition-all hover:border-indigo-400 hover:text-indigo-400 active:scale-95;
+    @apply inline-flex items-center justify-center gap-2 rounded-md border border-dark-secondary bg-dark-primary px-5 py-3 text-sm font-medium text-gray-200 transition-all hover:border-emerald-400 hover:text-emerald-300 active:scale-95;
   }
 
   .card {
-    @apply rounded-lg border border-dark-secondary bg-dark-primary p-6 transition-all hover:border-indigo-400/50;
+    @apply rounded-md border border-dark-secondary bg-dark-primary p-5 transition-all hover:border-emerald-400/50;
   }
 
   .input {
-    @apply rounded-lg border border-dark-secondary bg-dark-bg px-4 py-3 text-gray-200 placeholder-gray-500 transition-colors focus:border-indigo-400 focus:outline-none focus:ring-2 focus:ring-indigo-400/20;
+    @apply rounded-md border border-dark-secondary bg-dark-bg px-4 py-3 text-gray-200 placeholder-gray-500 transition-colors focus:border-emerald-400 focus:outline-none focus:ring-2 focus:ring-emerald-400/20;
+  }
+
+  .eyebrow {
+    @apply text-[10px] font-bold uppercase tracking-[0.18em] text-emerald-400;
+  }
+
+  .section-shell {
+    @apply border-t border-dark-secondary/70 py-14 sm:py-20;
   }
 }

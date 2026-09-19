@@ -6,20 +6,31 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview",
-    "astro": "astro"
+    "preview": "npm run build && wrangler dev",
+    "astro": "astro",
+    "deploy": "npm run build && wrangler deploy",
+    "cf-typegen": "wrangler types"
   },
   "dependencies": {
-    "astro": "^4.8.0",
-    "@astrojs/cloudflare": "^7.3.0",
-    "@astrojs/tailwind": "^0.4.1",
-    "tailwindcss": "^3.4.1",
+    "@astrojs/cloudflare": "12.2.0",
+    "@astrojs/react": "^4.4.2",
+    "@astrojs/rss": "^4.0.19",
+    "@astrojs/sitemap": "^3.7.4",
+    "@astrojs/tailwind": "5.1.5",
+    "@fontsource/plus-jakarta-sans": "^5.3.0",
+    "@keystatic/astro": "6.0.0",
+    "@keystatic/core": "0.6.9",
+    "@nanostores/persistent": "^0.10.2",
+    "astro": "5.0.0",
     "nanostores": "^0.10.3",
-    "@nanostores/persistent": "^0.10.2"
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "tailwindcss": "^3.4.1"
   },
   "devDependencies": {
+    "@types/node": "^20.10.6",
     "typescript": "^5.3.3",
-    "@types/node": "^20.10.6"
+    "wrangler": "^4.131.1"
   },
   "engines": {
     "node": ">=18.17.0"

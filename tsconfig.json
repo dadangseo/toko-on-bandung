@@ -1,16 +1,27 @@
 {
-  "extends": "astro/tsconfigs/strict",
-  "compilerOptions": {
-    "jsx": "react-jsx",
-    "jsxImportSource": "astro",
-    "strict": true,
-    "moduleResolution": "bundler",
-    "allowJs": true,
-    "checkJs": false,
-    "skipLibCheck": true,
-    "lib": ["ESNext", "DOM", "DOM.Iterable"],
-    "paths": {
-      "@/*": ["./src/*"]
-    }
-  }
+	"extends": "./node_modules/astro/tsconfigs/strict.json",
+	"compilerOptions": {
+		"jsx": "react-jsx",
+		"jsxImportSource": "astro",
+		"strict": true,
+		"moduleResolution": "bundler",
+		"allowJs": true,
+		"checkJs": false,
+		"skipLibCheck": true,
+		"lib": [
+			"ESNext",
+			"DOM",
+			"DOM.Iterable"
+		],
+		"paths": {
+			"@/*": [
+				"./src/*"
+			]
+		}
+	},
+	"include": [
+		"src",
+		"worker-configuration.d.ts",
+		"./worker-configuration.d.ts"
+	]
 }
