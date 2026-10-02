@@ -18,7 +18,7 @@ export const site = {
   ogImageHeight: 630,
   rss: '/rss.xml',
   twitter: '',
-  whatsapp: '628121234567890',
+  whatsapp: '6281320006104',
   social: {
     instagram: 'https://instagram.com/kaospolosbandung',
   },
@@ -27,7 +27,7 @@ export const site = {
     url: '/about',
   },
   contact: {
-    telephone: '+62-812-3456-7890',
+    telephone: '+62-813-2000-6104',
     email: 'hello@kaospolosbandung.com',
     areaServed: 'ID',
   },

@@ -1,0 +1,190 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import { products } from '../data/products';
+import { site, absoluteUrl } from '../data/site';
+import { formatSold } from '../utils/format';
+
+export const prerender = true;
+
+const title = `Pencarian Kaos Polos Bandung | ${site.name}`;
+const description = 'Cari kaos polos Bandung premium sesuai kebutuhanmu. Telusuri koleksi kaos polos Bandung berdasarkan nama, warna, dan ukuran dengan bahan nyaman dan kualitas premium.';
+const keywords = 'cari kaos polos Bandung, pencarian kaos polos, kaos polos premium Bandung, kaos polos Bandung, baju polos Bandung';
+const canonicalUrl = absoluteUrl('/search');
+
+const itemListSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  '@id': `${canonicalUrl}#hasil-pencarian`,
+  name: 'Hasil Pencarian Kaos Polos Bandung',
+  numberOfItems: products.length,
+  itemListElement: products.map((product, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    url: absoluteUrl(`/product/${product.slug}`),
+    item: {
+      '@type': 'Product',
+      name: product.name,
+      image: absoluteUrl(product.image),
+      brand: { '@type': 'Brand', name: site.name },
+      aggregateRating: {
+        '@type': 'AggregateRating',
+        ratingValue: product.rating,
+        bestRating: 5,
+        worstRating: 1,
+        reviewCount: product.reviews,
+      },
+      offers: {
+        '@type': 'Offer',
+        price: product.price,
+        priceCurrency: 'IDR',
+        availability: 'https://schema.org/InStock',
+        url: absoluteUrl(`/product/${product.slug}`),
+      },
+    },
+  })),
+};
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Beranda', item: absoluteUrl('/') },
+    { '@type': 'ListItem', position: 2, name: 'Pencarian', item: canonicalUrl },
+  ],
+};
+---
+
+<MainLayout {title} {description} {keywords} {canonicalUrl} schema={[itemListSchema, breadcrumbSchema]}>
+  <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+    <div class="mb-8 max-w-2xl">
+      <p class="eyebrow mb-2">Pencarian</p>
+      <h1 class="text-3xl font-bold tracking-tight text-white sm:text-4xl">Cari Kaos Polos Bandung</h1>
+      <p class="mt-4 text-sm leading-6 text-gray-400">
+        Temukan kaos polos premium sesuai kebutuhanmu. Cari berdasarkan nama, warna, atau ukuran koleksi {site.name}.
+      </p>
+    </div>
+
+    <form id="search-form" action="/search/" method="get" role="search" class="relative max-w-2xl">
+      <label for="search-input" class="sr-only">Cari produk</label>
+      <input
+        id="search-input"
+        name="q"
+        type="search"
+        autocomplete="off"
+        placeholder="Cari kaos polos, warna, atau ukuran..."
+        class="input w-full pr-24"
+      />
+      <button
+        type="submit"
+        class="absolute right-2 top-1/2 inline-flex -translate-y-1/2 items-center gap-2 rounded-md bg-emerald-400 px-3 py-2 text-xs font-bold text-slate-950 transition-all hover:bg-emerald-300 active:scale-95"
+      >
+        <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"></path>
+        </svg>
+        <span>Cari</span>
+      </button>
+    </form>
+
+    <section class="section-shell">
+      <div class="mb-6 flex items-end justify-between gap-4">
+        <div>
+          <p class="eyebrow mb-2">Hasil Pencarian</p>
+          <h2 class="text-2xl font-bold tracking-tight text-white sm:text-3xl">Koleksi Kaos Polos</h2>
+        </div>
+        <p class="text-right text-xs leading-5 text-gray-500">
+          <span id="search-count">{products.length}</span> produk ditemukan
+        </p>
+      </div>
+
+      <ul id="search-results" class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+        {products.map((product) => {
+          const searchText = [
+            product.name,
+            product.description,
+            product.colors.join(' '),
+            product.sizes.join(' '),
+          ]
+            .join(' ')
+            .toLowerCase();
+          return (
+            <li data-product-card data-search-text={searchText} class="min-w-0">
+              <a href={`/product/${product.slug}/`} class="group block min-w-0">
+                <div class="overflow-hidden rounded-xl border border-dark-secondary bg-dark-primary shadow-lg shadow-black/10 transition-all duration-300 group-hover:-translate-y-1 group-hover:border-emerald-400/60">
+                  <div class="aspect-square overflow-hidden">
+                    <img
+                      src={product.image}
+                      alt={`${product.name} — kaos polos Bandung`}
+                      width="800"
+                      height="800"
+                      loading="lazy"
+                      decoding="async"
+                      class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                  </div>
+                  <div class="p-3">
+                    <h3 class="truncate text-xs font-semibold text-white">{product.name}</h3>
+                    <p class="mt-1 text-xs font-bold text-emerald-400">Rp {product.price.toLocaleString('id-ID')}</p>
+                    <p class="mt-1 text-[10px] text-gray-500">
+                      <span class="text-amber-300" aria-hidden="true">★</span> {product.rating} ({formatSold(product.sold)} Terjual)
+                    </p>
+                  </div>
+                </div>
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+
+      <div
+        id="search-empty"
+        class="card mt-6 flex hidden flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between"
+        role="status"
+      >
+        <div>
+          <h3 class="text-sm font-semibold text-white">Produk tidak ditemukan</h3>
+          <p class="mt-1 text-xs text-gray-400">Coba kata kunci lain seperti "oversize", "navy", atau "heavy cotton".</p>
+        </div>
+        <a href="/#catalog" class="btn-secondary">Lihat semua koleksi</a>
+      </div>
+    </section>
+  </section>
+
+  <script>
+    const form = document.getElementById('search-form') as HTMLFormElement | null;
+    const input = document.getElementById('search-input') as HTMLInputElement | null;
+    const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-product-card]'));
+    const countEl = document.getElementById('search-count');
+    const emptyEl = document.getElementById('search-empty');
+
+    const applyFilter = (value: string): void => {
+      const terms = value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+      let visible = 0;
+
+      cards.forEach((card) => {
+        const text = card.dataset.searchText ?? '';
+        const matches = terms.every((term) => text.includes(term));
+        card.classList.toggle('hidden', !matches);
+        if (matches) visible += 1;
+      });
+
+      if (countEl) countEl.textContent = String(visible);
+      if (emptyEl) emptyEl.classList.toggle('hidden', visible !== 0);
+    };
+
+    const initialQuery = new URLSearchParams(window.location.search).get('q') ?? '';
+    if (input) input.value = initialQuery;
+    applyFilter(initialQuery);
+
+    input?.addEventListener('input', () => applyFilter(input.value));
+
+    form?.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const value = input?.value.trim() ?? '';
+      applyFilter(value);
+
+      const url = new URL(window.location.href);
+      if (value) url.searchParams.set('q', value);
+      else url.searchParams.delete('q');
+      window.history.replaceState({}, '', url);
+    });
+  </script>
+</MainLayout>
