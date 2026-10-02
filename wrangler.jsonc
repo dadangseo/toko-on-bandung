@@ -1,6 +1,7 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "toko-on-bandung",
+  "account_id": "96da71bcf0dfa5219b8d1af279ac8737",
   "main": "dist/_worker.js/index.js",
   "compatibility_date": "2026-09-11",
   "compatibility_flags": [
