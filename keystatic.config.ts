@@ -42,18 +42,29 @@ export default config({
       path: 'src/content/blog/*',
       format: { contentField: 'content' },
       schema: {
-        title: fields.text({ label: 'Judul Artikel' }),
-        description: fields.text({ label: 'Deskripsi Singkat' }),
-        pubDate: fields.date({ label: 'Tanggal Rilis' }),
+        title: fields.slug({ name: { label: 'Judul Artikel' } }),
+        description: fields.text({ label: 'Deskripsi Singkat', multiline: true }),
+        pubDate: fields.date({ label: 'Tanggal Rilis (opsional)', validation: { isRequired: false } }),
+        category: fields.select({
+          label: 'Kategori',
+          options: [
+            { label: 'Panduan', value: 'Panduan' },
+            { label: 'Gaya', value: 'Gaya' },
+            { label: 'Tips', value: 'Tips' },
+            { label: 'Info', value: 'Info' },
+          ],
+          defaultValue: 'Panduan',
+        }),
         image: fields.image({
           label: 'Gambar Sampul',
           directory: 'public/images/uploads',
           publicPath: '/images/uploads',
         }),
-        tags: fields.array(fields.text({ label: 'Tag' }), {
-          label: 'Kategori / Tags',
+        relatedProducts: fields.array(fields.text({ label: 'Slug Produk' }), {
+          label: 'Produk yang dibahas',
+          itemLabel: (props) => props.value,
         }),
-        content: fields.mdx({ label: 'Isi Konten Artikel' }),
+        content: fields.markdoc({ label: 'Isi Konten Artikel', extension: 'md' }),
       },
     }),
   },
