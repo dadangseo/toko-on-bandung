@@ -53,7 +53,6 @@ const globalSchema = {
       },
       image: logoUrl,
       description: site.description,
-      sameAs: [site.social.instagram],
       address: {
         '@type': 'PostalAddress',
         addressLocality: site.address.locality,
@@ -65,7 +64,6 @@ const globalSchema = {
         '@type': 'ContactPoint',
         contactType: 'sales',
         telephone: site.contact.telephone,
-        email: site.contact.email,
         areaServed: 'ID',
         availableLanguage: ['id'],
       },

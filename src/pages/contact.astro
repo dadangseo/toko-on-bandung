@@ -17,8 +17,6 @@ const contactSchema = {
   image: absoluteUrl(site.logo),
   logo: absoluteUrl(site.logo),
   telephone: site.contact.telephone,
-  email: site.contact.email,
-  sameAs: [site.social.instagram],
   address: {
     '@type': 'PostalAddress',
     addressLocality: site.address.locality,
@@ -61,18 +59,6 @@ const breadcrumbSchema = {
             <strong class="text-white">WhatsApp:</strong>
             <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" class="text-emerald-400 hover:text-emerald-300">
               +62 813-2000-6104
-            </a>
-          </li>
-          <li>
-            <strong class="text-white">Instagram:</strong>
-            <a href={site.social.instagram} target="_blank" rel="noopener noreferrer" class="text-emerald-400 hover:text-emerald-300">
-              @kaospolosbandung
-            </a>
-          </li>
-          <li>
-            <strong class="text-white">Email:</strong>
-            <a href={`mailto:${site.contact.email}`} class="text-emerald-400 hover:text-emerald-300">
-              {site.contact.email}
             </a>
           </li>
           <li><strong class="text-white">Lokasi:</strong> {site.address.locality}, Indonesia</li>

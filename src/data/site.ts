@@ -19,16 +19,12 @@ export const site = {
   rss: '/rss.xml',
   twitter: '',
   whatsapp: '6281320006104',
-  social: {
-    instagram: 'https://instagram.com/kaospolosbandung',
-  },
   author: {
     name: 'Tim OnlineBandung',
     url: '/about',
   },
   contact: {
     telephone: '+62-813-2000-6104',
-    email: 'hello@kaospolosbandung.com',
     areaServed: 'ID',
   },
   address: {
