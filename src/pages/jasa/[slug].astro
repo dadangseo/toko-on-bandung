@@ -1,0 +1,222 @@
+---
+import MainLayout from '../../layouts/MainLayout.astro';
+import RelatedProducts from '../../components/RelatedProducts.astro';
+import { getCollection, render } from 'astro:content';
+import { getProductBySlug } from '../../data/products';
+import { site, absoluteUrl } from '../../data/site';
+
+export const prerender = true;
+
+export async function getStaticPaths() {
+  const services = await getCollection('jasa');
+  return services.map((service) => ({ params: { slug: service.id }, props: { service } }));
+}
+
+const { service } = Astro.props;
+const { Content } = await render(service);
+const item = service.data;
+
+const title = `${item.title} | ${site.name}`;
+const description = item.description;
+const canonicalUrl = absoluteUrl(`/jasa/${service.id}`);
+const ogImage = absoluteUrl(item.image ?? site.defaultOgImage);
+const whatsappNumber = item.whatsapp.replace(/\D/g, '') || site.whatsapp;
+const whatsappHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
+  `Halo ${site.name}, saya ingin konsultasi tentang ${item.title}.`,
+)}`;
+const relatedProducts = item.relatedProducts
+  .map((slug) => getProductBySlug(slug))
+  .filter((product) => product !== undefined);
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  '@id': `${canonicalUrl}#service`,
+  name: item.title,
+  serviceType: item.serviceType,
+  description: item.description,
+  url: canonicalUrl,
+  mainEntityOfPage: { '@type': 'WebPage', '@id': canonicalUrl },
+  image: [ogImage],
+  provider: {
+    '@type': 'Organization',
+    '@id': `${site.url}/#organization`,
+    name: site.name,
+    url: site.url,
+  },
+  areaServed: [
+    { '@type': 'City', name: site.address.locality },
+    { '@type': 'Country', name: 'Indonesia' },
+  ],
+  availableChannel: {
+    '@type': 'ServiceChannel',
+    serviceUrl: absoluteUrl('/contact'),
+    servicePhone: {
+      '@type': 'ContactPoint',
+      telephone: site.contact.telephone,
+      contactType: 'customer service',
+      areaServed: 'ID',
+      availableLanguage: ['id'],
+    },
+    availableLanguage: ['id'],
+  },
+  offers: {
+    '@type': 'Offer',
+    priceCurrency: 'IDR',
+    price: item.price,
+    availability: 'https://schema.org/InStock',
+    url: canonicalUrl,
+  },
+};
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Beranda', item: absoluteUrl('/') },
+    { '@type': 'ListItem', position: 2, name: 'Jasa', item: absoluteUrl('/jasa') },
+    { '@type': 'ListItem', position: 3, name: item.title, item: canonicalUrl },
+  ],
+};
+---
+
+<MainLayout {title} {description} {canonicalUrl} {ogImage} ogImageAlt={item.title} schema={[serviceSchema, breadcrumbSchema]}>
+  <article class="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
+    <nav aria-label="Breadcrumb" class="mb-8">
+      <ol class="flex flex-wrap items-center gap-2 text-sm text-gray-500">
+        <li><a href="/" class="text-emerald-400 hover:text-emerald-300">Beranda</a></li>
+        <li aria-hidden="true">/</li>
+        <li><a href="/jasa/" class="text-emerald-400 hover:text-emerald-300">Jasa</a></li>
+        <li aria-hidden="true">/</li>
+        <li class="truncate text-gray-400" aria-current="page">{item.title}</li>
+      </ol>
+    </nav>
+
+    <header class="mb-8">
+      <p class="eyebrow mb-3">{item.serviceType}</p>
+      <h1 class="text-3xl font-bold tracking-tight text-white sm:text-5xl">{item.title}</h1>
+      <p class="mt-4 max-w-2xl text-base leading-7 text-gray-400">{item.description}</p>
+    </header>
+
+    <img
+      src={item.image ?? site.defaultOgImage}
+      alt={`Ilustrasi layanan: ${item.title}`}
+      width="1200"
+      height="600"
+      loading="eager"
+      fetchpriority="high"
+      decoding="async"
+      class="mb-8 aspect-[16/7] w-full rounded-xl border border-dark-secondary bg-dark-primary object-cover"
+    />
+
+    <div class="card mb-8">
+      <p class="text-xs font-semibold uppercase tracking-widest text-gray-500">Harga</p>
+      <p class="mt-1 text-3xl font-bold text-emerald-400">Mulai dari Rp {item.price.toLocaleString('id-ID')}</p>
+      {item.features.length > 0 && (
+        <ul class="mt-5 grid gap-3 sm:grid-cols-2">
+          {item.features.map((feature) => (
+            <li class="flex items-start gap-3 text-sm text-gray-300">
+              <svg class="mt-1 h-5 w-5 flex-shrink-0 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+              </svg>
+              <span>{feature}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+
+    <div class="article-body text-sm leading-7 text-gray-300 sm:text-base">
+      <Content />
+    </div>
+
+    <section class="mt-10 rounded-xl border border-emerald-400/40 bg-dark-primary p-6" aria-labelledby="wa-cta">
+      <div class="flex flex-col items-start justify-between gap-5 sm:flex-row sm:items-center">
+        <div class="flex items-start gap-4">
+          <span class="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full bg-emerald-400/10">
+            <svg class="h-6 w-6 text-emerald-400" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+            </svg>
+          </span>
+          <div>
+            <h2 id="wa-cta" class="text-lg font-bold text-white">Butuh {item.title}?</h2>
+            <p class="mt-1 text-sm leading-6 text-gray-400">
+              Chat langsung dengan tim kami via WhatsApp untuk konsultasi dan pemesanan.
+            </p>
+          </div>
+        </div>
+        <a href={whatsappHref} target="_blank" rel="noopener noreferrer" class="btn-primary shrink-0">
+          Chat WhatsApp
+        </a>
+      </div>
+    </section>
+
+    {relatedProducts.length > 0 && (
+      <section class="mt-10 border-t border-dark-secondary pt-8" aria-labelledby="related-products">
+        <h2 id="related-products" class="mb-4 text-lg font-bold text-white">Produk terkait</h2>
+        <ul class="grid gap-3 sm:grid-cols-2">
+          {relatedProducts.map((product) => (
+            <li>
+              <a
+                href={`/product/${product!.slug}/`}
+                class="flex items-center gap-3 rounded-md border border-dark-secondary bg-dark-primary p-3 transition-colors hover:border-emerald-400"
+              >
+                <img
+                  src={product!.image}
+                  alt={product!.name}
+                  width="56"
+                  height="70"
+                  loading="lazy"
+                  decoding="async"
+                  class="h-14 w-12 rounded border border-dark-secondary object-cover"
+                />
+                <span class="min-w-0">
+                  <span class="block truncate text-sm font-semibold text-white">{product!.name}</span>
+                  <span class="mt-1 block text-xs font-bold text-emerald-400">
+                    Rp {product!.price.toLocaleString('id-ID')}
+                  </span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    <div class="mt-10">
+      <a href="/jasa/" class="btn-secondary">← Kembali ke Jasa</a>
+    </div>
+  </article>
+
+  <div class="mx-auto max-w-7xl px-4 pb-14 sm:px-6 lg:px-8">
+    <RelatedProducts />
+  </div>
+</MainLayout>
+
+<style>
+  .article-body :global(h2) {
+    @apply mb-2 mt-8 text-xl font-bold text-white sm:text-2xl;
+  }
+
+  .article-body :global(h3) {
+    @apply mb-2 mt-6 text-lg font-semibold text-white;
+  }
+
+  .article-body :global(p) {
+    @apply mb-5;
+  }
+
+  .article-body :global(ul) {
+    @apply mb-5 list-disc space-y-2 pl-5;
+  }
+
+  .article-body :global(ol) {
+    @apply mb-5 list-decimal space-y-2 pl-5;
+  }
+
+  .article-body :global(a) {
+    @apply text-emerald-400 hover:text-emerald-300;
+  }
+
+  .article-body :global(strong) {
+    @apply font-semibold text-white;
+  }
+</style>

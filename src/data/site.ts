@@ -1,12 +1,12 @@
 export const site = {
-  url: 'https://toko-on-bandung.dadangsupriadi104.workers.dev',
-  name: 'Kaos Polos Bandung',
-  shortName: 'Kaos Polos Bandung',
-  tagline: 'Toko Kaos Polos Premium Bandung',
+  url: 'https://onlinebandung.com',
+  name: 'OnlineBandung.com',
+  shortName: 'OnlineBandung',
+  tagline: 'Toko Online, Layanan Info Jasa Di Bandung',
   description:
-    'Kaos polos premium Bandung untuk kebutuhan harian, event, dan merchandise',
+    'Temukan berbagai produk lokal, layanan jasa profesional, hingga info menarik seputar Bandung di OnlineBandung.com.',
   keywords:
-    'kaos polos Bandung, toko kaos polos Bandung, kaos premium Bandung, kaos polos premium, kaos Bandung, baju polos Bandung, merch kaos Bandung',
+    'toko online Bandung, layanan jasa Bandung, jasa profesional Bandung, info Bandung, produk lokal Bandung, OnlineBandung.com',
   language: 'id',
   locale: 'id-ID',
   ogLocale: 'id_ID',
@@ -23,7 +23,7 @@ export const site = {
     instagram: 'https://instagram.com/kaospolosbandung',
   },
   author: {
-    name: 'Tim Kaos Polos Bandung',
+    name: 'Tim OnlineBandung',
     url: '/about',
   },
   contact: {

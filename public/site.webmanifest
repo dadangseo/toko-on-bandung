@@ -1,7 +1,7 @@
 {
-  "name": "Kaos Polos Bandung",
-  "short_name": "Kaos Polos Bandung",
-  "description": "Toko kaos polos premium Bandung untuk kebutuhan harian, event, dan merchandise.",
+  "name": "OnlineBandung.com",
+  "short_name": "OnlineBandung",
+  "description": "Toko online, layanan jasa profesional, dan info menarik seputar Bandung.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

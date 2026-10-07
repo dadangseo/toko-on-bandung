@@ -5,7 +5,7 @@ import { site, absoluteUrl } from '../data/site';
 
 export const prerender = true;
 
-const title = 'Checkout | Kaos Polos Bandung';
+const title = `Checkout | ${site.name}`;
 const description = 'Checkout kaos polos Bandung dengan proses cepat dan aman';
 
 const codLabel = 'COD (Cash On Delivery)';
@@ -380,7 +380,7 @@ const paymentMethods = [
     const total = getCartTotal(cart);
     const totalWeight = getCartTotalWeight(cart);
     const message = [
-      'Halo Kaos Polos Bandung, saya ingin melakukan pemesanan:',
+      'Halo OnlineBandung, saya ingin melakukan pemesanan:',
       '',
       ...orderDetails,
       '',

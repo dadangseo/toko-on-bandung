@@ -4,4 +4,4 @@ Allow: /
 Disallow: /keystatic/
 Disallow: /api/
 
-Sitemap: https://toko-on-bandung.dadangsupriadi104.workers.dev/sitemap-index.xml
+Sitemap: https://onlinebandung.com/sitemap-index.xml

@@ -1,10 +1,10 @@
 ---
 import MainLayout from '../layouts/MainLayout.astro';
-import { absoluteUrl } from '../data/site';
+import { site, absoluteUrl } from '../data/site';
 
 export const prerender = true;
 
-const title = 'FAQ | Kaos Polos Bandung';
+const title = `FAQ | ${site.name}`;
 const description = 'Pertanyaan umum seputar kaos polos Bandung, ukuran, pengiriman, dan cara pemesanan.';
 const keywords = 'faq kaos polos Bandung, ukuran kaos Bandung, pengiriman kaos Bandung';
 const questions = [

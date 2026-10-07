@@ -6,7 +6,7 @@ import keystatic from '@keystatic/astro';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  site: 'https://toko-on-bandung.dadangsupriadi104.workers.dev',
+  site: 'https://onlinebandung.com',
   integrations: [
     tailwind({
       applyBaseStyles: false,

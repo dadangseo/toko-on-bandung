@@ -6,7 +6,7 @@ import { site, absoluteUrl } from '../../data/site';
 export const prerender = true;
 
 const title = `Blog | ${site.name}`;
-const description = 'Artikel seputar kaos polos, gaya berpakaian, dan panduan memilih produk berkualitas dari Kaos Polos Bandung.';
+const description = 'Artikel seputar produk lokal Bandung, gaya berpakaian, dan panduan memilih produk berkualitas dari OnlineBandung.com.';
 const keywords = 'blog kaos polos Bandung, panduan kaos polos, outfit kaos polos, tips kaos Bandung';
 const canonicalUrl = absoluteUrl('/blog');
 const posts = (await getCollection('blog')).sort(
@@ -46,7 +46,7 @@ const breadcrumbSchema = {
     <div class="mb-10 max-w-2xl">
       <p class="eyebrow mb-2">Artikel & Gaya</p>
       <h1 class="text-4xl font-bold tracking-tight text-white sm:text-5xl">Blog</h1>
-      <p class="mt-4 text-sm leading-6 text-gray-400">Panduan memilih kaos, inspirasi outfit, dan cerita di balik koleksi Kaos Polos Bandung.</p>
+      <p class="mt-4 text-sm leading-6 text-gray-400">Panduan produk lokal, inspirasi gaya, dan cerita di balik koleksi OnlineBandung.com.</p>
     </div>
 
     <div class="grid gap-6 md:grid-cols-2">

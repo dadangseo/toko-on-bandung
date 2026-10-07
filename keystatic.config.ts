@@ -67,5 +67,38 @@ export default config({
         content: fields.markdoc({ label: 'Isi Konten Artikel', extension: 'md' }),
       },
     }),
+
+    // 3. DOKUMEN LAYANAN / JASA
+    jasa: collection({
+      label: 'Layanan Jasa',
+      slugField: 'title',
+      path: 'src/content/jasa/*',
+      format: { contentField: 'content' },
+      schema: {
+        title: fields.slug({ name: { label: 'Nama Layanan' } }),
+        description: fields.text({ label: 'Deskripsi Singkat (SEO)', multiline: true }),
+        serviceType: fields.text({ label: 'Jenis Layanan (serviceType)' }),
+        price: fields.number({ label: 'Harga Mulai Dari (Rupiah)' }),
+        whatsapp: fields.text({
+          label: 'Nomor WhatsApp CTA (opsional)',
+          description:
+            'Format internasional tanpa tanda +, contoh: 6281234567890. Kosongkan untuk memakai nomor default toko.',
+        }),
+        image: fields.image({
+          label: 'Gambar Layanan',
+          directory: 'public/images/uploads',
+          publicPath: '/images/uploads',
+        }),
+        features: fields.array(fields.text({ label: 'Poin Layanan' }), {
+          label: 'Keunggulan / Fitur',
+          itemLabel: (props) => props.value,
+        }),
+        relatedProducts: fields.array(fields.text({ label: 'Slug Produk' }), {
+          label: 'Produk Terkait',
+          itemLabel: (props) => props.value,
+        }),
+        content: fields.markdoc({ label: 'Detail Layanan', extension: 'md' }),
+      },
+    }),
   },
 });

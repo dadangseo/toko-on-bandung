@@ -4,9 +4,9 @@ import { site, absoluteUrl } from '../data/site';
 
 export const prerender = true;
 
-const title = 'Kontak | Kaos Polos Bandung';
-const description = 'Hubungi Kaos Polos Bandung untuk pemesanan, konsultasi ukuran, atau kebutuhan merchandise kaos polos Bandung.';
-const keywords = 'kontak kaos polos Bandung, hubungi toko kaos Bandung, pesan kaos Bandung';
+const title = `Kontak | ${site.name}`;
+const description = 'Hubungi OnlineBandung.com untuk pertanyaan produk, konsultasi layanan jasa, atau kebutuhan lainnya.';
+const keywords = 'kontak OnlineBandung.com, hubungi layanan jasa Bandung, toko online Bandung';
 const whatsappUrl = `https://wa.me/${site.whatsapp}`;
 const contactSchema = {
   '@context': 'https://schema.org',
@@ -111,7 +111,7 @@ const breadcrumbSchema = {
     event.preventDefault();
     const data = new FormData(form);
     const message = [
-      'Halo Kaos Polos Bandung,',
+      'Halo OnlineBandung,',
       '',
       `Nama: ${data.get('name') || '-'}`,
       `Email: ${data.get('email') || '-'}`,

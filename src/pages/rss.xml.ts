@@ -13,7 +13,7 @@ export const GET: APIRoute = async () => {
   return rss({
     title: `Blog ${site.name}`,
     description:
-      'Panduan memilih kaos polos, inspirasi outfit, dan informasi produk dari Kaos Polos Bandung.',
+      'Panduan produk lokal, inspirasi gaya, dan informasi dari OnlineBandung.com.',
     site: site.url,
     items: posts.map((post) => ({
       title: post.data.title,
