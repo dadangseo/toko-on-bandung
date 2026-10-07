@@ -6,16 +6,16 @@ import { formatSold } from '../utils/format';
 
 export const prerender = true;
 
-const title = `Pencarian Kaos Polos Bandung | ${site.name}`;
-const description = 'Cari kaos polos Bandung premium sesuai kebutuhanmu. Telusuri koleksi kaos polos Bandung berdasarkan nama, warna, dan ukuran dengan bahan nyaman dan kualitas premium.';
-const keywords = 'cari kaos polos Bandung, pencarian kaos polos, kaos polos premium Bandung, kaos polos Bandung, baju polos Bandung';
+const title = `Pencarian Produk | ${site.name}`;
+const description = 'Cari produk sesuai kebutuhanmu. Telusuri koleksi berdasarkan nama, warna, dan ukuran dengan kualitas terjamin.';
+const keywords = 'cari produk, pencarian produk, toko online Bandung, produk lokal Bandung';
 const canonicalUrl = absoluteUrl('/search');
 
 const itemListSchema = {
   '@context': 'https://schema.org',
   '@type': 'ItemList',
   '@id': `${canonicalUrl}#hasil-pencarian`,
-  name: 'Hasil Pencarian Kaos Polos Bandung',
+  name: 'Hasil Pencarian Produk',
   numberOfItems: products.length,
   itemListElement: products.map((product, index) => ({
     '@type': 'ListItem',
@@ -57,9 +57,9 @@ const breadcrumbSchema = {
   <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
     <div class="mb-8 max-w-2xl">
       <p class="eyebrow mb-2">Pencarian</p>
-      <h1 class="text-3xl font-bold tracking-tight text-white sm:text-4xl">Cari Kaos Polos Bandung</h1>
+      <h1 class="text-3xl font-bold tracking-tight text-white sm:text-4xl">Cari Produk</h1>
       <p class="mt-4 text-sm leading-6 text-gray-400">
-        Temukan kaos polos premium sesuai kebutuhanmu. Cari berdasarkan nama, warna, atau ukuran koleksi {site.name}.
+        Temukan produk sesuai kebutuhanmu. Cari berdasarkan nama, warna, atau ukuran di {site.name}.
       </p>
     </div>
 
@@ -70,7 +70,7 @@ const breadcrumbSchema = {
         name="q"
         type="search"
         autocomplete="off"
-        placeholder="Cari kaos polos, warna, atau ukuran..."
+        placeholder="Cari produk, warna, atau ukuran..."
         class="input w-full pr-24"
       />
       <button
@@ -88,7 +88,7 @@ const breadcrumbSchema = {
       <div class="mb-6 flex items-end justify-between gap-4">
         <div>
           <p class="eyebrow mb-2">Hasil Pencarian</p>
-          <h2 class="text-2xl font-bold tracking-tight text-white sm:text-3xl">Koleksi Kaos Polos</h2>
+          <h2 class="text-2xl font-bold tracking-tight text-white sm:text-3xl">Koleksi Produk</h2>
         </div>
         <p class="text-right text-xs leading-5 text-gray-500">
           <span id="search-count">{products.length}</span> produk ditemukan
@@ -112,7 +112,7 @@ const breadcrumbSchema = {
                   <div class="aspect-square overflow-hidden">
                     <img
                       src={product.image}
-                      alt={`${product.name} — kaos polos Bandung`}
+                      alt={`${product.name} — ${site.name}`}
                       width="800"
                       height="800"
                       loading="lazy"

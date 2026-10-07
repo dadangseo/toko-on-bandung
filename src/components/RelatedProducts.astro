@@ -1,5 +1,6 @@
 ---
 import { products } from '../data/products';
+import { site } from '../data/site';
 import { formatSold } from '../utils/format';
 
 interface Props {
@@ -36,7 +37,7 @@ const relatedProducts = products.filter((product) => product.slug !== excludeSlu
           <div class="aspect-square overflow-hidden">
             <img
               src={product.image}
-              alt={`${product.name} — kaos polos Bandung`}
+              alt={`${product.name} — ${site.name}`}
               width="800"
               height="800"
               loading="lazy"

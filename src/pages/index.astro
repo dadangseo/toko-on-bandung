@@ -28,7 +28,7 @@ const itemListSchema = {
   '@context': 'https://schema.org',
   '@type': 'ItemList',
   '@id': `${absoluteUrl('/')}#koleksi`,
-  name: 'Koleksi Kaos Polos Bandung',
+  name: `Koleksi Produk ${site.name}`,
   numberOfItems: products.length,
   itemListElement: products.map((product, index) => ({
     '@type': 'ListItem',
@@ -94,7 +94,7 @@ const breadcrumbSchema = {
       <div class="relative flex items-center justify-center lg:justify-end">
         <img
           src="/images/hero-fallback.svg"
-          alt="Koleksi kaos polos premium Bandung"
+          alt={`Koleksi produk ${site.name}`}
           width="1200"
           height="900"
           loading="eager"
@@ -125,7 +125,7 @@ const breadcrumbSchema = {
               <div class="aspect-square overflow-hidden">
                 <img
                   src={product.image}
-                  alt={`${product.name} — kaos polos Bandung`}
+                  alt={`${product.name} — ${site.name}`}
                   width="800"
                   height="800"
                   loading="lazy"
@@ -151,10 +151,10 @@ const breadcrumbSchema = {
         <div>
           <p class="eyebrow mb-2">Katalog Lengkap</p>
           <h2 class="text-2xl font-bold tracking-tight text-white sm:text-3xl">
-            Semua Kaos Polos Bandung
+            Semua Produk
           </h2>
         </div>
-        <p class="hidden max-w-xs text-right text-xs leading-5 text-gray-500 sm:block">Koleksi kaos polos premium Bandung dengan bahan nyaman, fit pas, dan kualitas jahitan rapi.</p>
+        <p class="hidden max-w-xs text-right text-xs leading-5 text-gray-500 sm:block">Produk pilihan {site.name} dengan kualitas terjamin dan harga terjangkau.</p>
       </div>
       <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
         {products.map((product) => (
@@ -163,7 +163,7 @@ const breadcrumbSchema = {
               <div class="aspect-square overflow-hidden">
                 <img
                   src={product.image}
-                  alt={`${product.name} — kaos polos Bandung`}
+                  alt={`${product.name} — ${site.name}`}
                   width="800"
                   height="800"
                   loading="lazy"

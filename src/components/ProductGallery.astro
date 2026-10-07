@@ -1,5 +1,6 @@
 ---
 import { products } from '../data/products';
+import { site } from '../data/site';
 import { formatSold } from '../utils/format';
 
 interface Props {
@@ -12,9 +13,9 @@ interface Props {
 
 const {
   limit = 4,
-  title = 'Galeri Kaos Polos Bandung',
+  title = 'Galeri Produk',
   eyebrow = 'Galeri produk',
-  description = 'Lihat lebih dekat tekstur bahan, warna, dan potongan kaos polos premium Bandung sebelum memesan.',
+  description = 'Lihat lebih dekat produk pilihan OnlineBandung.com sebelum memesan.',
   id = 'galeri',
 } = Astro.props;
 
@@ -54,7 +55,7 @@ const webpSrcset = (src: string) =>
                 />
                 <img
                   src={product.galleryImage}
-                  alt={`${product.name} — kaos polos premium Bandung`}
+                  alt={`${product.name} — ${site.name}`}
                   width="800"
                   height="800"
                   loading="lazy"
