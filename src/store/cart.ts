@@ -4,12 +4,14 @@ export interface CartItem {
   id: string;
   name: string;
   image?: string;
+  galleryImage?: string;
   price: number;
   size: string;
   color: string;
   quantity: number;
   weight: number; // in grams
   note?: string;
+  cod?: boolean;
 }
 
 export interface Cart {
@@ -56,12 +58,14 @@ export const addToCart = (item: Omit<CartItem, 'quantity'> & { quantity?: number
           id: String(item.id),
           name: item.name,
           image: item.image,
+          galleryImage: item.galleryImage,
           price: item.price,
           size: item.size,
           color: item.color,
           quantity,
           weight: item.weight,
           note: item.note?.trim() || undefined,
+          cod: item.cod,
         },
       ];
 

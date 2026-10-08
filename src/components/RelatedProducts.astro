@@ -1,5 +1,5 @@
 ---
-import { products } from '../data/products';
+import { getProducts } from '../data/products';
 import { site } from '../data/site';
 import { formatSold } from '../utils/format';
 
@@ -17,7 +17,9 @@ const {
   eyebrow = 'Pilihan lainnya',
 } = Astro.props;
 const headingId = `section-${title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
-const relatedProducts = products.filter((product) => product.slug !== excludeSlug).slice(0, limit);
+const relatedProducts = (await getProducts())
+  .filter((product) => product.slug !== excludeSlug)
+  .slice(0, limit);
 ---
 
 <section class="section-shell" aria-labelledby={headingId}>

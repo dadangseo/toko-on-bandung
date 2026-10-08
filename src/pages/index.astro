@@ -1,7 +1,7 @@
 ---
 import MainLayout from '../layouts/MainLayout.astro';
 import ProductGallery from '../components/ProductGallery.astro';
-import { products } from '../data/products';
+import { getProducts } from '../data/products';
 import { site, absoluteUrl } from '../data/site';
 import { formatSold } from '../utils/format';
 import { getCollection } from 'astro:content';
@@ -12,6 +12,7 @@ const jasaServices = (await getCollection('jasa')).sort((a, b) => a.data.price -
 const latestPosts = (await getCollection('blog'))
   .sort((a, b) => (b.data.pubDate?.valueOf() ?? 0) - (a.data.pubDate?.valueOf() ?? 0))
   .slice(0, 4);
+const products = await getProducts();
 const serviceIcons = [
   'M13 10V3L4 14h7v7l9-11h-7z',
   'M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z',
@@ -25,9 +26,9 @@ const description =
 const keywords = 'toko online Bandung, layanan jasa Bandung, jasa profesional Bandung, info Bandung, produk lokal Bandung, OnlineBandung.com';
 
 const heroSizes = '(min-width: 640px) 28rem, 100vw';
-const heroWebpSrcset = (src: string) =>
+const heroVariantSrcset = (src: string, format: 'avif' | 'webp') =>
   [400, 800]
-    .map((width) => `${src.replace(/\.(png|jpe?g)$/i, `-${width}.webp`)} ${width}w`)
+    .map((width) => `${src.replace(/\.[^./?#]+$/, `-${width}.${format}`)} ${width}w`)
     .join(', ');
 
 const itemListSchema = {
@@ -40,26 +41,6 @@ const itemListSchema = {
     '@type': 'ListItem',
     position: index + 1,
     url: absoluteUrl(`/product/${product.slug}`),
-    item: {
-      '@type': 'Product',
-      name: product.name,
-      image: absoluteUrl(product.image),
-      brand: { '@type': 'Brand', name: site.name },
-      aggregateRating: {
-        '@type': 'AggregateRating',
-        ratingValue: product.rating,
-        bestRating: 5,
-        worstRating: 1,
-        reviewCount: product.reviews,
-      },
-      offers: {
-        '@type': 'Offer',
-        price: product.price,
-        priceCurrency: 'IDR',
-        availability: 'https://schema.org/InStock',
-        url: absoluteUrl(`/product/${product.slug}`),
-      },
-    },
   })),
 };
 const breadcrumbSchema = {
@@ -119,8 +100,13 @@ const breadcrumbSchema = {
           >
             <picture>
               <source
+                type="image/avif"
+                srcset={heroVariantSrcset(product.galleryImage, 'avif')}
+                sizes={heroSizes}
+              />
+              <source
                 type="image/webp"
-                srcset={heroWebpSrcset(product.galleryImage)}
+                srcset={heroVariantSrcset(product.galleryImage, 'webp')}
                 sizes={heroSizes}
               />
               <img

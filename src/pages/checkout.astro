@@ -9,18 +9,8 @@ const title = `Checkout | ${site.name}`;
 const description = `Checkout produk ${site.name} dengan proses cepat dan aman`;
 
 const codLabel = 'COD (Cash On Delivery)';
-const shippingMethods = ['JNE Express', 'J&T Express', 'SiCepat Ekspres', 'CARGO', codLabel];
-const paymentMethods = [
-  'QRIS',
-  'BCA',
-  'SHOPEEPAY',
-  'DANA',
-  'GOPAY',
-  'SPAYLATER',
-  'KREDIVO',
-  'AKULAKU',
-  codLabel,
-];
+const shippingMethods = ['JNE Express', 'J&T Express', 'SiCepat Ekspres', 'CARGO', 'INSTANT (Kota Bandung)', codLabel];
+const paymentMethods = ['QRIS', codLabel];
 ---
 
 <MainLayout {title} {description} canonicalUrl={absoluteUrl('/checkout')} noindex>
@@ -106,6 +96,9 @@ const paymentMethods = [
               </button>
             ))}
           </div>
+          <p data-cod-disabled-note class="mt-4 hidden text-xs text-gray-500" aria-live="polite">
+            COD tidak tersedia karena ada produk di keranjang yang tidak mendukung COD.
+          </p>
         </div>
 
         <!-- Payment Method Selector with dynamic lock rule -->
@@ -125,6 +118,9 @@ const paymentMethods = [
           </div>
           <p id="payment-lock-note" class="mt-4 hidden text-xs text-gray-500" aria-live="polite">
             Metode pembayaran terkunci ke COD (Cash On Delivery) karena pengiriman menggunakan COD.
+          </p>
+          <p data-cod-disabled-note class="mt-4 hidden text-xs text-gray-500" aria-live="polite">
+            COD tidak tersedia karena ada produk di keranjang yang tidak mendukung COD.
           </p>
         </div>
       </div>
@@ -276,6 +272,9 @@ const paymentMethods = [
     document.querySelectorAll<HTMLButtonElement>('[data-payment-option]')
   );
   const paymentLockNote = document.querySelector<HTMLElement>('#payment-lock-note');
+  const codDisabledNotes = Array.from(
+    document.querySelectorAll<HTMLElement>('[data-cod-disabled-note]')
+  );
 
   const SELECTED_STYLE = ['border-brand', 'bg-brand/10', 'text-emerald-300'];
   const IDLE_STYLE = ['border-dark-secondary', 'bg-dark-primary', 'text-gray-300'];
@@ -296,6 +295,7 @@ const paymentMethods = [
 
   let selectedShipping = shippingButtons[0]?.getAttribute('data-shipping-option') ?? '';
   let selectedPayment = paymentButtons[0]?.getAttribute('data-payment-option') ?? '';
+  let codAllowed = true;
 
   const applyStyle = (button: HTMLButtonElement, styles: string[]) => {
     button.classList.remove(
@@ -313,20 +313,41 @@ const paymentMethods = [
     const locked = isCodShipping();
 
     shippingButtons.forEach((button) => {
+      const isCodButton = button.getAttribute('data-shipping-option') === codValue;
       const isSelected = button.getAttribute('data-shipping-option') === selectedShipping;
-      applyStyle(button, isSelected ? SELECTED_STYLE : IDLE_STYLE);
+      const disabled = !codAllowed && isCodButton;
+      button.disabled = disabled;
+      button.setAttribute('aria-disabled', String(disabled));
+      applyStyle(button, disabled ? DISABLED_STYLE : isSelected ? SELECTED_STYLE : IDLE_STYLE);
       button.setAttribute('aria-pressed', String(isSelected));
     });
 
     paymentButtons.forEach((button) => {
+      const isCodButton = button.getAttribute('data-payment-option') === codValue;
       const isSelected = button.getAttribute('data-payment-option') === selectedPayment;
-      button.disabled = locked;
-      button.setAttribute('aria-disabled', String(locked));
-      applyStyle(button, locked ? (isSelected ? LOCKED_STYLE : DISABLED_STYLE) : isSelected ? SELECTED_STYLE : IDLE_STYLE);
+      const disabled = (!codAllowed && isCodButton) || locked;
+      button.disabled = disabled;
+      button.setAttribute('aria-disabled', String(disabled));
+      applyStyle(button, disabled ? (isSelected ? LOCKED_STYLE : DISABLED_STYLE) : isSelected ? SELECTED_STYLE : IDLE_STYLE);
       button.setAttribute('aria-pressed', String(isSelected));
     });
 
     paymentLockNote?.classList.toggle('hidden', !locked);
+  };
+
+  const renderCodAvailability = (cart: Cart) => {
+    codAllowed = cart.items.every((item) => item.cod !== false);
+
+    if (!codAllowed) {
+      if (selectedShipping === codValue) {
+        selectedShipping = shippingButtons[0]?.getAttribute('data-shipping-option') ?? '';
+      }
+      if (selectedPayment === codValue) {
+        selectedPayment = paymentButtons[0]?.getAttribute('data-payment-option') ?? '';
+      }
+    }
+
+    codDisabledNotes.forEach((note) => note.classList.toggle('hidden', codAllowed));
   };
 
   shippingButtons.forEach((button) =>
@@ -356,7 +377,13 @@ const paymentMethods = [
     })
   );
 
-  renderSelectors();
+  const syncCodOptions = () => {
+    renderCodAvailability(cartStore.get());
+    renderSelectors();
+  };
+
+  cartStore.subscribe(syncCodOptions);
+  syncCodOptions();
 
   checkoutButton?.addEventListener('click', () => {
     const cart = cartStore.get();
@@ -412,8 +439,10 @@ const paymentMethods = [
       summaryRow('Berat Total', formatWeight(totalWeight)),
     ];
 
-    const productImageUrl = (item: CartItem) =>
-      item.image ? `${imageBase}${item.image.replace(/\.svg$/i, '.png')}` : '';
+    const productImageUrl = (item: CartItem) => {
+      const path = item.galleryImage ?? item.image;
+      return path ? `${imageBase}${path}` : '';
+    };
 
     const detailLines = cart.items.flatMap((item, index) => {
       const imageUrl = productImageUrl(item);

@@ -24,9 +24,9 @@ const whatsappNumber = item.whatsapp.replace(/\D/g, '') || site.whatsapp;
 const whatsappHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
   `Halo ${site.name}, saya ingin konsultasi tentang ${item.title}.`,
 )}`;
-const relatedProducts = item.relatedProducts
-  .map((slug) => getProductBySlug(slug))
-  .filter((product) => product !== undefined);
+const relatedProducts = (
+  await Promise.all(item.relatedProducts.map((slug) => getProductBySlug(slug)))
+).filter((product) => product !== undefined);
 const serviceSchema = {
   '@context': 'https://schema.org',
   '@type': 'Service',

@@ -1,5 +1,5 @@
 ---
-import { products } from '../data/products';
+import { getProducts } from '../data/products';
 import { site } from '../data/site';
 import { formatSold } from '../utils/format';
 
@@ -20,13 +20,11 @@ const {
 } = Astro.props;
 
 const headingId = `${id}-heading`;
-const galleryItems = products.slice(0, limit);
+const galleryItems = (await getProducts()).slice(0, limit);
 const gallerySizes = '(min-width: 1024px) 22vw, (min-width: 640px) 30vw, 45vw';
-const webpWidths = [400, 800];
-
-const webpSrcset = (src: string) =>
-  webpWidths
-    .map((width) => `${src.replace(/\.(png|jpe?g)$/i, `-${width}.webp`)} ${width}w`)
+const galleryVariantSrcset = (src: string, format: 'avif' | 'webp') =>
+  [400, 800]
+    .map((width) => `${src.replace(/\.[^./?#]+$/, `-${width}.${format}`)} ${width}w`)
     .join(', ');
 ---
 
@@ -49,8 +47,13 @@ const webpSrcset = (src: string) =>
             <div class="aspect-square overflow-hidden">
               <picture>
                 <source
+                  type="image/avif"
+                  srcset={galleryVariantSrcset(product.galleryImage, 'avif')}
+                  sizes={gallerySizes}
+                />
+                <source
                   type="image/webp"
-                  srcset={webpSrcset(product.galleryImage)}
+                  srcset={galleryVariantSrcset(product.galleryImage, 'webp')}
                   sizes={gallerySizes}
                 />
                 <img

@@ -1,16 +1,18 @@
 ---
 import MainLayout from '../../layouts/MainLayout.astro';
 import RelatedProducts from '../../components/RelatedProducts.astro';
-import { getProductBySlug, products } from '../../data/products';
+import { getProductBySlug, getProducts } from '../../data/products';
 import { site, absoluteUrl } from '../../data/site';
+import { formatSold } from '../../utils/format';
 
 export const prerender = true;
 
-export function getStaticPaths() {
+export async function getStaticPaths() {
+  const products = await getProducts();
   return products.map((product) => ({ params: { slug: product.slug } }));
 }
 
-const productData = getProductBySlug(Astro.params.slug);
+const productData = await getProductBySlug(Astro.params.slug);
 
 if (!productData) {
   throw new Error(`Product not found: ${Astro.params.slug}`);
@@ -19,13 +21,16 @@ if (!productData) {
 const title = `${productData.name} | ${site.name}`;
 const description = productData.description;
 const canonicalUrl = absoluteUrl(`/product/${productData.slug}`);
-const ogImage = absoluteUrl(productData.image.replace(/\.svg$/, '.png'));
+const ogImage = absoluteUrl(productData.galleryImage);
+const priceValidUntil = new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
 const cartProduct = {
-  id: productData.id,
+  id: productData.slug,
   name: productData.name,
   image: productData.image,
+  galleryImage: productData.galleryImage,
   price: productData.price,
   weight: productData.weight,
+  cod: productData.cod,
 };
 const productSchema = {
   '@context': 'https://schema.org',
@@ -34,14 +39,19 @@ const productSchema = {
   name: productData.name,
   description: productData.description,
   url: canonicalUrl,
-  image: [ogImage, absoluteUrl(productData.image)],
-  sku: `KPB-${String(productData.id).padStart(3, '0')}`,
-  mpn: `KPB-${String(productData.id).padStart(3, '0')}`,
+  image: [ogImage],
+  sku: `KPB-${productData.slug}`,
+  mpn: `KPB-${productData.slug}`,
   brand: { '@type': 'Brand', name: site.name },
   category: 'Apparel & Accessories > Clothing > Shirts & Tops',
   material: 'Cotton',
   color: productData.colors.join(', '),
   size: productData.sizes,
+  audience: {
+    '@type': 'PeopleAudience',
+    suggestedGender: 'Unisex',
+    suggestedMinAge: 13,
+  },
   weight: { '@type': 'QuantitativeValue', value: productData.weight, unitCode: 'GRM' },
   additionalProperty: [
     { '@type': 'PropertyValue', name: 'Available sizes', value: productData.sizes.join(', ') },
@@ -52,17 +62,32 @@ const productSchema = {
     ratingValue: productData.rating,
     bestRating: 5,
     worstRating: 1,
-    reviewCount: productData.reviews,
+    ratingCount: productData.ratingCount,
   },
   offers: {
     '@type': 'Offer',
     url: canonicalUrl,
     price: productData.price,
     priceCurrency: 'IDR',
-    priceValidUntil: '2027-12-31',
+    priceValidUntil,
     availability: 'https://schema.org/InStock',
     itemCondition: 'https://schema.org/NewCondition',
     seller: { '@id': `${site.url}/#organization` },
+    shippingDetails: {
+      '@type': 'OfferShippingDetails',
+      shippingRate: { '@type': 'MonetaryAmount', value: 0, currency: 'IDR' },
+      shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'ID' },
+      deliveryTime: {
+        '@type': 'ShippingDeliveryTime',
+        handlingTime: { '@type': 'QuantitativeValue', minValue: 0, maxValue: 1, unitCode: 'DAY' },
+        transitTime: { '@type': 'QuantitativeValue', minValue: 1, maxValue: 5, unitCode: 'DAY' },
+      },
+    },
+    hasMerchantReturnPolicy: {
+      '@type': 'MerchantReturnPolicy',
+      applicableCountry: 'ID',
+      returnPolicyCategory: 'https://schema.org/MerchantReturnNotPermitted',
+    },
   },
 };
 const breadcrumbSchema = {
@@ -77,15 +102,11 @@ const breadcrumbSchema = {
 
 const paymentMethods = [
   { label: 'QRIS', image: '/images/payments/qris.svg' },
-  { label: 'BCA', image: '/images/payments/bca.svg' },
-  { label: 'ShopeePay', image: '/images/payments/shopeepay.svg' },
-  { label: 'DANA', image: '/images/payments/dana.svg' },
-  { label: 'GoPay', image: '/images/payments/gopay.svg' },
-  { label: 'SPayLater', image: '/images/payments/spaylater.svg' },
-  { label: 'Kredivo', image: '/images/payments/kredivo.svg' },
-  { label: 'Akulaku', image: '/images/payments/akulaku.svg' },
   { label: 'COD', image: '/images/payments/cod.svg' },
-];
+].map((method) => ({
+  ...method,
+  available: method.label !== 'COD' || productData.cod,
+}));
 ---
 
 <MainLayout
@@ -130,24 +151,10 @@ const paymentMethods = [
         <div>
           <p class="eyebrow mb-2">{site.name}</p>
           <h1 class="mb-3 text-3xl font-bold tracking-tight text-white sm:text-4xl">{productData.name}</h1>
-          <div class="flex items-center gap-4">
-            <div class="flex items-center gap-1" aria-hidden="true">
-              {[...Array(5)].map((_, i) => (
-                <svg
-                  class={`h-5 w-5 ${
-                    i < Math.floor(productData.rating) ? 'text-brand' : 'text-gray-600'
-                  }`}
-                  fill="currentColor"
-                  viewBox="0 0 20 20"
-                >
-                  <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
-                </svg>
-              ))}
-            </div>
-            <span class="text-sm text-gray-400">
-              {productData.rating} dari 5 ({productData.reviews} ulasan)
-            </span>
-          </div>
+          <p class="text-sm text-gray-400">
+            <span class="text-amber-300" aria-hidden="true">★</span>
+            {productData.rating} ({formatSold(productData.sold)} Terjual)
+          </p>
         </div>
 
         <p class="text-sm leading-6 text-gray-400">{productData.description}</p>
@@ -190,6 +197,42 @@ const paymentMethods = [
         </div>
 
         <div>
+          <h2 class="mb-3 text-sm font-semibold text-white">QTY</h2>
+          <div
+            class="inline-flex items-center overflow-hidden rounded-md border border-dark-secondary bg-dark-primary"
+            role="group"
+            aria-label="QTY"
+          >
+            <button
+              type="button"
+              id="qty-decrease"
+              aria-label="Kurangi jumlah"
+              class="flex h-10 w-10 items-center justify-center border-r border-dark-secondary text-gray-300 transition-colors hover:text-emerald-300 disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <path d="M5 12h14" />
+              </svg>
+            </button>
+            <span
+              id="qty-value"
+              class="w-12 select-none text-center text-sm font-semibold text-white"
+              aria-live="polite"
+              aria-atomic="true">1</span
+            >
+            <button
+              type="button"
+              id="qty-increase"
+              aria-label="Tambah jumlah"
+              class="flex h-10 w-10 items-center justify-center border-l border-dark-secondary text-gray-300 transition-colors hover:text-emerald-300 disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <path d="M12 5v14M5 12h14" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div>
           <label for="seller-note" class="mb-3 block text-sm font-semibold text-white">
             Catatan Untuk Penjual
           </label>
@@ -214,15 +257,26 @@ const paymentMethods = [
             {paymentMethods.map((method) => (
               <img
                 src={method.image}
-                alt={`Metode pembayaran ${method.label}`}
+                alt={
+                  method.available
+                    ? `Metode pembayaran ${method.label}`
+                    : `Metode pembayaran ${method.label} tidak tersedia`
+                }
+                title={method.available ? undefined : 'Tidak tersedia'}
                 width="84"
                 height="28"
                 loading="lazy"
                 decoding="async"
-                class="h-7 w-auto rounded"
+                class:list={[
+                  'h-7 w-auto rounded',
+                  !method.available && 'cursor-not-allowed opacity-40 grayscale',
+                ]}
               />
             ))}
           </div>
+          {!productData.cod && (
+            <p class="mt-2 text-[10px] text-gray-500">COD tidak tersedia untuk produk ini.</p>
+          )}
         </div>
 
         <div class="border-t border-dark-secondary pt-5">
@@ -293,11 +347,37 @@ const paymentMethods = [
 
   const sellerNoteInput = document.querySelector<HTMLTextAreaElement>('#seller-note');
 
+  const qtyValue = document.querySelector<HTMLElement>('#qty-value');
+  const qtyDecrease = document.querySelector<HTMLButtonElement>('#qty-decrease');
+  const qtyIncrease = document.querySelector<HTMLButtonElement>('#qty-increase');
+  const QTY_MIN = 1;
+  const QTY_MAX = 99;
+  let selectedQuantity = QTY_MIN;
+
+  const renderQuantity = () => {
+    if (qtyValue) qtyValue.textContent = String(selectedQuantity);
+    if (qtyDecrease) qtyDecrease.disabled = selectedQuantity <= QTY_MIN;
+    if (qtyIncrease) qtyIncrease.disabled = selectedQuantity >= QTY_MAX;
+  };
+
+  qtyDecrease?.addEventListener('click', () => {
+    selectedQuantity = Math.max(QTY_MIN, selectedQuantity - 1);
+    renderQuantity();
+  });
+
+  qtyIncrease?.addEventListener('click', () => {
+    selectedQuantity = Math.min(QTY_MAX, selectedQuantity + 1);
+    renderQuantity();
+  });
+
+  renderQuantity();
+
   document.querySelector('#add-to-cart')?.addEventListener('click', () => {
     addToCart({
       ...product,
       size: selectedSize,
       color: selectedColor,
+      quantity: selectedQuantity,
       note: sellerNoteInput?.value ?? '',
     });
     window.location.href = '/checkout/';

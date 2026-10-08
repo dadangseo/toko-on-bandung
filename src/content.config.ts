@@ -27,4 +27,24 @@ const jasa = defineCollection({
   }),
 });
 
-export const collections = { blog, jasa };
+const products = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/products' }),
+  schema: z.object({
+    title: z.string(),
+    order: z.number().default(0),
+    price: z.number().default(0),
+    weight: z.number().default(0),
+    rating: z.number().default(5),
+    ratingCount: z.number().default(0),
+    sold: z.number().default(0),
+    image: z.string().nullable().default(null),
+    galleryImage: z.string().nullable().default(null),
+    sizes: z.array(z.string()).default([]),
+    colors: z.array(z.string()).default([]),
+    details: z.array(z.string()).default([]),
+    description: z.string().default(''),
+    cod: z.boolean().default(true),
+  }),
+});
+
+export const collections = { blog, jasa, products };

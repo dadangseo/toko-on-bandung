@@ -12,15 +12,32 @@ export default config({
       label: 'Katalog Produk',
       slugField: 'title',
       path: 'src/content/products/*',
-      format: { data: 'json' }, // Menyimpan metadata dalam bentuk JSON agar rapi
+      format: { contentField: 'content' },
       schema: {
-        title: fields.text({ label: 'Nama Produk' }),
+        title: fields.slug({ name: { label: 'Nama Produk' } }),
+        order: fields.integer({
+          label: 'Urutan Tampil',
+          description: 'Angka lebih kecil tampil lebih dulu. Kosongkan untuk menaruh di akhir.',
+          validation: { isRequired: false },
+        }),
         price: fields.number({ label: 'Harga (Rupiah)' }),
         weight: fields.number({ label: 'Berat Produk (Gram)' }),
+        rating: fields.number({ label: 'Rating (0-5)' }),
+        ratingCount: fields.number({
+          label: 'Jumlah Rating',
+          description:
+            'Total jumlah rating, dipakai untuk structured data Google (bintang di hasil pencarian). Bukan jumlah terjual.',
+        }),
+        sold: fields.number({ label: 'Jumlah Terjual' }),
         image: fields.image({
-          label: 'Foto Produk',
-          directory: 'public/images/uploads',
-          publicPath: '/images/uploads',
+          label: 'Foto Produk (Kartu & OG)',
+          directory: 'public/images/products',
+          publicPath: '/images/products',
+        }),
+        galleryImage: fields.image({
+          label: 'Gambar Galeri / Slider',
+          directory: 'public/images/products',
+          publicPath: '/images/products',
         }),
         sizes: fields.array(fields.text({ label: 'Ukuran' }), {
           label: 'Pilihan Ukuran',
@@ -30,8 +47,18 @@ export default config({
           label: 'Pilihan Warna',
           itemLabel: props => props.value,
         }),
+        details: fields.array(fields.text({ label: 'Poin Detail' }), {
+          label: 'Detail Produk',
+          itemLabel: props => props.value,
+        }),
         description: fields.text({ label: 'Deskripsi Singkat (SEO)' }),
-        content: fields.mdx({ label: 'Detail & Spesifikasi Lengkap Produk' }),
+        cod: fields.checkbox({
+          label: 'Aktifkan COD (Cash On Delivery)',
+          description:
+            'Jika dimatikan, metode COD disembunyikan di halaman produk dan dinonaktifkan saat checkout produk ini.',
+          defaultValue: true,
+        }),
+        content: fields.markdoc({ label: 'Detail & Spesifikasi Lengkap Produk', extension: 'md' }),
       },
     }),
 

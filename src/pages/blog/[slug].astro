@@ -20,9 +20,9 @@ const title = `${article.title} | ${site.name}`;
 const description = article.description;
 const canonicalUrl = absoluteUrl(`/blog/${post.id}`);
 const ogImage = absoluteUrl(article.image ?? site.defaultOgImage);
-const mentionedProducts = article.relatedProducts
-  .map((slug) => getProductBySlug(slug))
-  .filter((product) => product !== undefined);
+const mentionedProducts = (
+  await Promise.all(article.relatedProducts.map((slug) => getProductBySlug(slug)))
+).filter((product) => product !== undefined);
 const articleSchema = {
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',

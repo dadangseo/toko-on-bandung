@@ -1,10 +1,12 @@
 ---
 import MainLayout from '../layouts/MainLayout.astro';
-import { products } from '../data/products';
+import { getProducts } from '../data/products';
 import { site, absoluteUrl } from '../data/site';
 import { formatSold } from '../utils/format';
 
 export const prerender = true;
+
+const products = await getProducts();
 
 const title = `Pencarian Produk | ${site.name}`;
 const description = 'Cari produk sesuai kebutuhanmu. Telusuri koleksi berdasarkan nama, warna, dan ukuran dengan kualitas terjamin.';
@@ -21,26 +23,6 @@ const itemListSchema = {
     '@type': 'ListItem',
     position: index + 1,
     url: absoluteUrl(`/product/${product.slug}`),
-    item: {
-      '@type': 'Product',
-      name: product.name,
-      image: absoluteUrl(product.image),
-      brand: { '@type': 'Brand', name: site.name },
-      aggregateRating: {
-        '@type': 'AggregateRating',
-        ratingValue: product.rating,
-        bestRating: 5,
-        worstRating: 1,
-        reviewCount: product.reviews,
-      },
-      offers: {
-        '@type': 'Offer',
-        price: product.price,
-        priceCurrency: 'IDR',
-        availability: 'https://schema.org/InStock',
-        url: absoluteUrl(`/product/${product.slug}`),
-      },
-    },
   })),
 };
 const breadcrumbSchema = {

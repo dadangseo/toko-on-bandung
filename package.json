@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "images": "node scripts/generate-images.mjs",
+    "build": "node scripts/generate-images.mjs && astro build",
     "preview": "npm run build && wrangler dev",
     "astro": "astro",
     "deploy": "npm run build && wrangler deploy",
@@ -29,6 +30,7 @@
   },
   "devDependencies": {
     "@types/node": "^20.10.6",
+    "sharp": "^0.33.5",
     "typescript": "^5.3.3",
     "wrangler": "^4.131.1"
   },
