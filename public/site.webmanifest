@@ -10,9 +10,9 @@
   "lang": "id",
   "icons": [
     {
-      "src": "/images/logo-mark.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
+      "src": "/images/logo-mark.png",
+      "sizes": "144x144",
+      "type": "image/png",
       "purpose": "any"
     },
     {
