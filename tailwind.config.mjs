@@ -4,6 +4,7 @@ export default {
   theme: {
     extend: {
       colors: {
+        brand: '#C3E804',
         dark: {
           bg: '#050912',
           primary: '#0d1523',

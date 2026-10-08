@@ -28,26 +28,77 @@
 
 @layer components {
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-md bg-emerald-400 px-5 py-3 text-sm font-bold text-slate-950 transition-all hover:bg-emerald-300 active:scale-95;
+    @apply inline-flex items-center justify-center gap-2 rounded-md bg-brand px-5 py-3 text-sm font-bold text-slate-950 transition-all hover:bg-emerald-300 active:scale-95;
   }
 
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 rounded-md border border-dark-secondary bg-dark-primary px-5 py-3 text-sm font-medium text-gray-200 transition-all hover:border-emerald-400 hover:text-emerald-300 active:scale-95;
+    @apply inline-flex items-center justify-center gap-2 rounded-md border border-dark-secondary bg-dark-primary px-5 py-3 text-sm font-medium text-gray-200 transition-all hover:border-brand hover:text-emerald-300 active:scale-95;
   }
 
   .card {
-    @apply rounded-md border border-dark-secondary bg-dark-primary p-5 transition-all hover:border-emerald-400/50;
+    @apply rounded-md border border-dark-secondary bg-dark-primary p-5 transition-all hover:border-brand/50;
   }
 
   .input {
-    @apply rounded-md border border-dark-secondary bg-dark-bg px-4 py-3 text-gray-200 placeholder-gray-500 transition-colors focus:border-emerald-400 focus:outline-none focus:ring-2 focus:ring-emerald-400/20;
+    @apply rounded-md border border-dark-secondary bg-dark-bg px-4 py-3 text-gray-200 placeholder-gray-500 transition-colors focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20;
   }
 
   .eyebrow {
-    @apply text-[10px] font-bold uppercase tracking-[0.18em] text-emerald-400;
+    @apply text-[10px] font-bold uppercase tracking-[0.18em] text-brand;
   }
 
   .section-shell {
     @apply border-t border-dark-secondary/70 py-14 sm:py-20;
+  }
+
+  .hero-slide {
+    @apply opacity-0;
+    visibility: hidden;
+    transition: opacity 700ms ease-out, visibility 700ms ease-out;
+  }
+
+  .hero-slide.is-active {
+    @apply opacity-100;
+    visibility: visible;
+  }
+
+  .slide-caption {
+    @apply translate-y-8 opacity-0;
+    transition: transform 500ms ease-out, opacity 500ms ease-out;
+  }
+
+  .hero-slide.is-active .slide-caption {
+    @apply translate-y-0 opacity-100 delay-150;
+  }
+
+  .hero-slide--enter .slide-caption {
+    animation: slide-caption-in 600ms ease-out 200ms both;
+  }
+
+  .hero-slider-dot.is-active {
+    @apply border-brand bg-brand;
+  }
+}
+
+@keyframes slide-caption-in {
+  from {
+    opacity: 0;
+    transform: translateY(2rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-slide,
+  .slide-caption {
+    transition: none;
+  }
+
+  .hero-slide--enter .slide-caption {
+    animation: none;
   }
 }

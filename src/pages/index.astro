@@ -24,6 +24,12 @@ const description =
   'Temukan berbagai produk lokal, layanan jasa profesional, hingga info menarik seputar Bandung di OnlineBandung.com Kunjungi sekarang.!';
 const keywords = 'toko online Bandung, layanan jasa Bandung, jasa profesional Bandung, info Bandung, produk lokal Bandung, OnlineBandung.com';
 
+const heroSizes = '(min-width: 640px) 28rem, 100vw';
+const heroWebpSrcset = (src: string) =>
+  [400, 800]
+    .map((width) => `${src.replace(/\.(png|jpe?g)$/i, `-${width}.webp`)} ${width}w`)
+    .join(', ');
+
 const itemListSchema = {
   '@context': 'https://schema.org',
   '@type': 'ItemList',
@@ -90,18 +96,79 @@ const breadcrumbSchema = {
         </div>
       </div>
 
-      <!-- Hero Image -->
-      <div class="relative flex items-center justify-center lg:justify-end">
-        <img
-          src="/images/hero-fallback.svg"
-          alt={`Koleksi produk ${site.name}`}
-          width="1200"
-          height="900"
-          loading="eager"
-          fetchpriority="high"
-          decoding="async"
-          class="h-[22rem] w-full max-w-md rounded-md border border-dark-secondary bg-dark-primary object-cover shadow-2xl shadow-black/30"
-        />
+      <!-- Hero Image Slider -->
+      <div
+        class="hero-slider relative h-[22rem] w-full max-w-md overflow-hidden rounded-md border border-dark-secondary bg-dark-primary shadow-2xl shadow-black/30 lg:justify-self-end"
+        data-hero-slider
+        role="region"
+        aria-roledescription="carousel"
+        aria-label={`Produk pilihan ${site.name}`}
+      >
+        {products.map((product, index) => (
+          <div
+            id={`hero-slide-${index}`}
+            class:list={[
+              'hero-slide absolute inset-0',
+              index === 0 && 'is-active hero-slide--enter',
+            ]}
+            data-slide-index={index}
+            role="group"
+            aria-roledescription="slide"
+            aria-label={`Slide ${index + 1} dari ${products.length}`}
+            aria-hidden={index === 0 ? 'false' : 'true'}
+          >
+            <picture>
+              <source
+                type="image/webp"
+                srcset={heroWebpSrcset(product.galleryImage)}
+                sizes={heroSizes}
+              />
+              <img
+                src={product.galleryImage}
+                alt={`${product.name} — ${site.name}`}
+                width="800"
+                height="1000"
+                loading={index === 0 ? 'eager' : 'lazy'}
+                fetchpriority={index === 0 ? 'high' : 'auto'}
+                decoding="async"
+                class="h-full w-full object-cover"
+              />
+            </picture>
+
+            <div class="slide-caption absolute inset-x-0 bottom-0 bg-gradient-to-t from-dark-bg via-dark-bg/85 to-transparent p-4 pt-14">
+              <p class="truncate text-sm font-bold text-white">{product.name}</p>
+              <p class="mt-1 flex items-center gap-2 text-xs text-gray-400">
+                <span class="font-bold text-brand">
+                  Rp {product.price.toLocaleString('id-ID')}
+                </span>
+                <span aria-hidden="true">·</span>
+                <span>
+                  <span class="text-amber-300" aria-hidden="true">★</span>
+                  {product.rating} ({formatSold(product.sold)} Terjual)
+                </span>
+              </p>
+              <a
+                href={`/product/${product.slug}/`}
+                class="btn-primary mt-3 px-4 py-2 text-xs"
+              >
+                Beli Sekarang
+              </a>
+            </div>
+          </div>
+        ))}
+
+        <div class="absolute right-3 top-3 flex items-center gap-1.5 rounded-full bg-dark-bg/70 p-1.5 backdrop-blur">
+          {products.map((product, index) => (
+            <button
+              type="button"
+              class="hero-slider-dot h-2 w-2 rounded-full border border-white/50 bg-white/30 transition-colors"
+              data-slide-to={index}
+              aria-controls={`hero-slide-${index}`}
+              aria-label={`Tampilkan ${product.name}`}
+              aria-current={index === 0 ? 'true' : 'false'}
+            ></button>
+          ))}
+        </div>
       </div>
     </div>
 
@@ -116,12 +183,12 @@ const breadcrumbSchema = {
             Koleksi Terfavorit
           </h2>
         </div>
-        <a href="#catalog" class="text-xs font-semibold text-emerald-400 hover:text-emerald-300">Lihat semua koleksi →</a>
+        <a href="#catalog" class="text-xs font-semibold text-brand hover:text-emerald-300">Lihat semua koleksi →</a>
       </div>
       <div class="flex snap-x gap-4 overflow-x-auto pb-3">
         {products.slice(0, 4).map((product) => (
           <a href={`/product/${product.slug}/`} class="group min-w-[13.5rem] snap-start sm:min-w-[16rem]">
-            <div class="overflow-hidden rounded-xl border border-dark-secondary bg-dark-primary shadow-lg shadow-black/10 transition-all duration-300 group-hover:-translate-y-1 group-hover:border-emerald-400/60">
+            <div class="overflow-hidden rounded-xl border border-dark-secondary bg-dark-primary shadow-lg shadow-black/10 transition-all duration-300 group-hover:-translate-y-1 group-hover:border-brand/60">
               <div class="aspect-square overflow-hidden">
                 <img
                   src={product.image}
@@ -135,7 +202,7 @@ const breadcrumbSchema = {
               </div>
               <div class="p-3">
                 <h3 class="truncate text-xs font-semibold text-white">{product.name}</h3>
-                <p class="mt-1 text-xs font-bold text-emerald-400">Rp {product.price.toLocaleString('id-ID')}</p>
+                <p class="mt-1 text-xs font-bold text-brand">Rp {product.price.toLocaleString('id-ID')}</p>
                 <p class="mt-1 text-[10px] text-gray-500">
                   <span class="text-amber-300" aria-hidden="true">★</span> {product.rating} ({formatSold(product.sold)} Terjual)
                 </p>
@@ -159,7 +226,7 @@ const breadcrumbSchema = {
       <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
         {products.map((product) => (
           <a href={`/product/${product.slug}/`} class="group min-w-0">
-            <div class="overflow-hidden rounded-xl border border-dark-secondary bg-dark-primary shadow-lg shadow-black/10 transition-all duration-300 group-hover:-translate-y-1 group-hover:border-emerald-400/60">
+            <div class="overflow-hidden rounded-xl border border-dark-secondary bg-dark-primary shadow-lg shadow-black/10 transition-all duration-300 group-hover:-translate-y-1 group-hover:border-brand/60">
               <div class="aspect-square overflow-hidden">
                 <img
                   src={product.image}
@@ -173,7 +240,7 @@ const breadcrumbSchema = {
               </div>
               <div class="p-3">
                 <h3 class="truncate text-xs font-semibold text-white">{product.name}</h3>
-                <p class="mt-1 text-xs font-bold text-emerald-400">Rp {product.price.toLocaleString('id-ID')}</p>
+                <p class="mt-1 text-xs font-bold text-brand">Rp {product.price.toLocaleString('id-ID')}</p>
                 <p class="mt-1 text-[10px] text-gray-500">
                   <span class="text-amber-300" aria-hidden="true">★</span> {product.rating} ({formatSold(product.sold)} Terjual)
                 </p>
@@ -191,20 +258,20 @@ const breadcrumbSchema = {
           <p class="eyebrow mb-2">Layanan Jasa</p>
           <h2 class="text-2xl font-bold tracking-tight text-white sm:text-3xl">Jasa kaos custom Bandung</h2>
         </div>
-        <a href="/jasa/" class="text-xs font-semibold text-emerald-400 hover:text-emerald-300">Lihat semua layanan →</a>
+        <a href="/jasa/" class="text-xs font-semibold text-brand hover:text-emerald-300">Lihat semua layanan →</a>
       </div>
       <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {jasaServices.map((service, index) => (
           <a href={`/jasa/${service.id}/`} class="group">
             <div class="card h-full">
-              <div class="mb-4 flex h-9 w-9 items-center justify-center rounded-md bg-emerald-400/10">
-                <svg class="h-5 w-5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <div class="mb-4 flex h-9 w-9 items-center justify-center rounded-md bg-brand/10">
+                <svg class="h-5 w-5 text-brand" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d={serviceIcons[index % serviceIcons.length]}></path>
                 </svg>
               </div>
               <h3 class="mb-2 text-sm font-semibold text-white group-hover:text-emerald-300">{service.data.title}</h3>
               <p class="text-xs leading-5 text-gray-400">{service.data.description}</p>
-              <p class="mt-3 text-xs font-bold text-emerald-400">Mulai dari Rp {service.data.price.toLocaleString('id-ID')}</p>
+              <p class="mt-3 text-xs font-bold text-brand">Mulai dari Rp {service.data.price.toLocaleString('id-ID')}</p>
             </div>
           </a>
         ))}
@@ -218,11 +285,11 @@ const breadcrumbSchema = {
           <p class="eyebrow mb-2">Artikel</p>
           <h2 class="text-2xl font-bold tracking-tight text-white sm:text-3xl">Artikel &amp; panduan kaos</h2>
         </div>
-        <a href="/blog/" class="text-xs font-semibold text-emerald-400 hover:text-emerald-300">Lihat semua artikel →</a>
+        <a href="/blog/" class="text-xs font-semibold text-brand hover:text-emerald-300">Lihat semua artikel →</a>
       </div>
       <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {latestPosts.map((post) => (
-          <article class="group overflow-hidden rounded-xl border border-dark-secondary bg-dark-primary transition-all hover:-translate-y-1 hover:border-emerald-400/60">
+          <article class="group overflow-hidden rounded-xl border border-dark-secondary bg-dark-primary transition-all hover:-translate-y-1 hover:border-brand/60">
             <a href={`/blog/${post.id}/`} class="block">
               <img
                 src={post.data.image ?? site.defaultOgImage}
@@ -247,3 +314,67 @@ const breadcrumbSchema = {
     </section>
   </section>
 </MainLayout>
+
+<script>
+  const slider = document.querySelector<HTMLElement>('[data-hero-slider]');
+
+  if (slider) {
+    const slides = Array.from(slider.querySelectorAll<HTMLElement>('.hero-slide'));
+    const dots = Array.from(slider.querySelectorAll<HTMLButtonElement>('.hero-slider-dot'));
+    const total = slides.length;
+    const interval = 5000;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let current = 0;
+    let timer: number | undefined;
+
+    const show = (index: number) => {
+      current = (index + total) % total;
+
+      slides.forEach((slide, i) => {
+        const active = i === current;
+        slide.classList.toggle('is-active', active);
+        slide.setAttribute('aria-hidden', String(!active));
+      });
+
+      dots.forEach((dot, i) => {
+        dot.classList.toggle('is-active', i === current);
+        dot.setAttribute('aria-current', String(i === current));
+      });
+    };
+
+    const stop = () => {
+      if (timer !== undefined) window.clearInterval(timer);
+      timer = undefined;
+    };
+
+    const start = () => {
+      stop();
+      if (total > 1 && !reduceMotion) {
+        timer = window.setInterval(() => show(current + 1), interval);
+      }
+    };
+
+    dots.forEach((dot, index) => {
+      dot.addEventListener('click', () => {
+        show(index);
+        start();
+      });
+    });
+
+    slider.addEventListener('mouseenter', stop);
+    slider.addEventListener('mouseleave', start);
+    slider.addEventListener('focusin', stop);
+    slider.addEventListener('focusout', start);
+
+    const enterSlide = slider.querySelector<HTMLElement>('.hero-slide--enter');
+    enterSlide
+      ?.querySelector('.slide-caption')
+      ?.addEventListener(
+        'animationend',
+        () => enterSlide.classList.remove('hero-slide--enter'),
+        { once: true },
+      );
+
+    start();
+  }
+</script>

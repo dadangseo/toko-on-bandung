@@ -15,8 +15,8 @@ const paymentOptions = ['QRIS', 'BCA', 'SHOPEEPAY', 'DANA', 'GOPAY', 'SPAYLATER'
           class:list={[
             'rounded-md border px-3 py-2 text-xs font-medium transition-colors',
             index === 0
-              ? 'border-emerald-400 bg-emerald-400/10 text-emerald-300'
-              : 'border-dark-secondary bg-dark-primary text-gray-300 hover:border-emerald-400 hover:text-emerald-300',
+              ? 'border-brand bg-brand/10 text-emerald-300'
+              : 'border-dark-secondary bg-dark-primary text-gray-300 hover:border-brand hover:text-emerald-300',
           ]}
           data-payment-option={option}
           aria-pressed={index === 0 ? 'true' : 'false'}
@@ -38,8 +38,8 @@ const paymentOptions = ['QRIS', 'BCA', 'SHOPEEPAY', 'DANA', 'GOPAY', 'SPAYLATER'
       group.querySelectorAll<HTMLButtonElement>('[data-payment-option]').forEach((button) => {
         const isSelected = button === option;
         button.setAttribute('aria-pressed', String(isSelected));
-        button.classList.toggle('border-emerald-400', isSelected);
-        button.classList.toggle('bg-emerald-400/10', isSelected);
+        button.classList.toggle('border-brand', isSelected);
+        button.classList.toggle('bg-brand/10', isSelected);
         button.classList.toggle('text-emerald-300', isSelected);
         button.classList.toggle('border-dark-secondary', !isSelected);
         button.classList.toggle('bg-dark-primary', !isSelected);

@@ -28,12 +28,12 @@ const relatedProducts = products.filter((product) => product.slug !== excludeSlu
         {title}
       </h2>
     </div>
-    <a href="/#catalog" class="text-xs font-semibold text-emerald-400 hover:text-emerald-300">Lihat semua</a>
+    <a href="/#catalog" class="text-xs font-semibold text-brand hover:text-emerald-300">Lihat semua</a>
   </div>
   <div class="grid grid-cols-2 gap-4 sm:grid-cols-4">
     {relatedProducts.map((product) => (
       <a href={`/product/${product.slug}/`} class="group min-w-0">
-        <div class="overflow-hidden rounded-xl border border-dark-secondary bg-dark-primary shadow-lg shadow-black/10 transition-all duration-300 group-hover:-translate-y-1 group-hover:border-emerald-400/60">
+        <div class="overflow-hidden rounded-xl border border-dark-secondary bg-dark-primary shadow-lg shadow-black/10 transition-all duration-300 group-hover:-translate-y-1 group-hover:border-brand/60">
           <div class="aspect-square overflow-hidden">
             <img
               src={product.image}
@@ -47,7 +47,7 @@ const relatedProducts = products.filter((product) => product.slug !== excludeSlu
           </div>
           <div class="p-3">
             <h3 class="truncate text-xs font-semibold text-white">{product.name}</h3>
-            <p class="mt-1 text-xs font-bold text-emerald-400">Rp {product.price.toLocaleString('id-ID')}</p>
+            <p class="mt-1 text-xs font-bold text-brand">Rp {product.price.toLocaleString('id-ID')}</p>
             <p class="mt-1 text-[10px] text-gray-500">
               <span class="text-amber-300" aria-hidden="true">★</span> {product.rating} ({formatSold(product.sold)} Terjual)
             </p>

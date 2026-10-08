@@ -70,9 +70,9 @@ const breadcrumbSchema = {
   <article class="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
     <nav aria-label="Breadcrumb" class="mb-8">
       <ol class="flex flex-wrap items-center gap-2 text-sm text-gray-500">
-        <li><a href="/" class="text-emerald-400 hover:text-emerald-300">Beranda</a></li>
+        <li><a href="/" class="text-brand hover:text-emerald-300">Beranda</a></li>
         <li aria-hidden="true">/</li>
-        <li><a href="/blog/" class="text-emerald-400 hover:text-emerald-300">Blog</a></li>
+        <li><a href="/blog/" class="text-brand hover:text-emerald-300">Blog</a></li>
         <li aria-hidden="true">/</li>
         <li class="truncate text-gray-400" aria-current="page">{article.title}</li>
       </ol>
@@ -107,7 +107,7 @@ const breadcrumbSchema = {
             <li>
               <a
                 href={`/product/${product!.slug}/`}
-                class="flex items-center gap-3 rounded-md border border-dark-secondary bg-dark-primary p-3 transition-colors hover:border-emerald-400"
+                class="flex items-center gap-3 rounded-md border border-dark-secondary bg-dark-primary p-3 transition-colors hover:border-brand"
               >
                 <img
                   src={product!.image}
@@ -120,7 +120,7 @@ const breadcrumbSchema = {
                 />
                 <span class="min-w-0">
                   <span class="block truncate text-sm font-semibold text-white">{product!.name}</span>
-                  <span class="mt-1 block text-xs font-bold text-emerald-400">
+                  <span class="mt-1 block text-xs font-bold text-brand">
                     Rp {product!.price.toLocaleString('id-ID')}
                   </span>
                 </span>
@@ -164,7 +164,7 @@ const breadcrumbSchema = {
   }
 
   .article-body :global(a) {
-    @apply text-emerald-400 hover:text-emerald-300;
+    @apply text-brand hover:text-emerald-300;
   }
 
   .article-body :global(strong) {

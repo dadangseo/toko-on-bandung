@@ -31,7 +31,7 @@ const navLinks = [
           decoding="async"
           class="h-10 w-10 shrink-0 rounded-md"
         />
-        <span class="truncate text-sm font-bold tracking-tight text-white">{site.name}</span>
+        <span class="truncate text-sm font-bold tracking-tight text-brand">{site.name}</span>
       </a>
 
       <!-- Navigation Links -->
@@ -51,7 +51,7 @@ const navLinks = [
         <a
           href="/search/"
           aria-label="Cari produk"
-          class="flex items-center justify-center rounded-md border border-dark-secondary bg-dark-primary px-3 py-2 text-gray-200 transition-colors hover:border-emerald-400 hover:text-emerald-300"
+          class="flex items-center justify-center rounded-md border border-dark-secondary bg-dark-primary px-3 py-2 text-gray-200 transition-colors hover:border-brand hover:text-emerald-300"
         >
           <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"></path>
@@ -62,7 +62,7 @@ const navLinks = [
         <a
           href="/checkout/"
           aria-label="Keranjang belanja"
-          class="relative flex items-center gap-2 rounded-md border border-dark-secondary bg-dark-primary px-3 py-2 text-xs font-medium text-gray-200 transition-colors hover:border-emerald-400"
+          class="relative flex items-center gap-2 rounded-md border border-dark-secondary bg-dark-primary px-3 py-2 text-xs font-medium text-gray-200 transition-colors hover:border-brand"
         >
           <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007zM8.625 10.5a.375.375 0 11-.75 0 .375.375 0 01.75 0zm7.5 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"></path>
@@ -70,7 +70,7 @@ const navLinks = [
           <span class="hidden sm:inline">Keranjang</span>
           <span
             data-cart-badge
-            class="hidden absolute -right-2 -top-2 flex h-5 min-w-5 items-center justify-center rounded-full bg-emerald-400 px-1 text-[10px] font-bold text-slate-950"
+            class="hidden absolute -right-2 -top-2 flex h-5 min-w-5 items-center justify-center rounded-full bg-brand px-1 text-[10px] font-bold text-slate-950"
             aria-live="polite"
           >
             {cartItemCount > 0 ? cartItemCount : 0}
@@ -81,7 +81,7 @@ const navLinks = [
         <button
           type="button"
           id="mobile-menu-toggle"
-          class="inline-flex h-10 w-10 items-center justify-center rounded-md border border-dark-secondary bg-dark-primary text-gray-200 transition-colors hover:border-emerald-400 hover:text-emerald-300 md:hidden"
+          class="inline-flex h-10 w-10 items-center justify-center rounded-md border border-dark-secondary bg-dark-primary text-gray-200 transition-colors hover:border-brand hover:text-emerald-300 md:hidden"
           aria-label="Buka menu navigasi"
           aria-expanded="false"
           aria-controls="mobile-menu"

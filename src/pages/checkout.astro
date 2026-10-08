@@ -100,7 +100,7 @@ const paymentMethods = [
                 type="button"
                 data-shipping-option={method}
                 aria-pressed={method === shippingMethods[0] ? 'true' : 'false'}
-                class="rounded-md border px-3 py-2 text-xs font-medium transition-colors border-dark-secondary bg-dark-primary text-gray-300 hover:border-emerald-400 hover:text-emerald-300"
+                class="rounded-md border px-3 py-2 text-xs font-medium transition-colors border-dark-secondary bg-dark-primary text-gray-300 hover:border-brand hover:text-emerald-300"
               >
                 {method}
               </button>
@@ -117,7 +117,7 @@ const paymentMethods = [
                 type="button"
                 data-payment-option={method}
                 aria-pressed={method === paymentMethods[0] ? 'true' : 'false'}
-                class="rounded-md border px-3 py-2 text-xs font-medium transition-colors border-dark-secondary bg-dark-primary text-gray-300 hover:border-emerald-400 hover:text-emerald-300"
+                class="rounded-md border px-3 py-2 text-xs font-medium transition-colors border-dark-secondary bg-dark-primary text-gray-300 hover:border-brand hover:text-emerald-300"
               >
                 {method}
               </button>
@@ -150,7 +150,7 @@ const paymentMethods = [
 
           <div class="flex justify-between text-xl font-bold text-white">
             <span>Total</span>
-            <span id="total" class="text-emerald-400">Rp 0</span>
+            <span id="total" class="text-brand">Rp 0</span>
           </div>
 
           <button
@@ -186,6 +186,7 @@ const paymentMethods = [
     updateCartItemQuantity,
   } from '../store/cart';
   import type { Cart, CartItem } from '../store/cart';
+  import { site } from '../data/site';
 
   const cartItems = document.querySelector<HTMLElement>('#cart-items');
   const subtotalElement = document.querySelector<HTMLElement>('#subtotal');
@@ -218,7 +219,7 @@ const paymentMethods = [
             <img src="${item.image || '/images/product-fallback.svg'}" alt="${item.name}" width="56" height="56" loading="lazy" decoding="async" class="h-14 w-14 shrink-0 rounded-md border border-dark-secondary object-cover" />
           </div>
           <div class="mt-3 flex items-center justify-between gap-2">
-            <p class="text-xs font-bold text-emerald-400">${formatPrice(item.price)}</p>
+            <p class="text-xs font-bold text-brand">${formatPrice(item.price)}</p>
             <div class="flex items-center gap-2">
               <button type="button" data-decrease="${item.id}" aria-label="Kurangi jumlah" class="h-7 w-7 rounded border border-dark-secondary text-gray-300">−</button>
               <span class="w-4 text-center text-xs text-white">${item.quantity}</span>
@@ -276,7 +277,7 @@ const paymentMethods = [
   );
   const paymentLockNote = document.querySelector<HTMLElement>('#payment-lock-note');
 
-  const SELECTED_STYLE = ['border-emerald-400', 'bg-emerald-400/10', 'text-emerald-300'];
+  const SELECTED_STYLE = ['border-brand', 'bg-brand/10', 'text-emerald-300'];
   const IDLE_STYLE = ['border-dark-secondary', 'bg-dark-primary', 'text-gray-300'];
   const DISABLED_STYLE = [
     'border-dark-secondary',
@@ -364,35 +365,91 @@ const paymentMethods = [
       return;
     }
 
+    const imageBase = site.url;
+    const siteName = site.name;
     const formData = customerForm ? new FormData(customerForm) : new FormData();
-    const customerDetails = [
-      `Nama: ${formData.get('fullName') || '-'}`,
-      `Alamat: ${formData.get('address') || '-'}, ${formData.get('city') || '-'}, ${formData.get('state') || '-'} ${formData.get('zip') || '-'}`,
-      `Telepon: ${formData.get('phone') || '-'}`,
-    ];
-    const orderDetails = cart.items.map((item) => {
-      const lines = [
-        `- ${item.name} | Size: ${item.size} | Warna: ${item.color} | Qty: ${item.quantity} | ${formatPrice(item.price * item.quantity)}`,
-      ];
-      if (item.note) lines.push(`  Catatan: ${item.note}`);
-      return lines.join('\n');
-    });
+    const field = (name: string) => String(formData.get(name) ?? '').trim() || '-';
+    const addressLine =
+      [field('address'), field('city'), field('state'), field('zip')]
+        .filter((part) => part !== '-')
+        .join(', ') || '-';
+
     const total = getCartTotal(cart);
     const totalWeight = getCartTotalWeight(cart);
+
+    const nameWidth = 22;
+    const qtyWidth = 3;
+    const amountWidth = 12;
+    const tableWidth = 2 + 1 + nameWidth + 1 + qtyWidth + 1 + amountWidth;
+
+    const truncate = (value: string, max: number) =>
+      value.length > max ? `${value.slice(0, max - 1)}…` : value;
+
+    const tableCell = (no: string, name: string, qty: string, amount: string) =>
+      [
+        no.padEnd(2),
+        name.padEnd(nameWidth),
+        qty.padStart(qtyWidth),
+        amount.padStart(amountWidth),
+      ].join(' ');
+
+    const summaryRow = (label: string, value: string) =>
+      `${label.padStart(tableWidth - amountWidth - 1)} ${value.padStart(amountWidth)}`;
+
+    const tableLines = [
+      tableCell('No', 'Produk', 'Qty', 'Subtotal'),
+      '-'.repeat(tableWidth),
+      ...cart.items.map((item, index) =>
+        tableCell(
+          String(index + 1),
+          truncate(item.name, nameWidth),
+          String(item.quantity),
+          formatPrice(item.price * item.quantity)
+        )
+      ),
+      '-'.repeat(tableWidth),
+      summaryRow('Total', formatPrice(total)),
+      summaryRow('Berat Total', formatWeight(totalWeight)),
+    ];
+
+    const productImageUrl = (item: CartItem) =>
+      item.image ? `${imageBase}${item.image.replace(/\.svg$/i, '.png')}` : '';
+
+    const detailLines = cart.items.flatMap((item, index) => {
+      const imageUrl = productImageUrl(item);
+      const variant = [item.size, item.color].filter(Boolean).join(' / ');
+      const heading = `${index + 1}. ${item.name}`;
+      return [
+        variant ? `${heading} — ${variant}` : heading,
+        ...(imageUrl ? [imageUrl] : []),
+      ];
+    });
+
+    const noteLines = cart.items
+      .filter((item) => item.note)
+      .map((item) => `- ${item.name}: ${String(item.note).replace(/\s+/g, ' ').trim()}`);
+
     const message = [
-      'Halo OnlineBandung, saya ingin melakukan pemesanan:',
+      `Halo *${siteName}*, saya ingin melakukan pemesanan:`,
       '',
-      ...orderDetails,
-      '',
-      `Total: ${formatPrice(total)}`,
-      `Berat Total: ${formatWeight(totalWeight)}`,
+      '*DAFTAR PESANAN*',
+      '```',
+      ...tableLines,
+      '```',
       'Harga belum termasuk ongkos kirim.',
       '',
-      `Metode Pengiriman: ${selectedShipping}`,
-      `Metode Pembayaran: ${selectedPayment}`,
+      '*DETAIL PRODUK*',
+      ...detailLines,
+      ...(noteLines.length ? ['', '*CATATAN PESANAN*', ...noteLines] : []),
       '',
-      'Data Pengiriman:',
-      ...customerDetails,
+      '*PENGIRIMAN & PEMBAYARAN*',
+      `Metode Pengiriman : ${selectedShipping}`,
+      `Metode Pembayaran : ${selectedPayment}`,
+      '',
+      '*DATA PENERIMA*',
+      `Nama    : ${field('fullName')}`,
+      `Telepon : ${field('phone')}`,
+      `Alamat  : ${addressLine}`,
     ].join('\n');
 
     const whatsappNumber = checkoutButton.dataset.whatsapp ?? '';

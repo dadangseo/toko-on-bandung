@@ -75,7 +75,7 @@ const breadcrumbSchema = {
       />
       <button
         type="submit"
-        class="absolute right-2 top-1/2 inline-flex -translate-y-1/2 items-center gap-2 rounded-md bg-emerald-400 px-3 py-2 text-xs font-bold text-slate-950 transition-all hover:bg-emerald-300 active:scale-95"
+        class="absolute right-2 top-1/2 inline-flex -translate-y-1/2 items-center gap-2 rounded-md bg-brand px-3 py-2 text-xs font-bold text-slate-950 transition-all hover:bg-emerald-300 active:scale-95"
       >
         <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"></path>
@@ -108,7 +108,7 @@ const breadcrumbSchema = {
           return (
             <li data-product-card data-search-text={searchText} class="min-w-0">
               <a href={`/product/${product.slug}/`} class="group block min-w-0">
-                <div class="overflow-hidden rounded-xl border border-dark-secondary bg-dark-primary shadow-lg shadow-black/10 transition-all duration-300 group-hover:-translate-y-1 group-hover:border-emerald-400/60">
+                <div class="overflow-hidden rounded-xl border border-dark-secondary bg-dark-primary shadow-lg shadow-black/10 transition-all duration-300 group-hover:-translate-y-1 group-hover:border-brand/60">
                   <div class="aspect-square overflow-hidden">
                     <img
                       src={product.image}
@@ -122,7 +122,7 @@ const breadcrumbSchema = {
                   </div>
                   <div class="p-3">
                     <h3 class="truncate text-xs font-semibold text-white">{product.name}</h3>
-                    <p class="mt-1 text-xs font-bold text-emerald-400">Rp {product.price.toLocaleString('id-ID')}</p>
+                    <p class="mt-1 text-xs font-bold text-brand">Rp {product.price.toLocaleString('id-ID')}</p>
                     <p class="mt-1 text-[10px] text-gray-500">
                       <span class="text-amber-300" aria-hidden="true">★</span> {product.rating} ({formatSold(product.sold)} Terjual)
                     </p>

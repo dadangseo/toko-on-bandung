@@ -102,9 +102,9 @@ const paymentMethods = [
   <section class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
     <nav aria-label="Breadcrumb" class="mb-6">
       <ol class="flex flex-wrap items-center gap-2 text-sm text-gray-500">
-        <li><a href="/" class="text-emerald-400 hover:text-emerald-300">Beranda</a></li>
+        <li><a href="/" class="text-brand hover:text-emerald-300">Beranda</a></li>
         <li aria-hidden="true">/</li>
-        <li><a href="/#products" class="text-emerald-400 hover:text-emerald-300">Koleksi</a></li>
+        <li><a href="/#products" class="text-brand hover:text-emerald-300">Koleksi</a></li>
         <li aria-hidden="true">/</li>
         <li class="truncate text-gray-400" aria-current="page">{productData.name}</li>
       </ol>
@@ -135,7 +135,7 @@ const paymentMethods = [
               {[...Array(5)].map((_, i) => (
                 <svg
                   class={`h-5 w-5 ${
-                    i < Math.floor(productData.rating) ? 'text-emerald-400' : 'text-gray-600'
+                    i < Math.floor(productData.rating) ? 'text-brand' : 'text-gray-600'
                   }`}
                   fill="currentColor"
                   viewBox="0 0 20 20"
@@ -154,7 +154,7 @@ const paymentMethods = [
 
         <div>
           <h2 class="mb-2 text-xs font-semibold uppercase tracking-widest text-gray-500">Harga</h2>
-          <p class="text-3xl font-bold text-emerald-400">Rp {productData.price.toLocaleString('id-ID')}</p>
+          <p class="text-3xl font-bold text-brand">Rp {productData.price.toLocaleString('id-ID')}</p>
         </div>
 
         <div>
@@ -165,7 +165,7 @@ const paymentMethods = [
                 type="button"
                 data-size={size}
                 aria-pressed={index === 0 ? 'true' : 'false'}
-                class={`variant-button rounded-md border px-4 py-2 text-sm font-medium transition-all ${index === 0 ? 'border-emerald-400 bg-emerald-400/10 text-emerald-300' : 'border-dark-secondary bg-dark-primary text-gray-300 hover:border-emerald-400 hover:text-emerald-300'}`}
+                class={`variant-button rounded-md border px-4 py-2 text-sm font-medium transition-all ${index === 0 ? 'border-brand bg-brand/10 text-emerald-300' : 'border-dark-secondary bg-dark-primary text-gray-300 hover:border-brand hover:text-emerald-300'}`}
               >
                 {size}
               </button>
@@ -181,7 +181,7 @@ const paymentMethods = [
                 type="button"
                 data-color={color}
                 aria-pressed={index === 0 ? 'true' : 'false'}
-                class={`variant-button rounded-md border px-4 py-2 text-sm font-medium transition-all ${index === 0 ? 'border-emerald-400 bg-emerald-400/10 text-emerald-300' : 'border-dark-secondary bg-dark-primary text-gray-300 hover:border-emerald-400 hover:text-emerald-300'}`}
+                class={`variant-button rounded-md border px-4 py-2 text-sm font-medium transition-all ${index === 0 ? 'border-brand bg-brand/10 text-emerald-300' : 'border-dark-secondary bg-dark-primary text-gray-300 hover:border-brand hover:text-emerald-300'}`}
               >
                 {color}
               </button>
@@ -230,7 +230,7 @@ const paymentMethods = [
           <ul class="space-y-3 text-sm">
             {productData.details.map((detail) => (
               <li class="flex items-start gap-3 text-gray-400">
-                <svg class="mt-1 h-5 w-5 flex-shrink-0 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <svg class="mt-1 h-5 w-5 flex-shrink-0 text-brand" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
                 </svg>
                 <span>{detail}</span>
@@ -267,8 +267,8 @@ const paymentMethods = [
   ) => {
     buttons.forEach((button) => {
       const selected = button.getAttribute(attribute) === value;
-      button.classList.toggle('border-emerald-400', selected);
-      button.classList.toggle('bg-emerald-400/10', selected);
+      button.classList.toggle('border-brand', selected);
+      button.classList.toggle('bg-brand/10', selected);
       button.classList.toggle('text-emerald-300', selected);
       button.classList.toggle('border-dark-secondary', !selected);
       button.classList.toggle('bg-dark-primary', !selected);
