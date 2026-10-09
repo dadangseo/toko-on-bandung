@@ -7,7 +7,8 @@ rating: 4.9
 ratingCount: 214
 sold: 1580
 image: /images/products/kaos-polos-bandung-oversize/image.svg
-galleryImage: /images/products/kaos-polos-bandung-oversize/galleryImage.png
+gallery:
+  - /images/products/kaos-polos-bandung-oversize/galleryImage.png
 sizes:
   - M
   - L
@@ -18,11 +19,6 @@ colors:
   - Navy
   - Ash
   - Milo
-details:
-  - Oversize pas untuk gaya streetwear
-  - Bahan premium dan nyaman
-  - Cocok untuk komunitas dan acara
-  - Potongan longline yang stylish
 description: Kaos oversize Bandung dengan potongan santai dan bahan premium, ideal untuk gaya streetwear yang nyaman.
 cod: true
 ---

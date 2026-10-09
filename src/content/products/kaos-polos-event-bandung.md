@@ -7,7 +7,8 @@ rating: 5
 ratingCount: 96
 sold: 480
 image: /images/products/kaos-polos-event-bandung/image.svg
-galleryImage: /images/products/kaos-polos-event-bandung/galleryImage.png
+gallery:
+  - /images/products/kaos-polos-event-bandung/galleryImage.png
 sizes:
   - S
   - M
@@ -18,11 +19,6 @@ colors:
   - White
   - Green
   - Red
-details:
-  - Bahan premium untuk kebutuhan acara
-  - Tahan lama dan nyaman saat dipakai lama
-  - Ideal untuk komunitas dan merchandise
-  - Ukuran presisi untuk fit optimal
 description: Kaos event Bandung dengan kualitas premium, cocok untuk komunitas, acara, dan kebutuhan merchandise.
 cod: true
 ---

@@ -7,7 +7,8 @@ rating: 4.8
 ratingCount: 125
 sold: 1240
 image: /images/products/kaos-polos-basic-cotton/image.svg
-galleryImage: /images/products/kaos-polos-basic-cotton/galleryImage.png
+gallery:
+  - /images/products/kaos-polos-basic-cotton/galleryImage.png
 sizes:
   - S
   - M
@@ -18,11 +19,6 @@ colors:
   - Navy
   - Gray
   - White
-details:
-  - Bahan katun combed premium
-  - Nyaman dipakai sepanjang hari
-  - Jahitan rapi dan tahan lama
-  - Cocok untuk kebutuhan harian dan event
 description: Kaos polos basic cotton dengan bahan halus, nyaman dipakai, dan cocok untuk kebutuhan harian maupun komunitas.
 cod: true
 ---

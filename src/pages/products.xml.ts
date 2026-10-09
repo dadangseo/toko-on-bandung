@@ -30,7 +30,7 @@ export const GET: APIRoute = async () => {
       <g:title>${escapeXml(`${product.name} ${color} ${size}`)}</g:title>
       <g:description>${escapeXml(product.description)}</g:description>
       <g:link>${absoluteUrl(`/product/${product.slug}`)}</g:link>
-      <g:image_link>${absoluteUrl(product.galleryImage)}</g:image_link>
+      <g:image_link>${absoluteUrl(product.gallery[0])}</g:image_link>
       <g:availability>in_stock</g:availability>
       <g:price>${product.price} IDR</g:price>
       <g:condition>new</g:condition>

@@ -3,15 +3,16 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 export type Product = {
   slug: string;
   image: string;
-  galleryImage: string;
+  gallery: string[];
   name: string;
   price: number;
   rating: number;
   ratingCount: number;
   sold: number;
   description: string;
-  details: string[];
+  sizeLabel: string;
   sizes: string[];
+  colorLabel: string;
   colors: string[];
   weight: number;
   cod: boolean;
@@ -23,15 +24,19 @@ const fallbackImage = '/images/product-fallback.svg';
 const toProduct = (entry: CollectionEntry<'products'>): Product => ({
   slug: entry.id,
   image: entry.data.image ?? fallbackImage,
-  galleryImage: entry.data.galleryImage ?? entry.data.image ?? fallbackImage,
+  gallery:
+    entry.data.gallery.length > 0
+      ? entry.data.gallery
+      : [entry.data.image ?? fallbackImage],
   name: entry.data.title,
   price: entry.data.price,
   rating: entry.data.rating,
   ratingCount: entry.data.ratingCount,
   sold: entry.data.sold,
   description: entry.data.description,
-  details: entry.data.details,
+  sizeLabel: entry.data.sizeLabel,
   sizes: entry.data.sizes,
+  colorLabel: entry.data.colorLabel,
   colors: entry.data.colors,
   weight: entry.data.weight,
   cod: entry.data.cod,

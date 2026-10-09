@@ -5,8 +5,8 @@ import sharp from 'sharp';
 const ROOT = process.cwd();
 const PRODUCTS_DIR = path.join(ROOT, 'public', 'images', 'products');
 const WIDTHS = [400, 800];
-const SOURCE_BASENAMES = ['galleryImage', 'image'];
-const SOURCE_EXTENSIONS = ['png', 'jpg', 'jpeg', 'webp', 'avif', 'svg'];
+const RASTER_EXTENSIONS = new Set(['png', 'jpg', 'jpeg', 'webp', 'avif']);
+const VARIANT_PATTERN = /^(.*)-(\d+)\.(webp|avif)$/i;
 
 const exists = async (filePath) => {
   try {
@@ -17,14 +17,14 @@ const exists = async (filePath) => {
   }
 };
 
-const findSource = async (dir) => {
-  for (const base of SOURCE_BASENAMES) {
-    for (const ext of SOURCE_EXTENSIONS) {
-      const candidate = path.join(dir, `${base}.${ext}`);
-      if (await exists(candidate)) return { file: candidate, base };
-    }
-  }
-  return null;
+const isVariant = (fileName) => {
+  const match = VARIANT_PATTERN.exec(fileName);
+  return Boolean(match && WIDTHS.includes(Number(match[2])));
+};
+
+const isSource = (fileName) => {
+  const ext = path.extname(fileName).slice(1).toLowerCase();
+  return RASTER_EXTENSIONS.has(ext) && !isVariant(fileName);
 };
 
 const isFresh = async (source, target) => {
@@ -33,45 +33,62 @@ const isFresh = async (source, target) => {
   return targetStat.mtimeMs >= sourceStat.mtimeMs;
 };
 
+const collectSources = async (dir) => {
+  const entries = await readdir(dir, { withFileTypes: true });
+  const sources = [];
+
+  for (const entry of entries) {
+    const entryPath = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      sources.push(...(await collectSources(entryPath)));
+      continue;
+    }
+    if (isSource(entry.name)) sources.push(entryPath);
+  }
+
+  return sources;
+};
+
 const run = async () => {
   if (!(await exists(PRODUCTS_DIR))) {
     console.log('[images] public/images/products tidak ditemukan, dilewati.');
     return;
   }
 
-  const entries = await readdir(PRODUCTS_DIR, { withFileTypes: true });
-  const dirs = entries.filter((entry) => entry.isDirectory());
+  const sources = await collectSources(PRODUCTS_DIR);
 
   let generated = 0;
   let skipped = 0;
 
-  for (const dir of dirs) {
-    const dirPath = path.join(PRODUCTS_DIR, dir.name);
-    const source = await findSource(dirPath);
-
-    if (!source) {
-      console.warn(`[images] dilewati (tidak ada gambar sumber): ${dir.name}`);
-      continue;
-    }
+  for (const source of sources) {
+    const dir = path.dirname(source);
+    const base = path.basename(source, path.extname(source));
+    const relative = path.relative(PRODUCTS_DIR, source);
 
     for (const width of WIDTHS) {
       const variants = [
-        { target: path.join(dirPath, `${source.base}-${width}.webp`), encode: (image) => image.webp({ quality: 80 }) },
-        { target: path.join(dirPath, `${source.base}-${width}.avif`), encode: (image) => image.avif({ quality: 55 }) },
+        {
+          target: path.join(dir, `${base}-${width}.webp`),
+          encode: (image) => image.webp({ quality: 80 }),
+        },
+        {
+          target: path.join(dir, `${base}-${width}.avif`),
+          encode: (image) => image.avif({ quality: 55 }),
+        },
       ];
 
       for (const variant of variants) {
-        if (await isFresh(source.file, variant.target)) {
+        if (await isFresh(source, variant.target)) {
           skipped += 1;
           continue;
         }
-        const pipeline = sharp(source.file).resize({ width, withoutEnlargement: true });
+        const pipeline = sharp(source).resize({ width, withoutEnlargement: true });
         await variant.encode(pipeline).toFile(variant.target);
         generated += 1;
       }
     }
 
-    console.log(`[images] ${dir.name} → ${source.base}-{${WIDTHS.join(',')}}.{webp,avif}`);
+    console.log(`[images] ${relative} → ${base}-{${WIDTHS.join(',')}}.{webp,avif}`);
   }
 
   console.log(`[images] selesai. dibuat ${generated}, dilewati ${skipped}.`);

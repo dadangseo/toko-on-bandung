@@ -1,6 +1,5 @@
 ---
 import MainLayout from '../layouts/MainLayout.astro';
-import ProductGallery from '../components/ProductGallery.astro';
 import { getProducts } from '../data/products';
 import { site, absoluteUrl } from '../data/site';
 import { formatSold } from '../utils/format';
@@ -101,16 +100,16 @@ const breadcrumbSchema = {
             <picture>
               <source
                 type="image/avif"
-                srcset={heroVariantSrcset(product.galleryImage, 'avif')}
+                srcset={heroVariantSrcset(product.gallery[0], 'avif')}
                 sizes={heroSizes}
               />
               <source
                 type="image/webp"
-                srcset={heroVariantSrcset(product.galleryImage, 'webp')}
+                srcset={heroVariantSrcset(product.gallery[0], 'webp')}
                 sizes={heroSizes}
               />
               <img
-                src={product.galleryImage}
+                src={product.gallery[0]}
                 alt={`${product.name} — ${site.name}`}
                 width="800"
                 height="1000"
@@ -157,8 +156,6 @@ const breadcrumbSchema = {
         </div>
       </div>
     </div>
-
-    <ProductGallery />
 
     <!-- Products Preview Section -->
     <section id="products" class="section-shell">

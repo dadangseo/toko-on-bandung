@@ -7,7 +7,8 @@ rating: 4.8
 ratingCount: 176
 sold: 1120
 image: /images/products/kaos-polos-heavy-cotton/image.svg
-galleryImage: /images/products/kaos-polos-heavy-cotton/galleryImage.png
+gallery:
+  - /images/products/kaos-polos-heavy-cotton/galleryImage.png
 sizes:
   - S
   - M
@@ -18,11 +19,6 @@ colors:
   - Black
   - Sand
   - Olive
-details:
-  - Heavy cotton lebih padat dan premium
-  - Tampilan lebih formal namun tetap nyaman
-  - Cocok untuk merchandise dan kebutuhan harian
-  - Kuat dan tahan lama
 description: Heavy cotton yang tebal, solid, dan tahan lama untuk tampilan premium dengan rasa nyaman maksimal.
 cod: true
 ---

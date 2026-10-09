@@ -30,25 +30,41 @@ export default config({
         }),
         sold: fields.number({ label: 'Jumlah Terjual' }),
         image: fields.image({
-          label: 'Foto Produk (Kartu & OG)',
+          label: 'Foto Produk (Kartu & Listing)',
           directory: 'public/images/products',
           publicPath: '/images/products',
         }),
-        galleryImage: fields.image({
-          label: 'Gambar Galeri / Slider',
-          directory: 'public/images/products',
-          publicPath: '/images/products',
+        gallery: fields.array(
+          fields.image({
+            label: 'Gambar',
+            directory: 'public/images/products',
+            publicPath: '/images/products',
+          }),
+          {
+            label: 'Galeri Gambar Produk',
+            description:
+              'Beberapa foto produk (depan, detail, dll). Gambar pertama dipakai sebagai gambar utama.',
+            itemLabel: props => props.value ?? 'Gambar',
+          }
+        ),
+        sizeLabel: fields.text({
+          label: 'Nama Varian Ukuran',
+          description:
+            'Judul di atas pilihan ukuran, mis. "Ukuran" atau "Size". Kosongkan jika tidak ingin menampilkan judul.',
+          defaultValue: 'Ukuran',
         }),
         sizes: fields.array(fields.text({ label: 'Ukuran' }), {
           label: 'Pilihan Ukuran',
           itemLabel: props => props.value,
         }),
+        colorLabel: fields.text({
+          label: 'Nama Varian Warna',
+          description:
+            'Judul di atas pilihan warna, mis. "Warna" atau "Color". Kosongkan jika tidak ingin menampilkan judul.',
+          defaultValue: 'Warna',
+        }),
         colors: fields.array(fields.text({ label: 'Warna' }), {
           label: 'Pilihan Warna',
-          itemLabel: props => props.value,
-        }),
-        details: fields.array(fields.text({ label: 'Poin Detail' }), {
-          label: 'Detail Produk',
           itemLabel: props => props.value,
         }),
         description: fields.text({ label: 'Deskripsi Singkat (SEO)' }),

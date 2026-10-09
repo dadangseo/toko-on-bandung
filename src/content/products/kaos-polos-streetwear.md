@@ -7,7 +7,8 @@ rating: 4.7
 ratingCount: 142
 sold: 940
 image: /images/products/kaos-polos-streetwear/image.svg
-galleryImage: /images/products/kaos-polos-streetwear/galleryImage.png
+gallery:
+  - /images/products/kaos-polos-streetwear/galleryImage.png
 sizes:
   - S
   - M
@@ -18,11 +19,6 @@ colors:
   - Gray
   - Cream
   - Navy
-details:
-  - Fit modern untuk gaya streetwear
-  - Bahan nyaman dan tidak panas
-  - Desain simple namun premium
-  - Ideal untuk daily outfit
 description: >-
   Kaos streetwear dengan fit modern dan bahan nyaman, cocok untuk gaya santai
   dengan tampilan premium.
