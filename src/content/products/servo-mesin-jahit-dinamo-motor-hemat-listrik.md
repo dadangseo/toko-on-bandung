@@ -10,73 +10,51 @@ image: /images/products/servo-mesin-jahit-dinamo-motor-hemat-listrik/image.jpg
 galleryImage: /images/products/servo-mesin-jahit-dinamo-motor-hemat-listrik/galleryImage.jpg
 sizes: []
 colors: []
-details: []
+details:
+  - Servo Mesin Jahit
+  - Menghemat listrik hingga 60%-70% dibandingkan dinamo biasa
+  - Pemasangan Mudah (Plug & Play / PNP)
 description: >-
   Tingkatkan produktivitas jahitan Anda dengan Servo Mesin Jahit MIDI. Solusi
   dinamo modern yang hemat listrik hingga 70%, cepat, serta sangat halus tanpa
   bising!
 cod: false
 ---
-<section class="overview">
-<h2>Mengapa Harus Menggunakan Servo Mesin Jahit MIDI?</h2>
-<p>Apakah Anda sering terganggu dengan suara dinamo konvensional yang bising serta tagihan listrik yang membengkak? Saatnya beralih ke <strong>Servo Mesin Jahit</strong> merek <strong>MIDI</strong>. Dirancang khusus untuk berbagai kebutuhan konveksi dan penjahit profesional, dinamo servo ini menawarkan performa tinggi dengan konsumsi daya yang sangat efisien.</p>
-</section>
+Tingkatkan produktivitas jahitan Anda dengan **Servo Mesin Jahit** MIDI. Solusi dinamo modern yang hemat listrik hingga 70%, cepat, serta sangat halus tanpa bising!
 
-<section class="features">
-<h2>Keunggulan Utama Servo Mesin Jahit MIDI</h2>
-<ul>
-<li><strong>Hemat Listrik Luar Biasa:</strong> Daya <em>standby</em> hanya <strong>5 Watt</strong>. Menghemat penggunaan listrik hingga 60%-70% dibandingkan dinamo mekanik biasa.</li>
-<li><strong>Kecepatan Tinggi & Bisa Diatur:</strong> Mampu mencapai kecepatan hingga <strong>5000 RPM</strong>. Kecepatan dapat diatur dengan mudah melalui panel digital sesuai kebutuhan jahitan Anda.</li>
-<li><strong>Suara Halus (Silent):</strong> Tingkat kebisingan sangat rendah (<em>low noise</em>), menciptakan lingkungan kerja yang tenang dan nyaman.</li>
-<li><strong>Pemasangan Mudah (Plug & Play / PNP):</strong> Sangat praktis dipasang pada berbagai jenis mesin jahit industri tipe <em>high speed</em>.</li>
-</ul>
-</section>
+## Mengapa Harus Menggunakan Servo Mesin Jahit MIDI?
 
-<section class="compatibility">
-<h2>Kesesuaian / Kompatibilitas Mesin</h2>
-<p>Dinamo <strong>Servo Mesin Jahit</strong> ini kompatibel untuk berbagai jenis mesin jahit industri (High Speed) seperti merek Typical, Jack, Juki, Yamato, dan lainnya:</p>
-<ul>
-<li>Mesin Jahit Jarum 1 High Speed</li>
-<li>Mesin Obras (Kaos / Pakaian)</li>
-<li>Mesin Overdeck / Kamkut</li>
-<li>Mesin Jarum 2 MH / LH</li>
-</ul>
-</section>
+Apakah Anda sering terganggu dengan suara dinamo konvensional yang bising serta tagihan listrik yang membengkak? Saatnya beralih ke **Servo Mesin Jahit** merek **MIDI**.
 
-<section class="specifications">
-<h2>Spesifikasi Produk</h2>
-<table border="1" cellpadding="8" cellspacing="0" style="width: 100%; border-collapse: collapse;">
-<tbody>
-<tr>
-<td><strong>Merek</strong></td>
-<td>MIDI (Miqi Sewing Equipment)</td>
-</tr>
-<tr>
-<td><strong>Jenis Produk</strong></td>
-<td>Dinamo Servo / Servo Motor Mesin Jahit</td>
-</tr>
-<tr>
-<td><strong>Kecepatan Maksimal</strong></td>
-<td>5000 RPM (Dapat Diatur)</td>
-</tr>
-<tr>
-<td><strong>Daya Standby</strong></td>
-<td>5 Watt</td>
-</tr>
-<tr>
-<td><strong>Tingkat Kebisingan</strong></td>
-<td>Silent / Sangat Halus</td>
-</tr>
-<tr>
-<td><strong>Fitur Tambahan</strong></td>
-<td>Panel Kontrol Digital, Pengaturan Arah Putaran (Direction)</td>
-</tr>
-</tbody>
-</table>
-</section>
+Dirancang khusus untuk berbagai kebutuhan konveksi dan penjahit profesional, dinamo servo ini menawarkan performa tinggi dengan konsumsi daya yang sangat efisien.
 
-<section class="cta-section" style="margin-top: 30px; text-align: center; padding: 20px; background-color: #f9f9f9; border-radius: 8px;">
-<h2>Dapatkan Servo Mesin Jahit Berkualitas Sekarang!</h2>
-<p>Tingkatkan efisiensi kerja dan hemat biaya operasional konveksi Anda sekarang juga.</p>
-<p><a href="https://onlinebandung.com" target="_blank" rel="noopener noreferrer" style="display: inline-block; padding: 12px 24px; background-color: #28a745; color: #ffffff; text-decoration: none; font-weight: bold; border-radius: 5px;">Pesan Sekarang di onlinebandung.com</a></p>
-</section>
+## Keunggulan Utama Servo Mesin Jahit MIDI
+
+- **Hemat Listrik Luar Biasa:** Daya standby hanya 5 Watt. Menghemat penggunaan listrik hingga 60%-70% dibandingkan dinamo mekanik biasa.
+- **Kecepatan Tinggi & Bisa Diatur:** Mampu mencapai kecepatan hingga 5000 RPM. Kecepatan dapat diatur dengan mudah melalui panel digital sesuai kebutuhan jahitan Anda.
+- **Suara Halus (Silent):** Tingkat kebisingan sangat rendah (low noise), menciptakan lingkungan kerja yang tenang dan nyaman.
+- **Pemasangan Mudah (Plug & Play / PNP):** Sangat praktis dipasang pada berbagai jenis mesin jahit industri tipe high speed.
+
+## Kesesuaian / Kompatibilitas Mesin
+
+Dinamo **Servo Mesin Jahit** ini PNP (Plug and Play) untuk berbagai jenis mesin jahit industri (High Speed) seperti merek Typical, Jack, Juki, Yamato, dan lainnya:
+
+- Mesin Jahit Jarum 1 High Speed
+- Mesin Obras (Kaos / Pakaian)
+- Mesin Overdeck / Kamkut
+- Mesin Jarum 2 MH / LH
+
+## Spesifikasi Produk
+
+- **Merek:** MIDI (Miqi Sewing Equipment)
+- **Jenis Produk:** Dinamo Servo / Servo Motor Mesin Jahit
+- **Kecepatan Maksimal:** 5000 RPM (Dapat Diatur)
+- **Daya Standby:** 5 Watt
+- **Tingkat Kebisingan:** Silent / Sangat Halus
+- **Fitur Tambahan:** Panel Kontrol Digital, Pengaturan Arah Putaran (Direction)
+
+## Dapatkan Servo Mesin Jahit Berkualitas Sekarang!
+
+Tingkatkan efisiensi kerja dan hemat biaya operasional konveksi Anda sekarang juga.
+
+👉 **Pesan Sekarang di: onlinebandung.com**
