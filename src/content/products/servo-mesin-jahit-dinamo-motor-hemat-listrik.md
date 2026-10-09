@@ -7,13 +7,10 @@ rating: 4
 ratingCount: 1352
 sold: 1865
 image: /images/products/servo-mesin-jahit-dinamo-motor-hemat-listrik/image.jpg
-galleryImage: /images/products/servo-mesin-jahit-dinamo-motor-hemat-listrik/galleryImage.jpg
+gallery:
+  - /images/products/servo-mesin-jahit-dinamo-motor-hemat-listrik/galleryImage.jpg
 sizes: []
 colors: []
-details:
-  - Servo Mesin Jahit
-  - Menghemat listrik hingga 60%-70% dibandingkan dinamo biasa
-  - Pemasangan Mudah (Plug & Play / PNP)
 description: >-
   Tingkatkan produktivitas jahitan Anda dengan Servo Mesin Jahit MIDI. Solusi
   dinamo modern yang hemat listrik hingga 70%, cepat, serta sangat halus tanpa
