@@ -1,5 +1,6 @@
 ---
 import MainLayout from '../layouts/MainLayout.astro';
+import ProductImage from '../components/ProductImage.astro';
 import { getProducts } from '../data/products';
 import { site, absoluteUrl } from '../data/site';
 import { formatSold } from '../utils/format';
@@ -92,14 +93,11 @@ const breadcrumbSchema = {
               <a href={`/product/${product.slug}/`} class="group block min-w-0">
                 <div class="overflow-hidden rounded-xl border border-dark-secondary bg-dark-primary shadow-lg shadow-black/10 transition-all duration-300 group-hover:-translate-y-1 group-hover:border-brand/60">
                   <div class="aspect-square overflow-hidden">
-                    <img
+                    <ProductImage
                       src={product.image}
                       alt={`${product.name} — ${site.name}`}
-                      width="800"
-                      height="800"
-                      loading="lazy"
-                      decoding="async"
-                      class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      sizes="(min-width: 1024px) 12rem, (min-width: 640px) 30vw, 45vw"
+                      imgClass="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                   </div>
                   <div class="p-3">

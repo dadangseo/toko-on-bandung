@@ -1,0 +1,57 @@
+---
+interface Props {
+  src: string;
+  alt: string;
+  sizes: string;
+  imgClass?: string;
+  loading?: 'lazy' | 'eager';
+  fetchpriority?: 'high' | 'low' | 'auto';
+  width?: number;
+  height?: number;
+}
+
+const {
+  src,
+  alt,
+  sizes,
+  imgClass = 'h-full w-full object-cover',
+  loading = 'lazy',
+  fetchpriority = 'auto',
+  width = 800,
+  height = 800,
+} = Astro.props;
+
+const isRaster = /\.(png|jpe?g|webp|avif)$/i.test(src);
+const variantSrcset = (format: 'avif' | 'webp') =>
+  [400, 800]
+    .map((variantWidth) => `${src.replace(/\.[^./?#]+$/, `-${variantWidth}.${format}`)} ${variantWidth}w`)
+    .join(', ');
+---
+
+{isRaster ? (
+  <picture>
+    <source type="image/avif" srcset={variantSrcset('avif')} sizes={sizes} />
+    <source type="image/webp" srcset={variantSrcset('webp')} sizes={sizes} />
+    <img
+      src={src}
+      alt={alt}
+      width={width}
+      height={height}
+      loading={loading}
+      fetchpriority={fetchpriority}
+      decoding="async"
+      class={imgClass}
+    />
+  </picture>
+) : (
+  <img
+    src={src}
+    alt={alt}
+    width={width}
+    height={height}
+    loading={loading}
+    fetchpriority={fetchpriority}
+    decoding="async"
+    class={imgClass}
+  />
+)}

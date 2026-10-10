@@ -5,8 +5,10 @@ import sharp from 'sharp';
 const ROOT = process.cwd();
 const PRODUCTS_DIR = path.join(ROOT, 'public', 'images', 'products');
 const WIDTHS = [400, 800];
+const OG_SIZE = 800;
 const RASTER_EXTENSIONS = new Set(['png', 'jpg', 'jpeg', 'webp', 'avif']);
 const VARIANT_PATTERN = /^(.*)-(\d+)\.(webp|avif)$/i;
+const OG_PATTERN = /-og\.jpe?g$/i;
 
 const exists = async (filePath) => {
   try {
@@ -24,7 +26,7 @@ const isVariant = (fileName) => {
 
 const isSource = (fileName) => {
   const ext = path.extname(fileName).slice(1).toLowerCase();
-  return RASTER_EXTENSIONS.has(ext) && !isVariant(fileName);
+  return RASTER_EXTENSIONS.has(ext) && !isVariant(fileName) && !OG_PATTERN.test(fileName);
 };
 
 const isFresh = async (source, target) => {
@@ -88,7 +90,18 @@ const run = async () => {
       }
     }
 
-    console.log(`[images] ${relative} → ${base}-{${WIDTHS.join(',')}}.{webp,avif}`);
+    const ogTarget = path.join(dir, `${base}-og.jpg`);
+    if (await isFresh(source, ogTarget)) {
+      skipped += 1;
+    } else {
+      await sharp(source)
+        .resize({ width: OG_SIZE, height: OG_SIZE, fit: 'cover', position: 'centre' })
+        .jpeg({ quality: 82, mozjpeg: true })
+        .toFile(ogTarget);
+      generated += 1;
+    }
+
+    console.log(`[images] ${relative} → ${base}-{${WIDTHS.join(',')}}.{webp,avif} + ${base}-og.jpg`);
   }
 
   console.log(`[images] selesai. dibuat ${generated}, dilewati ${skipped}.`);

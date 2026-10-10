@@ -145,6 +145,8 @@ const globalSchema = {
     {pageSchemas.map((pageSchema) => (
       <script type="application/ld+json" set:html={JSON.stringify(pageSchema)} />
     ))}
+
+    <slot name="head" />
   </head>
   <body class="bg-dark-bg text-gray-200">
     <Navbar />

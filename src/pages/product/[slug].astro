@@ -27,7 +27,12 @@ const description = productData.description;
 const canonicalUrl = absoluteUrl(`/product/${productData.slug}`);
 const galleryImages = productData.gallery;
 const mainImage = galleryImages[0];
-const ogImage = absoluteUrl(mainImage);
+const mainImageIsRaster = /\.(png|jpe?g|webp|avif)$/i.test(mainImage);
+const ogImage = mainImageIsRaster
+  ? absoluteUrl(mainImage.replace(/\.[^./?#]+$/, '-og.jpg'))
+  : absoluteUrl(site.defaultOgImage);
+const ogImageWidth = mainImageIsRaster ? 800 : site.ogImageWidth;
+const ogImageHeight = mainImageIsRaster ? 800 : site.ogImageHeight;
 const gallerySizes = '(min-width: 1024px) 45vw, 100vw';
 const thumbSizes = '(min-width: 1024px) 6rem, 20vw';
 const variantSrcset = (src: string, format: 'avif' | 'webp') =>
@@ -127,8 +132,8 @@ const paymentMethods = [
   {canonicalUrl}
   ogType="product"
   {ogImage}
-  ogImageWidth={800}
-  ogImageHeight={1000}
+  {ogImageWidth}
+  {ogImageHeight}
   ogImageAlt={productData.name}
   schema={[productSchema, breadcrumbSchema]}
 >
@@ -148,7 +153,7 @@ const paymentMethods = [
       <div>
         <div class="lg:sticky lg:top-24">
           <div class="product-gallery">
-            <div class="main-image aspect-[4/5] overflow-hidden rounded-md border border-dark-secondary bg-dark-primary shadow-2xl shadow-black/20">
+            <div class="main-image aspect-square overflow-hidden rounded-md border border-dark-secondary bg-dark-primary shadow-2xl shadow-black/20">
               <picture>
                 <source
                   id="main-source-avif"
@@ -167,7 +172,7 @@ const paymentMethods = [
                   src={mainImage}
                   alt={`${productData.name} — kaos polos premium Bandung`}
                   width="800"
-                  height="1000"
+                  height="800"
                   loading="eager"
                   fetchpriority="high"
                   decoding="async"
@@ -181,7 +186,7 @@ const paymentMethods = [
                   <button
                     type="button"
                     class:list={[
-                      'thumbnail aspect-[4/5] overflow-hidden rounded-md border bg-dark-primary',
+                      'thumbnail aspect-square overflow-hidden rounded-md border bg-dark-primary',
                       index === 0 && 'active',
                     ]}
                     data-image={img}
@@ -197,7 +202,7 @@ const paymentMethods = [
                         src={img}
                         alt={`${productData.name} tampilan ${index + 1}`}
                         width="800"
-                        height="1000"
+                        height="800"
                         loading="lazy"
                         decoding="async"
                         class="h-full w-full object-cover"
