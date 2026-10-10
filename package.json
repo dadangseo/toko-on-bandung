@@ -9,7 +9,7 @@
     "build": "node scripts/generate-images.mjs && astro build",
     "preview": "npm run build && wrangler dev",
     "astro": "astro",
-    "deploy": "npm run build && wrangler deploy",
+    "deploy": "git push",
     "cf-typegen": "wrangler types"
   },
   "dependencies": {
