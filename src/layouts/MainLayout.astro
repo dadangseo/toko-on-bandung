@@ -1,5 +1,7 @@
 ---
 import '../styles/global.css';
+import fontRegular from '@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-400-normal.woff2?url';
+import fontBold from '@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-700-normal.woff2?url';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
 import { site, absoluteUrl, resolveImageUrl, imageMimeType } from '../data/site';
@@ -96,6 +98,8 @@ const globalSchema = {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preload" as="font" type="font/woff2" href={fontRegular} crossorigin="anonymous" />
+    <link rel="preload" as="font" type="font/woff2" href={fontBold} crossorigin="anonymous" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="keywords" content={keywords} />
