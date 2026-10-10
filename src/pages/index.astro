@@ -55,11 +55,12 @@ const breadcrumbSchema = {
 <MainLayout {title} {description} {keywords} canonicalUrl={absoluteUrl('/')} schema={[itemListSchema, breadcrumbSchema]}>
   {products.length > 0 && (
     <Fragment slot="head">
-      <link rel="preload" as="image" href="/images/hero-background.svg" />
+      <link rel="preload" as="image" href="/images/hero-background.svg" fetchpriority="high" />
       <link
         rel="preload"
         as="image"
         type="image/avif"
+        fetchpriority="high"
         imagesrcset={heroVariantSrcset(products[0].gallery[0], 'avif')}
         imagesizes={heroSizes}
       />
