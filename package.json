@@ -7,7 +7,7 @@
     "dev": "astro dev",
     "images": "node scripts/generate-images.mjs",
     "build": "node scripts/generate-images.mjs && astro build",
-    "preview": "npm run build && wrangler dev",
+    "preview": "astro dev",
     "astro": "astro",
     "deploy": "git push",
     "cf-typegen": "wrangler types"
