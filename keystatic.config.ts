@@ -44,7 +44,7 @@ export default config({
             label: 'Galeri Gambar Produk',
             description:
               'Beberapa foto produk (depan, detail, dll). Gambar pertama dipakai sebagai gambar utama.',
-            itemLabel: props => props.value ?? 'Gambar',
+            itemLabel: props => props.value?.filename ?? 'Gambar',
           }
         ),
         sizeLabel: fields.text({
