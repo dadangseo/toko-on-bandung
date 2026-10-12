@@ -7,8 +7,7 @@ rating: 4
 ratingCount: 1352
 sold: 1865
 image: /images/products/servo-mesin-jahit-dinamo-motor-hemat-listrik/image.jpg
-gallery:
-  - /images/products/servo-mesin-jahit-dinamo-motor-hemat-listrik/galleryImage.jpg
+gallery: []
 sizes: []
 colors: []
 description: >-
@@ -21,7 +20,7 @@ Tingkatkan produktivitas jahitan Anda dengan **Servo Mesin Jahit** MIDI. Solusi 
 
 ## Mengapa Harus Menggunakan Servo Mesin Jahit MIDI?
 
-Apakah Anda sering terganggu dengan suara dinamo konvensional yang bising serta tagihan listrik yang membengkak? Saatnya beralih ke **Servo Mesin Jahit** merek **MIDI**.
+Apakah Anda sering terganggu dengan suara dinamo konvensional yang bising serta tagihan listrik yang membengkak? Saatnya beralih ke [**Dinamo Servo Mesin Jahit Juki**](https://onlinebandung.com/product/dinamo-servo-mesin-jahit-juki/) merek **MIDI**.
 
 Dirancang khusus untuk berbagai kebutuhan konveksi dan penjahit profesional, dinamo servo ini menawarkan performa tinggi dengan konsumsi daya yang sangat efisien.
 
