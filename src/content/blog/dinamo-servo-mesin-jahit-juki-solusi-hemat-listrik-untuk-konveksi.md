@@ -5,6 +5,7 @@ title: >-
 description: >-
   Panduan Lengkap Dinamo Servo Mesin Jahit Juki: Solusi Hemat Listrik, Awet, dan
   Performa Maksimal untuk Konveksi
+pubDate: 2026-12-10
 category: Panduan
 image: >-
   /images/uploads/dinamo-servo-mesin-jahit-juki-solusi-hemat-listrik-untuk-konveksi/image.jpg
