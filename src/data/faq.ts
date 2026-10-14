@@ -40,7 +40,7 @@ export const faqItems: FaqItem[] = [
   {
     question: 'Apa saja pilihan bahan kaos polos yang tersedia di onlinebandung.com?',
     answer:
-      'Produk kaos polos kami menggunakan bahan (Grade B biasa) dan (Grade A+ premium distro), utamanya Cotton Combed 30s, 24s yang 100% katun murni, adem, dan menyerap keringat. Tersedia puluhan varia warna populer dengan potongan jahitan rantai rapi yang siap digunakan untuk kebutuhan harian maupun siap sablon. Dan bisa pre order (custom jahitan, jenis bahan, atau pesan menggunakan size chart punya anda sendiri.)',
+      'Produk kaos polos kami menggunakan bahan (Grade B biasa) dan (Grade A+ premium distro), utamanya Cotton Combed 30s, 24s yang 100% katun murni, adem, dan menyerap keringat. Tersedia puluhan variasi warna populer dengan potongan jahitan rantai rapi yang siap digunakan untuk kebutuhan harian maupun siap sablon. Bisa juga pre-order (custom jahitan, jenis bahan, atau pesan menggunakan size chart Anda sendiri).',
   },
 ];
 
