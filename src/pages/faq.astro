@@ -1,29 +1,13 @@
 ---
 import MainLayout from '../layouts/MainLayout.astro';
 import { site, absoluteUrl } from '../data/site';
+import { faqItems, faqSchema } from '../data/faq';
 
 export const prerender = true;
 
 const title = `FAQ | ${site.name}`;
 const description = 'Pertanyaan umum seputar produk, pengiriman, dan cara pemesanan.';
 const keywords = 'faq, pertanyaan umum, pengiriman produk, cara pemesanan';
-const questions = [
-  ['Berapa lama proses pengiriman?', 'Biasanya 2-5 hari kerja untuk area Bandung dan sekitarnya, tergantung lokasi pengiriman.'],
-  ['Apakah tersedia ukuran custom?', 'Ya, kami juga menerima pemesanan custom untuk kebutuhan komunitas, event, atau brand.'],
-  ['Bahan kaosnya seperti apa?', 'Kami menggunakan bahan cotton premium dan heavy cotton yang nyaman, tidak panas, serta awet.'],
-  ['Apakah bisa preorder untuk event?', 'Bisa. Silakan hubungi kami untuk kebutuhan jumlah besar dan estimasi waktu produksi.'],
-];
-const faqSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  '@id': `${absoluteUrl('/faq')}#faq`,
-  url: absoluteUrl('/faq'),
-  mainEntity: questions.map(([question, answer]) => ({
-    '@type': 'Question',
-    name: question,
-    acceptedAnswer: { '@type': 'Answer', text: answer },
-  })),
-};
 const breadcrumbSchema = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
@@ -41,26 +25,26 @@ const breadcrumbSchema = {
       <h1 class="text-4xl font-bold text-white sm:text-5xl">Pertanyaan Umum</h1>
     </div>
 
-    <div class="space-y-6">
-      <div class="card">
-        <h2 class="mb-2 text-xl font-semibold text-white">Berapa lama proses pengiriman?</h2>
-        <p class="text-gray-400">Biasanya 2-5 hari kerja untuk area Bandung dan sekitarnya, tergantung lokasi pengiriman.</p>
-      </div>
-
-      <div class="card">
-        <h2 class="mb-2 text-xl font-semibold text-white">Apakah tersedia ukuran custom?</h2>
-        <p class="text-gray-400">Ya, kami juga menerima pemesanan custom untuk kebutuhan komunitas, event, atau brand.</p>
-      </div>
-
-      <div class="card">
-        <h2 class="mb-2 text-xl font-semibold text-white">Bahan kaosnya seperti apa?</h2>
-        <p class="text-gray-400">Kami menggunakan bahan cotton premium dan heavy cotton yang nyaman, tidak panas, serta awet.</p>
-      </div>
-
-      <div class="card">
-        <h2 class="mb-2 text-xl font-semibold text-white">Apakah bisa preorder untuk event?</h2>
-        <p class="text-gray-400">Bisa. Silakan hubungi kami untuk kebutuhan jumlah besar dan estimasi waktu produksi.</p>
-      </div>
+    <div class="divide-y divide-dark-secondary overflow-hidden rounded-md border border-dark-secondary bg-dark-primary">
+      {faqItems.map((item) => (
+        <details class="group">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-left transition-colors hover:bg-dark-bg/50 [&::-webkit-details-marker]:hidden">
+            <h2 class="text-base font-semibold text-white sm:text-lg">{item.question}</h2>
+            <svg
+              class="h-5 w-5 shrink-0 text-gray-400 transition-transform duration-200 group-open:rotate-180"
+              viewBox="0 0 20 20"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path
+                fill-rule="evenodd"
+                d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
+                clip-rule="evenodd"></path>
+            </svg>
+          </summary>
+          <p class="whitespace-pre-line px-5 pb-5 text-sm leading-7 text-gray-400">{item.answer}</p>
+        </details>
+      ))}
     </div>
   </section>
 </MainLayout>
