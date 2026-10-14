@@ -68,7 +68,7 @@ Suara bising dari belasan dinamo konvensional sering menjadi penyebab kelelahan 
 
 ## Kompatibilitas dan Penggunaan Pada Berbagai Tipe Mesin Jahit
 
-Salah satu kelebihan utama dari [**dinamo servo mesin jahit Juki**](https://onlinebandung.com/dinamo-servo-mesin-jahit-juki-solusi-hemat-listrik-untuk-konveksi) adalah sifatnya yang *universal* (Plug and Play / PNP). Dinamo ini tidak hanya cocok ditaruh di bawah meja mesin jahit single needle Juki, melainkan beragam tipe mesin industri lainnya.
+Salah satu kelebihan utama dari [**dinamo servo mesin jahit Juki**](https://onlinebandung.com/blog/dinamo-servo-mesin-jahit-juki-solusi-hemat-listrik-untuk-konveksi/) adalah sifatnya yang *universal* (Plug and Play / PNP). Dinamo ini tidak hanya cocok ditaruh di bawah meja mesin jahit single needle Juki, melainkan beragam tipe mesin industri lainnya.
 
 ### 1. Mesin Jahit High Speed (Jarum 1 / Single Needle)
 
@@ -128,7 +128,7 @@ Untuk memberikan gambaran yang lebih jelas mengapa Anda harus beralih sekarang j
 
 ---
 
-## Cara Pasang [Dinamo Servo Mesin Jahit Juki](https://onlinebandung.com/dinamo-servo-mesin-jahit-juki-solusi-hemat-listrik-untuk-konveksi) (Langkah demi Langkah)
+## Cara Pasang [Dinamo Servo Mesin Jahit Juki](https://onlinebandung.com/blog/dinamo-servo-mesin-jahit-juki-solusi-hemat-listrik-untuk-konveksi/) (Langkah demi Langkah)
 
 Proses **pemasangan dinamo servo mesin jahit Juki** sangat mudah dan dapat dilakukan sendiri tanpa bantuan teknisi khusus jika Anda memahami langkah-langkah dasarnya.
 
