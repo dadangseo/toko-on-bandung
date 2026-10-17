@@ -2,7 +2,7 @@
 import MainLayout from '../../layouts/MainLayout.astro';
 import RelatedProducts from '../../components/RelatedProducts.astro';
 import { getCollection, render } from 'astro:content';
-import { getProductBySlug } from '../../data/products';
+import { getProductBySlug, priceLabel } from '../../data/products';
 import { site, absoluteUrl } from '../../data/site';
 
 export const prerender = true;
@@ -121,7 +121,7 @@ const breadcrumbSchema = {
                 <span class="min-w-0">
                   <span class="block truncate text-sm font-semibold text-white">{product!.name}</span>
                   <span class="mt-1 block text-xs font-bold text-brand">
-                    Rp {product!.price.toLocaleString('id-ID')}
+                    {priceLabel(product!)}
                   </span>
                 </span>
               </a>

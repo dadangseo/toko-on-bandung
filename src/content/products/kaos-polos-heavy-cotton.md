@@ -10,10 +10,10 @@ image: /images/products/kaos-polos-heavy-cotton/image.svg
 gallery:
   - /images/products/kaos-polos-heavy-cotton/galleryImage.png
 sizes:
-  - S
-  - M
-  - L
-  - XL
+  - size: S
+  - size: M
+  - size: L
+  - size: XL
 colors:
   - Charcoal
   - Black

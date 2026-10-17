@@ -10,10 +10,10 @@ image: /images/products/kaos-polos-event-bandung/image.svg
 gallery:
   - /images/products/kaos-polos-event-bandung/galleryImage.png
 sizes:
-  - S
-  - M
-  - L
-  - XL
+  - size: S
+  - size: M
+  - size: L
+  - size: XL
 colors:
   - Black
   - White

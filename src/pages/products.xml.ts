@@ -21,8 +21,9 @@ export const GET: APIRoute = async () => {
 
   const items = products
     .flatMap((product) =>
-      product.sizes.flatMap((size) =>
+      product.sizes.flatMap((variant) =>
         product.colors.map((color) => {
+          const size = variant.size;
           const variantId = `${product.slug}-${size}-${color}`.replace(/\s+/g, '-');
           return `    <item>
       <g:id>${escapeXml(variantId)}</g:id>
@@ -32,7 +33,7 @@ export const GET: APIRoute = async () => {
       <g:link>${absoluteUrl(`/product/${product.slug}`)}</g:link>
       <g:image_link>${absoluteUrl(product.gallery[0])}</g:image_link>
       <g:availability>in_stock</g:availability>
-      <g:price>${product.price} IDR</g:price>
+      <g:price>${variant.price} IDR</g:price>
       <g:condition>new</g:condition>
       <g:brand>${escapeXml(site.name)}</g:brand>
       <g:mpn>${escapeXml(`KPB-${product.slug}`)}</g:mpn>

@@ -40,7 +40,7 @@ const products = defineCollection({
     image: z.string().nullable().default(null),
     gallery: z.array(z.string()).default([]),
     sizeLabel: z.string().default('Ukuran'),
-    sizes: z.array(z.string()).default([]),
+    sizes: z.array(z.object({ size: z.string(), price: z.number().nullish() })).default([]),
     colorLabel: z.string().default('Warna'),
     colors: z.array(z.string()).default([]),
     description: z.string().default(''),

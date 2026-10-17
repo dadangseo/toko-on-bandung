@@ -34,17 +34,21 @@ export const cartStore = persistentAtom<Cart>('kaos-polos-bandung-cart', default
 });
 
 /**
- * Add an item to the cart or increment quantity if item already exists
+ * A cart line is identified by product id + chosen size + chosen color,
+ * so different variants of the same product stay independent lines.
+ */
+const isSameLine = (item: CartItem, id: string, size: string, color: string): boolean =>
+  String(item.id) === String(id) && item.size === size && item.color === color;
+
+/**
+ * Add an item to the cart or increment quantity if the same line already exists
  * @param item - The cart item to add
  */
 export const addToCart = (item: Omit<CartItem, 'quantity'> & { quantity?: number }): void => {
   const currentCart = cartStore.get();
   const quantity = item.quantity || 1;
-  const existingItem = currentCart.items.find(
-    (cartItem) =>
-      String(cartItem.id) === String(item.id) &&
-      cartItem.size === item.size &&
-      cartItem.color === item.color
+  const existingItem = currentCart.items.find((cartItem) =>
+    isSameLine(cartItem, String(item.id), item.size, item.color)
   );
   const items = existingItem
     ? currentCart.items.map((cartItem) =>
@@ -73,30 +77,40 @@ export const addToCart = (item: Omit<CartItem, 'quantity'> & { quantity?: number
 };
 
 /**
- * Remove an item from the cart
- * @param itemId - The unique identifier of the cart item
+ * Remove a single cart line (matched by id + size + color)
+ * @param itemId - Product id of the line
+ * @param size - Chosen size of the line
+ * @param color - Chosen color of the line
  */
-export const removeFromCart = (itemId: string): void => {
+export const removeFromCart = (itemId: string, size: string, color: string): void => {
   const currentCart = cartStore.get();
   cartStore.set({
     ...currentCart,
-    items: currentCart.items.filter((item) => String(item.id) !== String(itemId)),
+    items: currentCart.items.filter((item) => !isSameLine(item, itemId, size, color)),
     lastUpdated: Date.now(),
   });
 };
 
 /**
- * Update the quantity of an item in the cart
- * @param itemId - The unique identifier of the cart item
- * @param quantity - The new quantity (0 removes the item)
+ * Update the quantity of a cart line (matched by id + size + color)
+ * @param itemId - Product id of the line
+ * @param quantity - The new quantity (0 removes the line)
+ * @param size - Chosen size of the line
+ * @param color - Chosen color of the line
  */
-export const updateCartItemQuantity = (itemId: string, quantity: number): void => {
+export const updateCartItemQuantity = (
+  itemId: string,
+  quantity: number,
+  size: string,
+  color: string
+): void => {
   const currentCart = cartStore.get();
-  const items = quantity <= 0
-    ? currentCart.items.filter((item) => String(item.id) !== String(itemId))
-    : currentCart.items.map((item) =>
-      String(item.id) === String(itemId) ? { ...item, quantity } : item
-      );
+  const items =
+    quantity <= 0
+      ? currentCart.items.filter((item) => !isSameLine(item, itemId, size, color))
+      : currentCart.items.map((item) =>
+          isSameLine(item, itemId, size, color) ? { ...item, quantity } : item
+        );
 
   cartStore.set({ ...currentCart, items, lastUpdated: Date.now() });
 };

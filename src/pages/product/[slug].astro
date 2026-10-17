@@ -49,6 +49,43 @@ const cartProduct = {
   weight: productData.weight,
   cod: productData.cod,
 };
+const offerDetails = {
+  priceCurrency: 'IDR',
+  priceValidUntil,
+  availability: 'https://schema.org/InStock',
+  itemCondition: 'https://schema.org/NewCondition',
+  seller: { '@id': `${site.url}/#organization` },
+  shippingDetails: {
+    '@type': 'OfferShippingDetails',
+    shippingRate: { '@type': 'MonetaryAmount', value: 0, currency: 'IDR' },
+    shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'ID' },
+    deliveryTime: {
+      '@type': 'ShippingDeliveryTime',
+      handlingTime: { '@type': 'QuantitativeValue', minValue: 0, maxValue: 1, unitCode: 'DAY' },
+      transitTime: { '@type': 'QuantitativeValue', minValue: 1, maxValue: 5, unitCode: 'DAY' },
+    },
+  },
+  hasMerchantReturnPolicy: {
+    '@type': 'MerchantReturnPolicy',
+    applicableCountry: 'ID',
+    returnPolicyCategory: 'https://schema.org/MerchantReturnNotPermitted',
+  },
+};
+const offers = productData.hasPriceRange
+  ? {
+      '@type': 'AggregateOffer',
+      url: canonicalUrl,
+      lowPrice: productData.minPrice,
+      highPrice: productData.maxPrice,
+      offerCount: productData.sizes.length,
+      ...offerDetails,
+    }
+  : {
+      '@type': 'Offer',
+      url: canonicalUrl,
+      price: productData.price,
+      ...offerDetails,
+    };
 const productSchema = {
   '@context': 'https://schema.org',
   '@type': 'Product',
@@ -63,7 +100,7 @@ const productSchema = {
   category: 'Apparel & Accessories > Clothing > Shirts & Tops',
   material: 'Cotton',
   color: productData.colors.join(', '),
-  size: productData.sizes,
+  size: productData.sizes.map((variant) => variant.size),
   audience: {
     '@type': 'PeopleAudience',
     suggestedGender: 'Unisex',
@@ -71,7 +108,11 @@ const productSchema = {
   },
   weight: { '@type': 'QuantitativeValue', value: productData.weight, unitCode: 'GRM' },
   additionalProperty: [
-    { '@type': 'PropertyValue', name: 'Available sizes', value: productData.sizes.join(', ') },
+    {
+      '@type': 'PropertyValue',
+      name: 'Available sizes',
+      value: productData.sizes.map((variant) => variant.size).join(', '),
+    },
     { '@type': 'PropertyValue', name: 'Weight', value: `${productData.weight} g` },
   ],
   aggregateRating: {
@@ -81,31 +122,7 @@ const productSchema = {
     worstRating: 1,
     ratingCount: productData.ratingCount,
   },
-  offers: {
-    '@type': 'Offer',
-    url: canonicalUrl,
-    price: productData.price,
-    priceCurrency: 'IDR',
-    priceValidUntil,
-    availability: 'https://schema.org/InStock',
-    itemCondition: 'https://schema.org/NewCondition',
-    seller: { '@id': `${site.url}/#organization` },
-    shippingDetails: {
-      '@type': 'OfferShippingDetails',
-      shippingRate: { '@type': 'MonetaryAmount', value: 0, currency: 'IDR' },
-      shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'ID' },
-      deliveryTime: {
-        '@type': 'ShippingDeliveryTime',
-        handlingTime: { '@type': 'QuantitativeValue', minValue: 0, maxValue: 1, unitCode: 'DAY' },
-        transitTime: { '@type': 'QuantitativeValue', minValue: 1, maxValue: 5, unitCode: 'DAY' },
-      },
-    },
-    hasMerchantReturnPolicy: {
-      '@type': 'MerchantReturnPolicy',
-      applicableCountry: 'ID',
-      returnPolicyCategory: 'https://schema.org/MerchantReturnNotPermitted',
-    },
-  },
+  offers,
 };
 const breadcrumbSchema = {
   '@context': 'https://schema.org',
@@ -231,7 +248,13 @@ const paymentMethods = [
 
         <div>
           <h2 class="mb-2 text-xs font-semibold uppercase tracking-widest text-gray-500">Harga</h2>
-          <p class="text-3xl font-bold text-brand">Rp {productData.price.toLocaleString('id-ID')}</p>
+          <p
+            id="product-price"
+            data-base-price={productData.price}
+            class="text-3xl font-bold text-brand"
+          >
+            Rp {(productData.sizes[0]?.price ?? productData.price).toLocaleString('id-ID')}
+          </p>
         </div>
 
         {productData.sizes.length > 0 && (
@@ -240,14 +263,15 @@ const paymentMethods = [
               <h2 class="mb-3 text-sm font-semibold text-white">{productData.sizeLabel}</h2>
             )}
             <div class="grid grid-cols-4 gap-3">
-              {productData.sizes.map((size, index) => (
+              {productData.sizes.map((variant, index) => (
                 <button
                   type="button"
-                  data-size={size}
+                  data-size={variant.size}
+                  data-price={variant.price}
                   aria-pressed={index === 0 ? 'true' : 'false'}
                   class={`variant-button rounded-md border px-4 py-2 text-sm font-medium transition-all ${index === 0 ? 'border-brand bg-brand/10 text-emerald-300' : 'border-dark-secondary bg-dark-primary text-gray-300 hover:border-brand hover:text-emerald-300'}`}
                 >
-                  {size}
+                  {variant.size}
                 </button>
               ))}
             </div>
@@ -417,8 +441,18 @@ const paymentMethods = [
 
   const sizeButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-size]'));
   const colorButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-color]'));
+  const priceElement = document.querySelector<HTMLElement>('#product-price');
+  const basePrice = Number(priceElement?.dataset.basePrice ?? product.price ?? 0);
+  const formatPrice = (value: number) => `Rp ${value.toLocaleString('id-ID')}`;
   let selectedSize = sizeButtons[0]?.getAttribute('data-size') ?? '';
   let selectedColor = colorButtons[0]?.getAttribute('data-color') ?? '';
+  let selectedPrice = Number(sizeButtons[0]?.getAttribute('data-price') ?? basePrice);
+
+  const renderPrice = () => {
+    if (priceElement) priceElement.textContent = formatPrice(selectedPrice);
+  };
+
+  renderPrice();
 
   const selectVariant = (
     buttons: HTMLButtonElement[],
@@ -440,7 +474,9 @@ const paymentMethods = [
   sizeButtons.forEach((button) =>
     button.addEventListener('click', () => {
       selectedSize = button.getAttribute('data-size') ?? '';
+      selectedPrice = Number(button.getAttribute('data-price') ?? basePrice);
       selectVariant(sizeButtons, selectedSize, 'data-size');
+      renderPrice();
     })
   );
 
@@ -483,6 +519,7 @@ const paymentMethods = [
       ...product,
       size: selectedSize,
       color: selectedColor,
+      price: selectedPrice,
       quantity: selectedQuantity,
       note: sellerNoteInput?.value ?? '',
     });

@@ -10,10 +10,10 @@ image: /images/products/kaos-polos-premium-navy/image.svg
 gallery:
   - /images/products/kaos-polos-premium-navy/galleryImage.png
 sizes:
-  - S
-  - M
-  - L
-  - XL
+  - size: S
+  - size: M
+  - size: L
+  - size: XL
 colors:
   - Navy
   - Black

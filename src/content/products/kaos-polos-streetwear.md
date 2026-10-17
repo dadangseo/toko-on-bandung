@@ -10,10 +10,10 @@ image: /images/products/kaos-polos-streetwear/image.svg
 gallery:
   - /images/products/kaos-polos-streetwear/galleryImage.png
 sizes:
-  - S
-  - M
-  - L
-  - XL
+  - size: S
+  - size: M
+  - size: L
+  - size: XL
 colors:
   - Black
   - Gray

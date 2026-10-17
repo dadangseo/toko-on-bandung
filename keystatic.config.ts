@@ -53,10 +53,20 @@ export default config({
             'Judul di atas pilihan ukuran, mis. "Ukuran" atau "Size". Kosongkan jika tidak ingin menampilkan judul.',
           defaultValue: 'Ukuran',
         }),
-        sizes: fields.array(fields.text({ label: 'Ukuran' }), {
-          label: 'Pilihan Ukuran',
-          itemLabel: props => props.value,
-        }),
+        sizes: fields.array(
+          fields.object({
+            size: fields.text({ label: 'Ukuran' }),
+            price: fields.number({
+              label: 'Harga (Rupiah)',
+              description: 'Kosongkan untuk memakai harga dasar produk.',
+              validation: { isRequired: false },
+            }),
+          }),
+          {
+            label: 'Pilihan Varian',
+            itemLabel: props => props.fields.size.value || 'Ukuran',
+          }
+        ),
         colorLabel: fields.text({
           label: 'Nama Varian Warna',
           description:
@@ -64,7 +74,7 @@ export default config({
           defaultValue: 'Warna',
         }),
         colors: fields.array(fields.text({ label: 'Warna' }), {
-          label: 'Pilihan Warna',
+          label: 'Pilihan Varian',
           itemLabel: props => props.value,
         }),
         description: fields.text({ label: 'Deskripsi Singkat (SEO)' }),

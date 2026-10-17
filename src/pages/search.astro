@@ -1,7 +1,7 @@
 ---
 import MainLayout from '../layouts/MainLayout.astro';
 import ProductImage from '../components/ProductImage.astro';
-import { getProducts } from '../data/products';
+import { getProducts, priceLabel } from '../data/products';
 import { site, absoluteUrl } from '../data/site';
 import { formatSold } from '../utils/format';
 
@@ -84,7 +84,7 @@ const breadcrumbSchema = {
             product.name,
             product.description,
             product.colors.join(' '),
-            product.sizes.join(' '),
+            product.sizes.map((variant) => variant.size).join(' '),
           ]
             .join(' ')
             .toLowerCase();
@@ -102,7 +102,7 @@ const breadcrumbSchema = {
                   </div>
                   <div class="p-3">
                     <h3 class="truncate text-xs font-semibold text-white">{product.name}</h3>
-                    <p class="mt-1 text-xs font-bold text-brand">Rp {product.price.toLocaleString('id-ID')}</p>
+                    <p class="mt-1 text-xs font-bold text-brand">{priceLabel(product)}</p>
                     <p class="mt-1 text-[10px] text-gray-500">
                       <span class="text-amber-300" aria-hidden="true">★</span> {product.rating} ({formatSold(product.sold)} Terjual)
                     </p>

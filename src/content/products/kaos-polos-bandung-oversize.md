@@ -10,10 +10,10 @@ image: /images/products/kaos-polos-bandung-oversize/image.svg
 gallery:
   - /images/products/kaos-polos-bandung-oversize/galleryImage.png
 sizes:
-  - M
-  - L
-  - XL
-  - XXL
+  - size: M
+  - size: L
+  - size: XL
+  - size: XXL
 colors:
   - Black
   - Navy
