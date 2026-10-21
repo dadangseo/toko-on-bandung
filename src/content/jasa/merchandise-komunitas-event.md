@@ -6,9 +6,7 @@ description: >-
 serviceType: Merchandise Komunitas & Event
 price: 65000
 features: []
-relatedProducts:
-  - kaos-polos-event-bandung
-  - kaos-polos-streetwear
+relatedProducts: []
 ---
 Merchandise kaos menjadi cara efektif memperkuat identitas komunitas maupun acara. Kami membantu menyiapkan kaos dengan desain yang selaras dengan tema event, lengkap dengan label dan kemasan yang bisa disesuaikan.
 
