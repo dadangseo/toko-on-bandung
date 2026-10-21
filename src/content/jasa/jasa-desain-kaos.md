@@ -6,9 +6,7 @@ description: >-
 serviceType: Jasa Desain Kaos
 price: 150000
 features: []
-relatedProducts:
-  - kaos-polos-streetwear
-  - kaos-polos-basic-cotton
+relatedProducts: []
 ---
 Desain yang matang membuat hasil kaos lebih maksimal. Kami membantu mengubah ide menjadi desain siap produksi, mulai dari penentuan konsep, tipografi, hingga komposisi warna yang sesuai.
 
