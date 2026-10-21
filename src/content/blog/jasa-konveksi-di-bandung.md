@@ -4,6 +4,7 @@ description: >-
   Mencari JASA KONVEKSI DI BANDUNG? SK KONVEKSI EST. 1999 melayani pembuatan
   kaos, poloshirt, jersey, hoodie, kemeja, jaket, seragam custom sablon bordir.
   Online, proses cepat, harga kompetitif.
+pubDate: 2026-02-12
 category: Gaya
 image: /images/uploads/jasa-konveksi-di-bandung/image.jpg
 relatedProducts: []
