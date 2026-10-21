@@ -106,5 +106,5 @@
 .truncate {
   overflow: hidden;
   text-overflow: ellipsis;
-  white-space: wrap;
+  white-space: nowrap;
 }
