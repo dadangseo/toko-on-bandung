@@ -6,9 +6,7 @@ description: >-
 serviceType: Jasa Sablon Kaos
 price: 45000
 features: []
-relatedProducts:
-  - kaos-polos-basic-cotton
-  - kaos-polos-event-bandung
+relatedProducts: []
 ---
 Sablon kaos yang awet dimulai dari pemilihan teknik dan bahan yang tepat. Kami menyesuaikan jenis sablon dengan desain dan kebutuhan Anda, mulai dari plastisol untuk warna solid, rubber untuk hasil lembut, hingga DTF untuk desain detail berwarna banyak.
 
