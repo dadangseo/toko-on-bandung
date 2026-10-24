@@ -74,9 +74,9 @@ Salah satu kelebihan utama dari [**dinamo servo mesin jahit Juki**](https://onli
 
 Pemasangan dinamo servo pada mesin jahit jarum 1 Juki (seperti tipe Juki DDL-8700, DDL-5550, atau DDL-8100e) akan mengoptimalkan kerapian setik jahitan. Fitur *positioning sensor* (apabila dipasang) membuat posisi jarum berhenti secara konsisten di atas atau di bawah, mempermudah proses memutar kain pada sudut jahitan.
 
-### 2. Dinamo Servo untuk Mesin Obras Juki
+### 2. [Dinamo Servo untuk Mesin Obras](https://onlinebandung.com/product/dinamo-servo-mesin-obras/)
 
-Proses mengobras pakaian memerlukan responsivitas tinggi dari dinamo. **Dinamo servo mesin obras Juki** memberikan akselerasi instan begitu pedal ditekan, memungkinkan pengerjaan obras tepi kain kaos, kemeja, atau celana selesai lebih cepat dengan hasil potong dan jahit yang rapi.
+Proses mengobras pakaian memerlukan responsivitas tinggi dari dinamo. [**Dinamo servo mesin obras**](https://onlinebandung.com/product/dinamo-servo-mesin-obras/) memberikan akselerasi instan begitu pedal ditekan, memungkinkan pengerjaan obras tepi kain kaos, kemeja, atau celana selesai lebih cepat dengan hasil potong dan jahit yang rapi.
 
 ### 3. Dinamo Servo Mesin Overdeck / Kamkut
 
