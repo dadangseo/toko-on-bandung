@@ -17,7 +17,7 @@ description: >-
   bising!
 cod: false
 ---
-Tingkatkan produktivitas jahitan Anda dengan **Servo Mesin Jahit** MIDI. Solusi dinamo modern yang hemat listrik hingga 70%, cepat, serta sangat halus tanpa bising!
+Tingkatkan produktivitas jahitan Anda dengan **Servo Mesin Jahit** MIQI. Solusi dinamo modern yang hemat listrik hingga 70%, cepat, serta sangat halus tanpa bising!
 
 ## Mengapa Harus Menggunakan Servo Mesin Jahit MIQI?
 
@@ -37,7 +37,7 @@ Dirancang khusus untuk berbagai kebutuhan konveksi dan penjahit profesional, din
 Dinamo **Servo Mesin Jahit** ini PNP (Plug and Play) untuk berbagai jenis mesin jahit industri (High Speed) seperti merek Typical, Jack, Juki, Yamato, dan lainnya:
 
 - Mesin Jahit Jarum 1 High Speed
-- Mesin Obras (Kaos / Pakaian)
+- [Mesin Obras](https://onlinebandung.com/product/dinamo-servo-mesin-obras/) (Kaos / Pakaian)
 - Mesin Overdeck / Kamkut
 - Mesin Jarum 2 MH / LH
 
