@@ -10,15 +10,18 @@ ratingCount: 382
 sold: 1287
 image: /images/products/dinamo-servo-mesin-jahit-juki-copy/image.jpg
 gallery:
-  - /images/products/dinamo-servo-mesin-jahit-juki-copy/gallery/0.jpeg
+  - /images/products/dinamo-servo-mesin-jahit-juki-copy/gallery/0.jpg
   - /images/products/dinamo-servo-mesin-jahit-juki-copy/gallery/1.jpeg
   - /images/products/dinamo-servo-mesin-jahit-juki-copy/gallery/2.jpeg
+  - /images/products/dinamo-servo-mesin-jahit-juki-copy/gallery/3.jpeg
 sizeLabel: Merk
 sizes:
-  - size: Yuasa
-    price: 800000
   - size: Miqi
-    price: 650000
+    price: 700000
+  - size: Yuasa
+    price: 750000
+  - size: SEWPOWER
+    price: 800000
 colors: []
 description: >-
   Gratis  Pasang Kota Bandung Dinamo servo mesin jahit Juki untuk membantu
