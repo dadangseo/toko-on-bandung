@@ -9,7 +9,10 @@ rating: 5
 ratingCount: 382
 sold: 1287
 image: /images/products/dinamo-servo-mesin-jahit-juki-copy/image.jpg
-gallery: []
+gallery:
+  - /images/products/dinamo-servo-mesin-jahit-juki-copy/gallery/0.jpeg
+  - /images/products/dinamo-servo-mesin-jahit-juki-copy/gallery/1.jpeg
+  - /images/products/dinamo-servo-mesin-jahit-juki-copy/gallery/2.jpeg
 sizeLabel: Merk
 sizes:
   - size: Yuasa
