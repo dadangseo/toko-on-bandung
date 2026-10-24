@@ -107,7 +107,7 @@ Untuk mendapatkan kinerja optimal, pastikan pemasangan dilakukan dengan benar da
 
 ## 5. Dapat Dipertimbangkan untuk Berbagai Jenis Mesin Jahit
 
-Pada gambar, produk disebutkan dapat digunakan untuk mesin jahit *high speed*, mesin obras, mesin overdeck, serta mesin jarum dua MH/LH.
+Dinamo servo ini dapat digunakan untuk dinamo mesin jahit *high speed manual*, [dinamo mesin obras](https://onlinebandung.com/product/dinamo-servo-mesin-obras/), dinamo mesin overdeck, serta dinamo mesin jarum dua MH/LH.
 
 Informasi tersebut menunjukkan bahwa produk ditujukan untuk sejumlah kebutuhan jahit. Meskipun begitu, kompatibilitas tidak boleh hanya ditentukan berdasarkan nama jenis mesin.
 
