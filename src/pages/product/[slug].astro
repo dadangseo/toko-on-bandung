@@ -262,7 +262,7 @@ const paymentMethods = [
             {productData.sizeLabel && (
               <h2 class="mb-3 text-sm font-semibold text-white">{productData.sizeLabel}</h2>
             )}
-            <div class="grid grid-cols-4 gap-3">
+            <div class="flex flex-wrap gap-3">
               {productData.sizes.map((variant, index) => (
                 <button
                   type="button"
