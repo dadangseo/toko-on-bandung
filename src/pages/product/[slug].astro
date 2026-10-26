@@ -34,7 +34,7 @@ const ogImage = mainImageIsRaster
 const ogImageWidth = mainImageIsRaster ? 800 : site.ogImageWidth;
 const ogImageHeight = mainImageIsRaster ? 800 : site.ogImageHeight;
 const gallerySizes = '(min-width: 1024px) 45vw, 100vw';
-const thumbSizes = '(min-width: 1024px) 6rem, 20vw';
+const thumbSizes = '(min-width: 1024px) 8rem, 25vw';
 const variantSrcset = (src: string, format: 'avif' | 'webp') =>
   [400, 800]
     .map((width) => `${src.replace(/\.[^./?#]+$/, `-${width}.${format}`)} ${width}w`)
@@ -198,7 +198,7 @@ const paymentMethods = [
               </picture>
             </div>
             {galleryImages.length > 1 && (
-              <div class="thumbnail-grid mt-3 grid grid-cols-4 gap-3 sm:grid-cols-5">
+              <div class={`thumbnail-grid mt-3 grid gap-3 ${galleryImages.length >= 5 ? 'grid-cols-4 sm:grid-cols-5' : 'grid-cols-4'}`}>
                 {galleryImages.map((img, index) => (
                   <button
                     type="button"
