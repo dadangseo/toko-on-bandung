@@ -1,4 +1,6 @@
 ---
+import { PRODUCT_IMAGE_WIDTHS } from '../data/images.mjs';
+
 interface Props {
   src: string;
   alt: string;
@@ -8,6 +10,7 @@ interface Props {
   fetchpriority?: 'high' | 'low' | 'auto';
   width?: number;
   height?: number;
+  widths?: number[];
 }
 
 const {
@@ -19,11 +22,12 @@ const {
   fetchpriority = 'auto',
   width = 800,
   height = 800,
+  widths = PRODUCT_IMAGE_WIDTHS,
 } = Astro.props;
 
 const isRaster = /\.(png|jpe?g|webp|avif)$/i.test(src);
 const variantSrcset = (format: 'avif' | 'webp') =>
-  [400, 800]
+  widths
     .map((variantWidth) => `${src.replace(/\.[^./?#]+$/, `-${variantWidth}.${format}`)} ${variantWidth}w`)
     .join(', ');
 ---

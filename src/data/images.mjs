@@ -1,0 +1,2 @@
+export const PRODUCT_IMAGE_WIDTHS = [400, 800];
+export const CONTENT_IMAGE_WIDTHS = [400, 800, 1200, 1600];

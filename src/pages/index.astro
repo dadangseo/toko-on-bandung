@@ -282,15 +282,16 @@ const breadcrumbSchema = {
         {latestPosts.map((post) => (
           <article class="group overflow-hidden rounded-xl border border-dark-secondary bg-dark-primary transition-all hover:-translate-y-1 hover:border-brand/60">
             <a href={`/blog/${post.id}/`} class="block">
-              <img
-                src={post.data.image ?? site.defaultOgImage}
-                alt={`Ilustrasi artikel: ${post.data.title}`}
-                width="1200"
-                height="900"
-                loading="lazy"
-                decoding="async"
-                class="aspect-[16/8] w-full object-cover"
-              />
+              <div class="aspect-[16/8] w-full">
+                <ProductImage
+                  src={post.data.image ?? site.defaultOgImage}
+                  alt={`Ilustrasi artikel: ${post.data.title}`}
+                  sizes="(min-width: 1024px) 18rem, (min-width: 640px) 45vw, 100vw"
+                  width={1200}
+                  height={900}
+                  imgClass="h-full w-full object-cover"
+                />
+              </div>
             </a>
             <div class="p-4">
               <p class="eyebrow mb-2">{post.data.category}</p>

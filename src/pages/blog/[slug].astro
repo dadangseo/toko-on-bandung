@@ -1,6 +1,8 @@
 ---
 import MainLayout from '../../layouts/MainLayout.astro';
+import ProductImage from '../../components/ProductImage.astro';
 import RelatedProducts from '../../components/RelatedProducts.astro';
+import { CONTENT_IMAGE_WIDTHS } from '../../data/images.mjs';
 import { getCollection, render } from 'astro:content';
 import { getProductBySlug, priceLabel } from '../../data/products';
 import { site, absoluteUrl } from '../../data/site';
@@ -84,16 +86,19 @@ const breadcrumbSchema = {
       <p class="mt-4 max-w-2xl text-base leading-7 text-gray-400">{article.description}</p>
     </header>
 
-    <img
-      src={article.image ?? site.defaultOgImage}
-      alt={`Ilustrasi artikel: ${article.title}`}
-      width="1200"
-      height="900"
-      loading="eager"
-      fetchpriority="high"
-      decoding="async"
-      class="mb-8 aspect-[16/7] w-full rounded-xl border border-dark-secondary bg-dark-primary object-cover"
-    />
+    <div class="mb-8 aspect-[16/7] w-full overflow-hidden rounded-xl border border-dark-secondary bg-dark-primary">
+      <ProductImage
+        src={article.image ?? site.defaultOgImage}
+        alt={`Ilustrasi artikel: ${article.title}`}
+        sizes="(min-width: 896px) 832px, 100vw"
+        widths={CONTENT_IMAGE_WIDTHS}
+        width={1200}
+        height={900}
+        loading="eager"
+        fetchpriority="high"
+        imgClass="h-full w-full object-cover"
+      />
+    </div>
 
     <div class="article-body text-sm leading-7 text-gray-300 sm:text-base">
       <Content />
