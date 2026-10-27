@@ -39,6 +39,7 @@ const variantSrcset = (src: string, format: 'avif' | 'webp') =>
   [400, 800]
     .map((width) => `${src.replace(/\.[^./?#]+$/, `-${width}.${format}`)} ${width}w`)
     .join(', ');
+const validFrom = new Date().toISOString().slice(0, 10);
 const priceValidUntil = new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
 const cartProduct = {
   id: productData.slug,
@@ -51,6 +52,7 @@ const cartProduct = {
 };
 const offerDetails = {
   priceCurrency: 'IDR',
+  validFrom,
   priceValidUntil,
   availability: 'https://schema.org/InStock',
   itemCondition: 'https://schema.org/NewCondition',
@@ -86,6 +88,32 @@ const offers = productData.hasPriceRange
       price: productData.price,
       ...offerDetails,
     };
+const reviewList = productData.reviews;
+const reviewCount = reviewList.length;
+const aggregateRating =
+  reviewCount > 0
+    ? {
+        '@type': 'AggregateRating',
+        ratingValue: Number(
+          (reviewList.reduce((total, review) => total + review.rating, 0) / reviewCount).toFixed(1)
+        ),
+        bestRating: 5,
+        worstRating: 1,
+        ratingCount: reviewCount,
+      }
+    : undefined;
+const reviewSchema = reviewList.map((review) => ({
+  '@type': 'Review',
+  author: { '@type': 'Person', name: review.author },
+  ...(review.date ? { datePublished: review.date } : {}),
+  ...(review.body ? { reviewBody: review.body } : {}),
+  reviewRating: {
+    '@type': 'Rating',
+    ratingValue: review.rating,
+    bestRating: 5,
+    worstRating: 1,
+  },
+}));
 const productSchema = {
   '@context': 'https://schema.org',
   '@type': 'Product',
@@ -115,13 +143,8 @@ const productSchema = {
     },
     { '@type': 'PropertyValue', name: 'Weight', value: `${productData.weight} g` },
   ],
-  aggregateRating: {
-    '@type': 'AggregateRating',
-    ratingValue: productData.rating,
-    bestRating: 5,
-    worstRating: 1,
-    ratingCount: productData.ratingCount,
-  },
+  ...(aggregateRating ? { aggregateRating } : {}),
+  ...(reviewSchema.length > 0 ? { review: reviewSchema } : {}),
   offers,
 };
 const breadcrumbSchema = {

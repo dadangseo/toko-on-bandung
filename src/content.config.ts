@@ -37,6 +37,16 @@ const products = defineCollection({
     rating: z.number().default(5),
     ratingCount: z.number().default(0),
     sold: z.number().default(0),
+    reviews: z
+      .array(
+        z.object({
+          author: z.string().default('Pelanggan'),
+          rating: z.number().default(5),
+          date: z.string().default(''),
+          body: z.string().default(''),
+        })
+      )
+      .default([]),
     category: z.string().default(''),
     image: z.string().nullable().default(null),
     gallery: z.array(z.string()).default([]),

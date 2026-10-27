@@ -22,13 +22,30 @@ export default config({
         }),
         price: fields.number({ label: 'Harga (Rupiah)' }),
         weight: fields.number({ label: 'Berat Produk (Gram)' }),
-        rating: fields.number({ label: 'Rating (0-5)' }),
+        rating: fields.number({
+          label: 'Rating Tampilan (0-5)',
+          description: 'Hanya untuk tampilan di situs. Tidak dipakai di structured data Google.',
+        }),
         ratingCount: fields.number({
-          label: 'Jumlah Rating',
+          label: 'Jumlah Rating Tampilan',
           description:
-            'Total jumlah rating, dipakai untuk structured data Google (bintang di hasil pencarian). Bukan jumlah terjual.',
+            'Hanya untuk tampilan di situs. Bintang di Google dihitung dari "Ulasan Pelanggan" (harus ulasan asli).',
         }),
         sold: fields.number({ label: 'Jumlah Terjual' }),
+        reviews: fields.array(
+          fields.object({
+            author: fields.text({ label: 'Nama Pengulas' }),
+            rating: fields.integer({ label: 'Rating (1-5)' }),
+            date: fields.text({ label: 'Tanggal (YYYY-MM-DD, opsional)' }),
+            body: fields.text({ label: 'Isi Ulasan', multiline: true }),
+          }),
+          {
+            label: 'Ulasan Pelanggan (asli)',
+            description:
+              'Hanya untuk ulasan ASLI dari pelanggan. Bintang & rating di Google dihitung dari daftar ini.',
+            itemLabel: (props) => props.fields.author.value || 'Ulasan',
+          }
+        ),
         category: fields.select({
           label: 'Kategori Google',
           description:

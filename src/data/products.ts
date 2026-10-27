@@ -5,6 +5,13 @@ export type ProductSize = {
   price: number;
 };
 
+export type ProductReview = {
+  author: string;
+  rating: number;
+  date: string;
+  body: string;
+};
+
 export type Product = {
   slug: string;
   image: string;
@@ -26,6 +33,7 @@ export type Product = {
   cod: boolean;
   order: number;
   category: string;
+  reviews: ProductReview[];
 };
 
 const fallbackImage = '/images/product-fallback.svg';
@@ -63,6 +71,7 @@ const toProduct = (entry: CollectionEntry<'products'>): Product => {
     cod: entry.data.cod,
     order: entry.data.order,
     category: entry.data.category,
+    reviews: entry.data.reviews,
   };
 };
 
