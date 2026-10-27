@@ -1,20 +1,28 @@
 ---
-title: >-
-  Dinamo Servo Mesin Jahit Juki Hemat Listrik, Solusi Cerdas untuk Usaha
-  Konveksi
+title: Jual Dinamo Servo Mesin Jahit Juki Manual Bandung
 order: 0
-price: 700000
+price: 699998
 weight: 3000
 rating: 5
 ratingCount: 382
 sold: 1287
-image: /images/products/dinamo-servo-mesin-jahit-juki-copy/image.jpg
-category: 'Business & Industrial'
+reviews:
+  - author: Andriyana
+    rating: 5
+    body: >-
+      Dinamo servo mesin jahit juki nya sangat bagus listrik di konveksi saya
+      jadi hemat banget, sangat bermanfaat produknya
+category: Business & Industrial
+image: /images/products/jual-dinamo-servo-mesin-jahit-juki-manual-bandung/image.jpg
 gallery:
-  - /images/products/dinamo-servo-mesin-jahit-juki-copy/gallery/0.jpg
-  - /images/products/dinamo-servo-mesin-jahit-juki-copy/gallery/1.jpeg
-  - /images/products/dinamo-servo-mesin-jahit-juki-copy/gallery/2.jpeg
-  - /images/products/dinamo-servo-mesin-jahit-juki-copy/gallery/3.jpeg
+  - >-
+    /images/products/jual-dinamo-servo-mesin-jahit-juki-manual-bandung/gallery/0.jpg
+  - >-
+    /images/products/jual-dinamo-servo-mesin-jahit-juki-manual-bandung/gallery/1.jpeg
+  - >-
+    /images/products/jual-dinamo-servo-mesin-jahit-juki-manual-bandung/gallery/2.jpeg
+  - >-
+    /images/products/jual-dinamo-servo-mesin-jahit-juki-manual-bandung/gallery/3.jpeg
 sizeLabel: Merk
 sizes:
   - size: Miqi
@@ -25,14 +33,14 @@ sizes:
     price: 800000
 colors: []
 description: >-
-  Gratis  Pasang Kota Bandung Dinamo servo mesin jahit Juki untuk membantu
-  menghemat listrik dan menekan biaya operasional. Cocok untuk usaha jahit dan
-  konveksi.
+  Jual Dinamo Servo Mesin Jahit Juki Manual Gratis Pasang Kota Bandung untuk
+  membantu menghemat listrik dan menekan biaya operasional. Cocok untuk usaha
+  jahit dan konveksi.
 cod: false
 ---
-## [Dinamo Servo Mesin Jahit Juki](https://onlinebandung.com/product/dinamo-servo-mesin-jahit-juki/) Hemat Listrik, Solusi Cerdas untuk Usaha Konveksi
+## [Jual Dinamo Servo Mesin Jahit Juki Bandung](https://onlinebandung.com/product/jual-dinamo-servo-mesin-jahit-juki-bandung/) Solusi Cerdas Hemat Listrik Untuk Usaha Konveksi
 
-Gratis  Pasang Kota Bandung Dinamo servo mesin jahit Juki untuk membantu menghemat listrik dan menekan biaya operasional. Cocok untuk usaha jahit dan konveksi.
+Gratis Pasang Kota Bandung Dinamo servo mesin jahit Juki untuk membantu menghemat listrik dan menekan biaya operasional. Cocok untuk usaha jahit dan konveksi.
 
 Tingkatkan produktivitas jahitan Anda dengan **Servo Mesin Jahit** Motor. Solusi dinamo modern yang hemat listrik hingga 70%, cepat, serta sangat halus tanpa bising!
 
@@ -42,7 +50,7 @@ Berbeda dengan motor konvensional yang umumnya terus berputar selama mesin menya
 
 Bayangkan jika mesin jahit digunakan setiap hari selama berjam-jam. Penggunaan motor yang lebih efisien berpotensi membantu menghemat biaya listrik dalam jangka panjang. Uang operasional yang dapat dihemat pun bisa dialokasikan untuk membeli bahan baku, benang, perlengkapan jahit, atau kebutuhan pengembangan usaha.
 
-## Mengapa Memilih Dinamo Servo Mesin Jahit Juki?
+## Dinamo Servo Mesin Jahit Juki?
 
 ### 1. Membantu Menghemat Konsumsi Listrik
 
