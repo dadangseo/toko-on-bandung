@@ -46,7 +46,16 @@ const articleSchema = {
   mentions: mentionedProducts.map((product) => ({
     '@type': 'Product',
     name: product!.name,
+    image: absoluteUrl(product!.gallery[0]),
     url: absoluteUrl(`/product/${product!.slug}`),
+    brand: { '@type': 'Brand', name: site.name },
+    offers: {
+      '@type': 'Offer',
+      price: product!.minPrice,
+      priceCurrency: 'IDR',
+      availability: 'https://schema.org/InStock',
+      url: absoluteUrl(`/product/${product!.slug}`),
+    },
   })),
 };
 const breadcrumbSchema = {
