@@ -6,6 +6,7 @@ import { CONTENT_IMAGE_WIDTHS } from '../../data/images.mjs';
 import { getCollection, render } from 'astro:content';
 import { getProductBySlug, priceLabel } from '../../data/products';
 import { site, absoluteUrl } from '../../data/site';
+import { productMention } from '../../data/schema';
 
 export const prerender = true;
 
@@ -43,20 +44,7 @@ const articleSchema = {
   },
   publisher: { '@id': `${site.url}/#organization` },
   isPartOf: { '@id': `${absoluteUrl('/blog')}#blog` },
-  mentions: mentionedProducts.map((product) => ({
-    '@type': 'Product',
-    name: product!.name,
-    image: absoluteUrl(product!.gallery[0]),
-    url: absoluteUrl(`/product/${product!.slug}`),
-    brand: { '@type': 'Brand', name: site.name },
-    offers: {
-      '@type': 'Offer',
-      price: product!.minPrice,
-      priceCurrency: 'IDR',
-      availability: 'https://schema.org/InStock',
-      url: absoluteUrl(`/product/${product!.slug}`),
-    },
-  })),
+  mentions: mentionedProducts.map((product) => productMention(product!)),
 };
 const breadcrumbSchema = {
   '@context': 'https://schema.org',

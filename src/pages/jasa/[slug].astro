@@ -6,6 +6,7 @@ import { CONTENT_IMAGE_WIDTHS } from '../../data/images.mjs';
 import { getCollection, render } from 'astro:content';
 import { getProductBySlug, priceLabel } from '../../data/products';
 import { site, absoluteUrl } from '../../data/site';
+import { productMention } from '../../data/schema';
 
 export const prerender = true;
 
@@ -68,6 +69,9 @@ const serviceSchema = {
     availability: 'https://schema.org/InStock',
     url: canonicalUrl,
   },
+  ...(relatedProducts.length > 0
+    ? { mentions: relatedProducts.map((product) => productMention(product!)) }
+    : {}),
 };
 const breadcrumbSchema = {
   '@context': 'https://schema.org',
@@ -129,10 +133,6 @@ const breadcrumbSchema = {
       )}
     </div>
 
-    <div class="article-body text-sm leading-7 text-gray-300 sm:text-base">
-      <Content />
-    </div>
-
     <section class="mt-10 rounded-xl border border-brand/40 bg-dark-primary p-6" aria-labelledby="wa-cta">
       <div class="flex flex-col items-start justify-between gap-5 sm:flex-row sm:items-center">
         <div class="flex items-start gap-4">
@@ -153,6 +153,10 @@ const breadcrumbSchema = {
         </a>
       </div>
     </section>
+
+    <div class="article-body text-sm leading-7 text-gray-300 sm:text-base">
+      <Content />
+    </div>
 
     {relatedProducts.length > 0 && (
       <section class="mt-10 border-t border-dark-secondary pt-8" aria-labelledby="related-products">

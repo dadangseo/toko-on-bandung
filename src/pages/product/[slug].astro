@@ -4,6 +4,7 @@ import RelatedProducts from '../../components/RelatedProducts.astro';
 import { getCollection, render } from 'astro:content';
 import { getProductBySlug } from '../../data/products';
 import { site, absoluteUrl } from '../../data/site';
+import { shippingDetails, merchantReturnPolicy } from '../../data/offers';
 import { formatSold } from '../../utils/format';
 
 export const prerender = true;
@@ -57,21 +58,8 @@ const offerDetails = {
   availability: 'https://schema.org/InStock',
   itemCondition: 'https://schema.org/NewCondition',
   seller: { '@id': `${site.url}/#organization` },
-  shippingDetails: {
-    '@type': 'OfferShippingDetails',
-    shippingRate: { '@type': 'MonetaryAmount', value: 0, currency: 'IDR' },
-    shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'ID' },
-    deliveryTime: {
-      '@type': 'ShippingDeliveryTime',
-      handlingTime: { '@type': 'QuantitativeValue', minValue: 0, maxValue: 1, unitCode: 'DAY' },
-      transitTime: { '@type': 'QuantitativeValue', minValue: 1, maxValue: 5, unitCode: 'DAY' },
-    },
-  },
-  hasMerchantReturnPolicy: {
-    '@type': 'MerchantReturnPolicy',
-    applicableCountry: 'ID',
-    returnPolicyCategory: 'https://schema.org/MerchantReturnNotPermitted',
-  },
+  shippingDetails,
+  hasMerchantReturnPolicy: merchantReturnPolicy,
 };
 const offers = productData.hasPriceRange
   ? {
