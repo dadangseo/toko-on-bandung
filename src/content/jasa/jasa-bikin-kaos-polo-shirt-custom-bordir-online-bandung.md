@@ -14,7 +14,8 @@ features:
   - Custom Bordir Nama Karyawan
   - Bahan Lacoste Pique
   - Bahan Cotton Combed 24s
-relatedProducts: []
+relatedProducts:
+  - kaos-polos-basic-cotton
 ---
 Sedang mencari [**jasa bikin kaos polo shirt custom bordir**](https://www.jasakonveksibandung.my.id/2025/09/jasa-bikin-kaos-polo-shirt-custom-bordir.html)**online Bandung** untuk kebutuhan seragam perusahaan, pakaian kerja, komunitas, organisasi, promosi bisnis, atau identitas brand? Memilih vendor konveksi yang tepat merupakan langkah penting untuk mendapatkan polo shirt dengan desain sesuai kebutuhan, bahan yang nyaman, serta hasil bordir yang mendukung penampilan profesional.
 
