@@ -7,6 +7,7 @@ rating: 5
 ratingCount: 96
 sold: 480
 image: /images/products/kaos-polos-event-bandung/image.svg
+category: 'Apparel & Accessories > Clothing > Shirts & Tops'
 gallery:
   - /images/products/kaos-polos-event-bandung/galleryImage.png
 sizes:

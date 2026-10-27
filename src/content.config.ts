@@ -37,6 +37,7 @@ const products = defineCollection({
     rating: z.number().default(5),
     ratingCount: z.number().default(0),
     sold: z.number().default(0),
+    category: z.string().default(''),
     image: z.string().nullable().default(null),
     gallery: z.array(z.string()).default([]),
     sizeLabel: z.string().default('Ukuran'),

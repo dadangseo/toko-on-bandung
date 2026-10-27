@@ -24,6 +24,18 @@ const itemListSchema = {
     '@type': 'ListItem',
     position: index + 1,
     url: absoluteUrl(`/product/${product.slug}`),
+    item: {
+      '@type': 'Product',
+      name: product.name,
+      image: absoluteUrl(product.image),
+      offers: {
+        '@type': 'Offer',
+        price: product.minPrice,
+        priceCurrency: 'IDR',
+        availability: 'https://schema.org/InStock',
+        url: absoluteUrl(`/product/${product.slug}`),
+      },
+    },
   })),
 };
 const breadcrumbSchema = {
@@ -36,7 +48,7 @@ const breadcrumbSchema = {
 };
 ---
 
-<MainLayout {title} {description} {keywords} {canonicalUrl} schema={[itemListSchema, breadcrumbSchema]}>
+<MainLayout {title} {description} {keywords} {canonicalUrl} noindex schema={[itemListSchema, breadcrumbSchema]}>
   <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
     <div class="mb-8 max-w-2xl">
       <p class="eyebrow mb-2">Pencarian</p>

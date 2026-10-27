@@ -5,6 +5,8 @@ import react from '@astrojs/react';
 import keystatic from '@keystatic/astro';
 import sitemap from '@astrojs/sitemap';
 
+const lastmod = new Date().toISOString();
+
 export default defineConfig({
   site: 'https://onlinebandung.com',
   integrations: [
@@ -14,7 +16,11 @@ export default defineConfig({
     react(),
     keystatic(),
     sitemap({
-      filter: (page) => !page.includes('/checkout') && !page.includes('/keystatic'),
+      filter: (page) =>
+        !page.includes('/checkout') &&
+        !page.includes('/keystatic') &&
+        !page.includes('/search'),
+      serialize: (item) => ({ ...item, lastmod }),
     }),
   ],
   output: 'server',

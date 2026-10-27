@@ -7,6 +7,7 @@ rating: 4
 ratingCount: 1358
 sold: 1873
 image: /images/products/dinamo-servo-mesin-obras/image.jpg
+category: 'Business & Industrial'
 gallery:
   - /images/products/dinamo-servo-mesin-obras/gallery/0.jpg
 sizes: []

@@ -7,6 +7,7 @@ rating: 4
 ratingCount: 1352
 sold: 1865
 image: /images/products/servo-mesin-jahit-dinamo-motor-hemat-listrik/image.jpg
+category: 'Business & Industrial'
 gallery:
   - /images/products/servo-mesin-jahit-dinamo-motor-hemat-listrik/gallery/0.jpg
 sizes: []

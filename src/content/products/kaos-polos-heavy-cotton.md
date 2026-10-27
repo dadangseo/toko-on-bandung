@@ -7,6 +7,7 @@ rating: 4.8
 ratingCount: 176
 sold: 1120
 image: /images/products/kaos-polos-heavy-cotton/image.svg
+category: 'Apparel & Accessories > Clothing > Shirts & Tops'
 gallery:
   - /images/products/kaos-polos-heavy-cotton/galleryImage.png
 sizes:

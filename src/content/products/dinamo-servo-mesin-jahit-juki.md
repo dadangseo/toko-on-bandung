@@ -9,6 +9,7 @@ rating: 5
 ratingCount: 382
 sold: 1287
 image: /images/products/dinamo-servo-mesin-jahit-juki/image.jpg
+category: 'Business & Industrial'
 gallery: []
 sizes: []
 colors: []

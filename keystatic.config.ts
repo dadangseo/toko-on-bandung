@@ -29,6 +29,22 @@ export default config({
             'Total jumlah rating, dipakai untuk structured data Google (bintang di hasil pencarian). Bukan jumlah terjual.',
         }),
         sold: fields.number({ label: 'Jumlah Terjual' }),
+        category: fields.select({
+          label: 'Kategori Google',
+          description:
+            'Kategori produk untuk Google Merchant (structured data & feed). Pilih yang paling sesuai, atau "Tanpa kategori" jika tidak yakin.',
+          options: [
+            { label: 'Kaos / Atasan', value: 'Apparel & Accessories > Clothing > Shirts & Tops' },
+            { label: 'Pakaian lainnya', value: 'Apparel & Accessories > Clothing' },
+            { label: 'Aksesoris pakaian', value: 'Apparel & Accessories > Clothing Accessories' },
+            { label: 'Tas & Dompet', value: 'Apparel & Accessories > Handbags, Wallets & Cases' },
+            { label: 'Sepatu', value: 'Apparel & Accessories > Shoes' },
+            { label: 'Perhiasan & Jam', value: 'Apparel & Accessories > Jewelry' },
+            { label: 'Mesin / Industri', value: 'Business & Industrial' },
+            { label: 'Tanpa kategori', value: '' },
+          ],
+          defaultValue: '',
+        }),
         image: fields.image({
           label: 'Foto Produk (Kartu & Listing)',
           directory: 'public/images/products',

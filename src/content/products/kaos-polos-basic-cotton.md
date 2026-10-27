@@ -7,6 +7,7 @@ rating: 4.8
 ratingCount: 125
 sold: 1240
 image: /images/products/kaos-polos-basic-cotton/image.svg
+category: 'Apparel & Accessories > Clothing > Shirts & Tops'
 gallery:
   - /images/products/kaos-polos-basic-cotton/galleryImage.png
 sizes:

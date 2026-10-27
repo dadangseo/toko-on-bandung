@@ -25,6 +25,7 @@ export type Product = {
   weight: number;
   cod: boolean;
   order: number;
+  category: string;
 };
 
 const fallbackImage = '/images/product-fallback.svg';
@@ -61,6 +62,7 @@ const toProduct = (entry: CollectionEntry<'products'>): Product => {
     weight: entry.data.weight,
     cod: entry.data.cod,
     order: entry.data.order,
+    category: entry.data.category,
   };
 };
 

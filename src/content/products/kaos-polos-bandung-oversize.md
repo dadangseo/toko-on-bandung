@@ -7,6 +7,7 @@ rating: 4.9
 ratingCount: 214
 sold: 1580
 image: /images/products/kaos-polos-bandung-oversize/image.svg
+category: 'Apparel & Accessories > Clothing > Shirts & Tops'
 gallery:
   - /images/products/kaos-polos-bandung-oversize/galleryImage.png
 sizes:

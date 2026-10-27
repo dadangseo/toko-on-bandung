@@ -7,6 +7,7 @@ rating: 4.7
 ratingCount: 109
 sold: 860
 image: /images/products/kaos-polos-premium-navy/image.svg
+category: 'Apparel & Accessories > Clothing > Shirts & Tops'
 gallery:
   - /images/products/kaos-polos-premium-navy/galleryImage.png
 sizes:
