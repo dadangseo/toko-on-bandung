@@ -4,6 +4,7 @@ description: >-
   Butuh jasa servis mesin jahit konveksi kaos panggilan online Bandung?
   DadangSew WhatsApp: 0813-20006-104 Konsultasikan perawatan dan perbaikan mesin
   jahit bersama DadangSew Est.SINCE2006.
+serviceType: Jasa Service Mesin Jahit
 price: 150000
 whatsapp: '6281320006104'
 image: >-
