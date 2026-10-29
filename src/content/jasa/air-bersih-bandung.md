@@ -36,7 +36,7 @@ Memilih layanan air tangki perlu mempertimbangkan kapasitas, akses menuju lokasi
 
 Sebelum memesan, periksa kapasitas penampungan agar air tidak meluap. Jika kapasitasnya kurang dari 5.000 liter, siapkan pengawasan saat pengisian. Beri tahu admin jika titik penampungan jauh dari tempat mobil tangki dapat berhenti.
 
-Layanan **jual air tangki Bandung** dapat menjadi opsi saat pasokan rutin kurang atau penampungan perlu diisi kembali. Hitung jumlah tangki berdasarkan kapasitas penampungan dan perkiraan pemakaian. Untuk pengiriman berulang atau beberapa lokasi, sampaikan rencana tersebut kepada admin.
+[Pelayanan **air tangki Bandung**](https://onlinebandung.com/jasa/pelayanan-air-tangki-bandung/) dapat menjadi opsi saat pasokan rutin kurang atau penampungan perlu diisi kembali. Hitung jumlah tangki berdasarkan kapasitas penampungan dan perkiraan pemakaian. Untuk pengiriman berulang atau beberapa lokasi, sampaikan rencana tersebut kepada admin.
 
 ### Siapa yang bisa menggunakan layanan ini?
 
@@ -50,7 +50,7 @@ Layanan pengiriman air tangki dapat dipertimbangkan oleh berbagai jenis pelangga
 
 Penggunaan air untuk setiap kebutuhan dapat memiliki persyaratan berbeda. Sebelum memesan, jelaskan apakah air digunakan untuk keperluan kebersihan, operasional, konstruksi, atau kebutuhan lain. Untuk konsumsi langsung sebagai air minum, jangan menganggap air tangki otomatis layak diminum; konfirmasikan kualitas dan kelayakannya terlebih dahulu serta lakukan pengolahan sesuai standar yang berlaku bila diperlukan.
 
-## Cara Pesan Air Tangki Bandung secara Online
+## Cara [Pesan Air Tangki Bandung](https://onlinebandung.com/jasa/pelayanan-air-tangki-bandung/) secara Online
 
 Agar pemesanan lancar, siapkan informasi berikut saat menghubungi iBiru.
 
@@ -108,7 +108,7 @@ Pemesanan satu tangki 5.000 liter dapat membantu ketika penampungan hampir koson
 
 Saat menghubungi iBiru, sebutkan bahwa Anda ingin **beli air 1 tangki Bandung**, lalu sertakan alamat dan kondisi akses. Minta estimasi serta konfirmasi jadwal dan tarif akhir sebelum pesanan disepakati.
 
-## Layanan Air Bersih Bandung Timur
+## Pelayanan Air Bersih Bandung Timur
 
 Wilayah Bandung Timur mencakup berbagai kawasan permukiman, area usaha, serta lokasi dengan karakter akses jalan yang beragam. Kebutuhan pengiriman di tiap alamat bisa berbeda meskipun masih berada dalam kawasan yang berdekatan. Karena itu, pelanggan yang mencari **air bersih Bandung Timur** perlu menyertakan alamat spesifik, bukan hanya menyebut nama kawasan.
 
