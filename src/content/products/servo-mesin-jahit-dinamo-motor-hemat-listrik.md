@@ -6,8 +6,15 @@ weight: 600
 rating: 4
 ratingCount: 1352
 sold: 1865
+reviews:
+  - author: Kang edeng
+    rating: 5
+    date: '2026-10-29'
+    body: >-
+      Servo Mesin Jahit Dinamo Motor Hemat Listrik Suara nya sangat Halus sangat
+      puas dan pelayanan ramah kualitasnya bagus sangat rekomendasi
+category: Business & Industrial
 image: /images/products/servo-mesin-jahit-dinamo-motor-hemat-listrik/image.jpg
-category: 'Business & Industrial'
 gallery:
   - /images/products/servo-mesin-jahit-dinamo-motor-hemat-listrik/gallery/0.jpg
 sizes: []
