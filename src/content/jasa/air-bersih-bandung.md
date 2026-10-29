@@ -208,6 +208,4 @@ Untuk memulai pemesanan, siapkan alamat lengkap, titik lokasi, jumlah tangki yan
 
 Hubungi admin iBiru untuk menanyakan ketersediaan pengiriman dan meminta estimasi yang sesuai dengan lokasi Anda. Dengan detail yang lengkap dan konfirmasi harga sebelum pemesanan, proses **beli air bersih Bandung**, pesan air tangki, dan pengiriman ke alamat tujuan dapat direncanakan dengan lebih jelas.
 
-**iBiru – Layanan air bersih dari mata air pegunungan Manglayang, Cibiru, Bandung.** Konfirmasikan alamat, kapasitas, biaya, dan jadwal terlebih dahulu sebelum pesanan diproses.
-
-![](Air%20bersih%20bandung%20dari%20mata%20air%20pegunungan%20manglayang%20cibiru%20bandung.jpg)
+**iBiru – *Layanan air bersih dari mata air pegunungan Manglayang, Cibiru, Bandung*.** Konfirmasikan alamat, kapasitas, biaya, dan jadwal terlebih dahulu sebelum pesanan diproses.
