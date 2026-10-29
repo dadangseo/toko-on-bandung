@@ -8,8 +8,14 @@ weight: 3000
 rating: 5
 ratingCount: 382
 sold: 1287
+reviews:
+  - author: Mang Adok
+    rating: 5
+    body: >-
+      Terimakasih Dinamo Servo Mesin Jahit Juki Hemat Listrik sudah sampe dengan
+      baik bagus sangat puas dan recommended
+category: Business & Industrial
 image: /images/products/dinamo-servo-mesin-jahit-juki/image.jpg
-category: 'Business & Industrial'
 gallery: []
 sizes: []
 colors: []
