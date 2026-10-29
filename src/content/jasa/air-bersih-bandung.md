@@ -2,8 +2,8 @@
 title: Air Bersih Bandung – Layanan Pesan Air Tangki Online iBiru
 description: >-
   Layanan pengiriman air bersih Bandung per tangki dengan kapasitas 5.000 liter.
-  Cukup kirim alamat pengiriman, kebutuhan air, serta kondisi akses menuju
-  lokasi agar admin dapat membantu menginformasikan harga pesanan air per
+  Order cepat cukup kirim alamat pengiriman, kebutuhan air, serta kondisi akses
+  menuju lokasi agar admin dapat membantu menginformasikan harga pesanan air per
   tangki.
 serviceType: Air Bersih Bandung
 price: 250000
