@@ -24,7 +24,7 @@ Untuk wilayah yang dekat dengan Kecamatan Cibiru, Bandung, harga indikatif terde
 
 ## Mengenal Layanan [Air Bersih iBiru](https://onlinebandung.com/jasa/air-bersih-bandung/)
 
-iBiru merupakan layanan jual air bersih dengan sistem pemesanan online dan pengiriman langsung ke lokasi tujuan. Layanan ini dirancang untuk membantu pelanggan yang membutuhkan pasokan air dalam jumlah besar tanpa harus mengangkutnya sendiri. Air dikirim menggunakan mobil tangki berkapasitas 5.000 liter, sehingga cocok untuk kebutuhan yang memerlukan pengisian penampungan dalam jumlah cukup banyak.
+iBiru merupakan layanan [***jasa air bersih Cibiru Bandung***](https://onlinebandung.com/jasa/air-bersih-bandung/) dengan sistem pemesanan online dan pengiriman langsung ke lokasi tujuan. Layanan ini dirancang untuk membantu pelanggan yang membutuhkan pasokan air dalam jumlah besar tanpa harus mengangkutnya sendiri. Air dikirim menggunakan mobil tangki berkapasitas 5.000 liter, sehingga cocok untuk kebutuhan yang memerlukan pengisian penampungan dalam jumlah cukup banyak.
 
 Pemesanan online memudahkan pelanggan menyampaikan alamat, patokan lokasi, kapasitas penampungan, jumlah tangki, dan kondisi akses kendaraan. Informasi yang lengkap membantu admin dan driver mengecek rute serta memperkirakan biaya.
 
