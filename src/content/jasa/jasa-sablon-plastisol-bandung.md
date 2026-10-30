@@ -7,7 +7,7 @@ description: >-
   dengan hasil sablon solid, pilihan desain beragam, proses cepat, dan harga
   terjangkau.
 serviceType: Jasa Sablon Bandung
-price: 7000
+price: 15000
 whatsapp: '6281221459249'
 image: /images/uploads/jasa-sablon-plastisol-bandung/image.jpg
 features:
