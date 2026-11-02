@@ -13,6 +13,7 @@ reviews:
       Terimakasih Dinamo Servo Mesin Jahit Juki Hemat Listrik sudah sampe dengan
       baik bagus sangat puas dan recommended
 category: Business & Industrial
+image: /images/products/jual-dinamo-servo-mesin-jahit-typical-manual/image.jpeg
 gallery:
   - /images/products/jual-dinamo-servo-mesin-jahit-typical-manual/gallery/0.jpeg
 sizes: []
