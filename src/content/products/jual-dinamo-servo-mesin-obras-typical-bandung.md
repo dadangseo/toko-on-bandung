@@ -1,5 +1,5 @@
 ---
-title: Jual Dinamo Servo Mesin Obras Typical Bandung
+title: Jual Dinamo Servo Mesin Obras Typical Di Bandung
 order: 4
 price: 650000
 weight: 3000
