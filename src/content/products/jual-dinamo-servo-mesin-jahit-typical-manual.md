@@ -13,9 +13,12 @@ reviews:
       Terimakasih Dinamo Servo Mesin Jahit Juki Hemat Listrik sudah sampe dengan
       baik bagus sangat puas dan recommended
 category: Business & Industrial
-image: /images/products/jual-dinamo-servo-mesin-jahit-typical-manual/image.jpeg
+image: /images/products/jual-dinamo-servo-mesin-jahit-typical-manual/image.jpg
 gallery:
   - /images/products/jual-dinamo-servo-mesin-jahit-typical-manual/gallery/0.jpeg
+  - /images/products/jual-dinamo-servo-mesin-jahit-typical-manual/gallery/1.jpeg
+  - /images/products/jual-dinamo-servo-mesin-jahit-typical-manual/gallery/2.jpeg
+  - /images/products/jual-dinamo-servo-mesin-jahit-typical-manual/gallery/3.jpg
 sizes: []
 colors: []
 description: >-
@@ -24,7 +27,7 @@ description: >-
   konveksi.
 cod: false
 ---
-## Dinamo Servo Mesin Jahit Typical Hemat Listrik, Solusi Cerdas untuk Usaha Konveksi
+## [Dinamo Servo Mesin Jahit Typical](https://onlinebandung.com/product/jual-dinamo-servo-mesin-jahit-typical-manual/) Manual Hemat Listrik, Solusi untuk Usaha Konveksi
 
 Gratis  Pasang Kota Bandung Dinamo servo mesin jahit Typical untuk membantu menghemat listrik dan menekan biaya operasional. Cocok untuk usaha jahit dan konveksi.
 
