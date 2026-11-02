@@ -18,12 +18,8 @@
   "assets": {
     "binding": "ASSETS",
     "directory": "dist"
-  }
-}
-{
-  // ...
+  },
   "vars": {
     "INDEXNOW_KEY": "6d21295725a44a1f9be8e1b32e476c77"
-  },
-  // ...
+  }
 }
