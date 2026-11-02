@@ -15,6 +15,10 @@
   "observability": {
     "enabled": true
   },
+  "vars": {
+    "PUBLIC_SITE_URL": "https://onlinebandung.com",
+    "WEBHOOK_ALLOWED_ORIGIN": "https://onlinebandung.com"
+  },
   "assets": {
     "binding": "ASSETS",
     "directory": "dist"
