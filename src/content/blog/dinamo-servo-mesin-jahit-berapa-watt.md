@@ -4,7 +4,6 @@ description: >-
   Dinamo servo mesin jahit berapa watt? Pelajari kisaran daya motor, konsumsi
   listrik saat standby dan bekerja, cara menghitung biaya listrik, serta tips
   memilih servo hemat energi.
-pubDate: 2026-10-22
 category: Info
 image: /images/uploads/dinamo-servo-mesin-jahit-berapa-watt/image.jpg
 relatedProducts:
