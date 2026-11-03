@@ -3,7 +3,6 @@ title: 'Review Servo Mesin Jahit: Dinamo Hemat Listrik'
 description: >-
   Bagi pemilik konveksi, pengendalian biaya listrik dapat membantu menjaga
   struktur biaya produksi tetap efisien dengan upgrade dinamo servo mesin jahit.
-pubDate: 2026-12-10
 category: Info
 image: /images/uploads/review-servo-mesin-jahit/image.jpg
 relatedProducts: []
