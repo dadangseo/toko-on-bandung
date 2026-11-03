@@ -117,7 +117,7 @@ Selain alamat, pastikan juga titik pengisian dapat dijangkau. Jika mobil tangki 
 
 Kapasitas layanan iBiru sekitar 5.000 liter per tangki. Pastikan kapasitas penampungan Anda mencukupi atau bicarakan pengaturan pengisian sebelum memesan.
 
-### Berapa harga air tangki Bandung dari iBiru?
+### [Berapa harga air tangki Bandung](https://onlinebandung.com/blog/harga-air-bersih-1-tangki-bandung/) dari iBiru?
 
 Untuk lokasi paling dekat dari Kecamatan Cibiru, kisaran harga sebagai gambaran awal adalah sekitar Rp250.000 per tangki. Harga pasti mengikuti alamat tujuan pengiriman dan perlu dikonfirmasi kepada admin.
 
