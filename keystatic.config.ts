@@ -186,5 +186,41 @@ export default config({
         content: fields.markdoc({ label: 'Detail Layanan', extension: 'md' }),
       },
     }),
+
+    // 👇 4. KOLEKSI BARU: HALAMAN LANDING PAGE (ROOT-LEVEL & SUPER SEO)
+    pages: collection({
+      label: 'Landing Pages',
+      slugField: 'title',
+      path: 'src/content/pages/*',
+      format: { contentField: 'content' },
+      schema: {
+        title: fields.slug({ name: { label: 'Judul Landing Page' } }),
+        isLandingPage: fields.checkbox({
+          label: 'Jadikan Landing Page (Sembunyikan Navbar/Footer)',
+          description: 'Jika dicentang, halaman ini akan tampil kosongan tanpa navbar dan footer toko.',
+          defaultValue: false,
+        }),
+        seo: fields.object({
+          label: 'Optimasi Super SEO',
+          description: 'Pengaturan Meta Tags khusus halaman ini untuk Google',
+          schema: {
+            metaTitle: fields.string({ 
+              label: 'Meta Title (Maks 60 Karakter)',
+              description: 'Judul promo/halaman yang muncul di Google.'
+            }),
+            metaDescription: fields.text({ 
+              label: 'Meta Description (Maks 150 Karakter)',
+              description: 'Deskripsi ringkas di bawah judul Google.'
+            }),
+            openGraphImage: fields.image({
+              label: 'OG Image (Gambar Share Sosmed)',
+              directory: 'public/images/uploads',
+              publicPath: '/images/uploads',
+            })
+          }
+        }),
+        content: fields.markdoc({ label: 'Isi Konten Landing Page', extension: 'md' }),
+      },
+    }),
   },
 });

@@ -59,4 +59,19 @@ const products = defineCollection({
   }),
 });
 
-export const collections = { blog, jasa, products };
+// 👇 4. SKEMA VALIDASI BARU UNTUK LANDING PAGE (ROOT-LEVEL & SUPER SEO)
+const pages = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/pages' }),
+  schema: z.object({
+    title: z.string(),
+    isLandingPage: z.boolean().optional().default(false),
+    seo: z.object({
+      metaTitle: z.string().max(60).default(''),
+      metaDescription: z.string().max(160).default(''),
+      openGraphImage: z.string().nullable().optional().default(null),
+    }).optional(),
+  }),
+});
+
+// Daftarkan 'pages' ke dalam daftar export utama Astro
+export const collections = { blog, jasa, products, pages };
