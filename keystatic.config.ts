@@ -203,12 +203,12 @@ export default config({
         seo: fields.object(
           {
             metaTitle: fields.text({
-              label: 'Meta Title (Maks 60 Karakter)',
-              description: 'Judul promo/halaman yang muncul di Google.'
+              label: 'Meta Title (disarankan sekitar 50-60 karakter)',
+              description: 'Boleh lebih panjang; Google dapat memotong atau menulis ulang judul yang ditampilkan.'
             }),
-            metaDescription: fields.text({ 
-              label: 'Meta Description (Maks 150 Karakter)',
-              description: 'Deskripsi ringkas di bawah judul Google.'
+            metaDescription: fields.text({
+              label: 'Meta Description (disarankan sekitar 150-160 karakter)',
+              description: 'Boleh lebih panjang; Google dapat memotong atau memilih cuplikan lain dari isi halaman.'
             }),
             openGraphImage: fields.image({
               label: 'OG Image (Gambar Share Sosmed)',

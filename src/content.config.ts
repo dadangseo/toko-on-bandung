@@ -66,8 +66,8 @@ const pages = defineCollection({
     title: z.string(),
     isLandingPage: z.boolean().optional().default(false),
     seo: z.object({
-      metaTitle: z.string().max(60).default(''),
-      metaDescription: z.string().max(160).default(''),
+      metaTitle: z.string().default(''),
+      metaDescription: z.string().default(''),
       openGraphImage: z.string().nullable().optional().default(null),
     }).optional(),
   }),
