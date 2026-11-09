@@ -200,11 +200,9 @@ export default config({
           description: 'Jika dicentang, halaman ini akan tampil kosongan tanpa navbar dan footer toko.',
           defaultValue: false,
         }),
-        seo: fields.object({
-          label: 'Optimasi Super SEO',
-          description: 'Pengaturan Meta Tags khusus halaman ini untuk Google',
-          schema: {
-            metaTitle: fields.string({ 
+        seo: fields.object(
+          {
+            metaTitle: fields.text({
               label: 'Meta Title (Maks 60 Karakter)',
               description: 'Judul promo/halaman yang muncul di Google.'
             }),
@@ -217,8 +215,12 @@ export default config({
               directory: 'public/images/uploads',
               publicPath: '/images/uploads',
             })
+          },
+          {
+            label: 'Optimasi Super SEO',
+            description: 'Pengaturan Meta Tags khusus halaman ini untuk Google',
           }
-        }),
+        ),
         content: fields.markdoc({ label: 'Isi Konten Landing Page', extension: 'md' }),
       },
     }),
