@@ -4,11 +4,10 @@ isLandingPage: true
 seo:
   metaTitle: >-
     Pesan air bersih tangki Bandung dari online iBiru. 1000, 2000, 5000, 6000
-    liter, langsung pengiriman ke tempat.
+    liter.
   metaDescription: >-
-    Layanan pesan pengiriman air bersih tangki Bandung dari online iBiru.
-    1000,2000, 5000 liter, langsung antar. Harga fleksibel titik lokasi dan
-    medan jalan dari Cibiru.
+    Pesan pengiriman air bersih tangki Bandung dari online iBiru. 1000,2000,
+    5000 liter. Dari gunung manglayang Cibiru.
   openGraphImage: /images/uploads/pesan-air-bersih-tangki-bandung/seo/openGraphImage.jpg
 ---
 ## Solusi [Pesan Air Bersih Tangki Bandung Online](https://onlinebandung.com/pesan-air-bersih-tangki-bandung) Mudah
