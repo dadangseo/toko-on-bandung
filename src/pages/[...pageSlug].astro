@@ -1,6 +1,8 @@
 ---
 // src/pages/[...pageSlug].astro
 import MainLayout from '../layouts/MainLayout.astro'; // Menggunakan ../ karena hanya naik 1 tingkat folder
+import ProductImage from '../components/ProductImage.astro';
+import { CONTENT_IMAGE_WIDTHS } from '../data/images.mjs';
 import { getCollection, render } from 'astro:content';
 import { Image } from 'astro:assets';
 import { site, absoluteUrl } from '../data/site'; // Menggunakan ../ karena hanya naik 1 tingkat folder
@@ -24,6 +26,9 @@ const title = item.seo?.metaTitle || `${item.title} | ${site.name}`;
 const description = item.seo?.metaDescription || site.description;
 const canonicalUrl = absoluteUrl(`/${page.id}`);
 const ogImage = item.seo?.openGraphImage ? absoluteUrl(item.seo.openGraphImage) : absoluteUrl(site.defaultOgImage);
+const whatsappHref = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(
+  'Halo iBiru, saya ingin pesan air bersih tangki di Bandung. Mohon info harga dan jadwal. Lokasi saya: ',
+)}`;
 
 const components = {
   img: Image,
@@ -38,25 +43,177 @@ const components = {
   ogImageAlt={item.title}
   showNavbar={!item.isLandingPage}
 >
-  <article class="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
-    <header class="mb-8">
-      <h1 class="text-3xl font-bold tracking-tight text-white sm:text-5xl">{item.title}</h1>
-      {item.isLandingPage && item.seo?.openGraphImage && (
-        <img
-          src={item.seo.openGraphImage}
-          alt="Truk tangki air bersih iBiru melayani wilayah Bandung"
-          width="1600"
-          height="900"
-          loading="eager"
-          fetchpriority="high"
-          decoding="async"
-          class="mt-6 h-auto w-full rounded-lg"
-        />
-      )}
-    </header>
+  {item.isLandingPage ? (
+    <article id="top" class="landing-page">
+      <header class="border-b border-white/10 bg-dark-bg/80">
+        <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
+          <a href="#top" class="flex min-w-0 items-center gap-3" aria-label="iBiru, kembali ke bagian atas">
+            <img src={site.logoMark} alt="" width="44" height="44" class="h-11 w-11 rounded-lg" />
+            <span class="min-w-0">
+              <span class="block font-bold leading-tight text-white">iBiru</span>
+              <span class="mt-1 block text-xs text-gray-400">Air bersih Bandung</span>
+            </span>
+          </a>
+          <nav class="hidden items-center gap-7 sm:flex" aria-label="Navigasi landing page">
+            <a href="#detail-layanan" class="text-sm text-gray-300 hover:text-white">Detail layanan</a>
+            <a href="#kontak" class="btn-primary px-4 py-2.5">Chat WhatsApp</a>
+          </nav>
+          <a href="#kontak" class="btn-primary px-4 py-2.5 text-xs sm:hidden">Hubungi kami</a>
+        </div>
+      </header>
 
-    <div class="article-body text-sm leading-7 text-gray-300 sm:text-base">
-      <Content components={components} />
-    </div>
-  </article>
+      <section class="relative isolate overflow-hidden border-b border-dark-secondary/70">
+        <div class="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_15%_20%,rgba(16,185,129,0.16),transparent_42%),radial-gradient(ellipse_at_90%_80%,rgba(14,165,233,0.12),transparent_38%)]" />
+        <div class="mx-auto grid max-w-7xl items-center gap-10 px-4 py-14 sm:px-6 sm:py-20 lg:grid-cols-[1fr_1.05fr] lg:gap-14 lg:px-8 lg:py-24">
+          <div class="max-w-2xl">
+            <p class="eyebrow mb-5">Layanan air bersih · Bandung Raya</p>
+            <h1 class="text-4xl font-black leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl">
+              {item.title}
+            </h1>
+            <p class="mt-6 max-w-xl text-base leading-7 text-gray-300 sm:text-lg sm:leading-8">
+              {item.seo?.metaDescription || description}
+            </p>
+            <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+              <a
+                href={whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-primary min-h-12 justify-center px-6"
+              >
+                Tanya harga via WhatsApp
+                <span aria-hidden="true">↗</span>
+              </a>
+              <a href="#detail-layanan" class="btn-secondary min-h-12 justify-center px-6">
+                Lihat detail layanan
+              </a>
+            </div>
+            <p class="mt-4 text-xs leading-5 text-gray-400">
+              Kirim lokasi Anda untuk konfirmasi harga dan jangkauan pengiriman.
+            </p>
+          </div>
+
+          <div class="relative">
+            <div class="absolute -inset-3 -z-10 rounded-[2rem] bg-brand/10 blur-2xl" />
+            <div class="overflow-hidden rounded-2xl border border-white/10 bg-dark-primary shadow-2xl shadow-black/40">
+              <ProductImage
+                src={item.seo?.openGraphImage || site.defaultOgImage}
+                alt="Truk tangki air bersih iBiru melayani wilayah Bandung"
+                sizes="(min-width: 1280px) 600px, (min-width: 1024px) 50vw, 100vw"
+                widths={CONTENT_IMAGE_WIDTHS}
+                width={1600}
+                height={900}
+                loading="eager"
+                fetchpriority="high"
+                imgClass="aspect-video h-full w-full object-cover"
+              />
+            </div>
+            <div class="mt-4 flex flex-wrap gap-2">
+              <span class="rounded-full border border-white/10 bg-dark-primary/80 px-3 py-1.5 text-xs font-medium text-gray-300">
+                Rumah & usaha
+              </span>
+              <span class="rounded-full border border-white/10 bg-dark-primary/80 px-3 py-1.5 text-xs font-medium text-gray-300">
+                Pemesanan online
+              </span>
+              <span class="rounded-full border border-white/10 bg-dark-primary/80 px-3 py-1.5 text-xs font-medium text-gray-300">
+                Area Bandung Raya
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="mx-auto grid max-w-7xl gap-3 px-4 py-8 sm:grid-cols-3 sm:px-6 lg:px-8" aria-label="Ringkasan layanan">
+        <div class="rounded-xl border border-white/10 bg-white/[0.03] p-5">
+          <p class="text-sm text-gray-400">Harga mulai</p>
+          <p class="mt-1 text-2xl font-bold text-white">Rp 250.000<span class="text-brand">*</span></p>
+          <p class="mt-1 text-xs text-gray-500">Dari area Cibiru, konfirmasi berdasarkan lokasi</p>
+        </div>
+        <div class="rounded-xl border border-white/10 bg-white/[0.03] p-5">
+          <p class="text-sm text-gray-400">Pilihan kapasitas</p>
+          <p class="mt-1 text-xl font-bold text-white sm:text-2xl">
+            1.000, 2.000 & 5.000 <span class="text-base font-medium text-gray-300">liter</span>
+          </p>
+          <p class="mt-1 text-xs text-gray-500">Ceritakan kebutuhan Anda kepada admin</p>
+        </div>
+        <div class="rounded-xl border border-white/10 bg-white/[0.03] p-5">
+          <p class="text-sm text-gray-400">Cara pemesanan</p>
+          <p class="mt-1 text-2xl font-bold text-white">Chat WhatsApp</p>
+          <p class="mt-1 text-xs text-gray-500">Kirim kebutuhan dan lokasi untuk konsultasi</p>
+        </div>
+      </section>
+
+      <section id="detail-layanan" class="mx-auto max-w-4xl scroll-mt-8 px-4 pb-14 pt-8 sm:px-6 lg:px-8">
+        <div class="mb-8 border-b border-dark-secondary pb-6">
+          <p class="eyebrow mb-2">Informasi lengkap</p>
+          <h2 class="text-2xl font-bold text-white sm:text-3xl">Layanan air bersih tangki iBiru</h2>
+          <p class="mt-3 leading-7 text-gray-400">
+            Pelajari kapasitas, area pengiriman, harga, dan cara memesan sebelum menghubungi tim kami.
+          </p>
+        </div>
+        <div class="article-body text-sm leading-7 text-gray-300 sm:text-base">
+          <Content components={components} />
+        </div>
+      </section>
+
+      <section id="kontak" class="scroll-mt-8 border-t border-dark-secondary bg-white/[0.02]">
+        <div class="mx-auto flex max-w-7xl flex-col items-start justify-between gap-5 px-4 py-10 sm:px-6 md:flex-row md:items-center lg:px-8">
+          <div>
+            <p class="eyebrow mb-2">Siap memesan?</p>
+            <h2 class="text-2xl font-bold text-white">Cek harga dan jadwal pengiriman</h2>
+            <p class="mt-2 max-w-2xl text-sm leading-6 text-gray-400">
+              Kirim alamat atau lokasi tujuan. Tim iBiru akan membantu mengonfirmasi jangkauan dan biaya.
+            </p>
+          </div>
+          <a
+            href={whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-primary min-h-12 shrink-0 justify-center px-6"
+          >
+            Hubungi iBiru
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </section>
+    </article>
+  ) : (
+    <article class="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
+      <header class="mb-8">
+        <h1 class="text-3xl font-bold tracking-tight text-white sm:text-5xl">{item.title}</h1>
+      </header>
+      <div class="article-body text-sm leading-7 text-gray-300 sm:text-base">
+        <Content components={components} />
+      </div>
+    </article>
+  )}
 </MainLayout>
+
+<style>
+  .landing-page .article-body :global(h2) {
+    @apply mb-3 mt-10 text-2xl font-bold leading-tight text-white sm:text-3xl;
+  }
+
+  .landing-page .article-body :global(h3) {
+    @apply mb-2 mt-7 text-lg font-semibold text-white sm:text-xl;
+  }
+
+  .landing-page .article-body :global(p) {
+    @apply mb-5;
+  }
+
+  .landing-page .article-body :global(ul) {
+    @apply mb-6 list-disc space-y-2 pl-5;
+  }
+
+  .landing-page .article-body :global(ol) {
+    @apply mb-6 list-decimal space-y-2 pl-5;
+  }
+
+  .landing-page .article-body :global(a) {
+    @apply text-brand underline decoration-brand/40 underline-offset-4 hover:text-emerald-300;
+  }
+
+  .landing-page .article-body :global(strong) {
+    @apply font-semibold text-white;
+  }
+</style>
