@@ -65,6 +65,19 @@ const pages = defineCollection({
   schema: z.object({
     title: z.string(),
     isLandingPage: z.boolean().optional().default(false),
+    landingWhatsapp: z.string().optional().default(''),
+    services: z
+      .array(
+        z.object({
+          title: z.string().default(''),
+          description: z.string().default(''),
+          image: z.string().nullable().optional().default(null),
+          alt: z.string().default(''),
+          whatsappMessage: z.string().default(''),
+        })
+      )
+      .optional()
+      .default([]),
     seo: z.object({
       metaTitle: z.string().default(''),
       metaDescription: z.string().default(''),

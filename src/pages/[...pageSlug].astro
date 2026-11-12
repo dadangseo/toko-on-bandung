@@ -26,9 +26,61 @@ const title = item.seo?.metaTitle || `${item.title} | ${site.name}`;
 const description = item.seo?.metaDescription || site.description;
 const canonicalUrl = absoluteUrl(`/${page.id}`);
 const ogImage = item.seo?.openGraphImage ? absoluteUrl(item.seo.openGraphImage) : absoluteUrl(site.defaultOgImage);
-const whatsappHref = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(
+const configuredWhatsapp = item.landingWhatsapp?.replace(/\D/g, '');
+const whatsappNumber = configuredWhatsapp || site.whatsapp;
+const whatsappHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
   'Halo iBiru, saya ingin pesan air bersih tangki di Bandung. Mohon info harga dan jadwal. Lokasi saya: ',
 )}`;
+const defaultWaterServices = [
+  {
+    title: 'Pesan Air Tangki 5.000 Liter',
+    description:
+      'Pesan air bersih per tangki untuk mengisi toren, bak, atau penampungan rumah dan usaha. Kapasitas, harga, serta jadwal dikonfirmasi sebelum pengiriman.',
+    image: '/images/uploads/air-bersih-tangki-bandung-online/image.jpg',
+    alt: 'Layanan pemesanan air bersih tangki sekitar 5.000 liter di Bandung',
+    message: 'Halo iBiru, saya ingin pesan air tangki sekitar 5.000 liter. Lokasi pengiriman saya: ',
+  },
+  {
+    title: 'Pengiriman Air Bersih',
+    description:
+      'Air diantar menggunakan mobil tangki ke alamat tujuan. Kirim titik lokasi dan informasi akses agar jangkauan serta estimasi biaya dapat diperiksa.',
+    image: '/images/uploads/jasa-pengiriman-air-bersih-tangki-bandung/image.jpg',
+    alt: 'Pengiriman air bersih dengan mobil tangki ke alamat pelanggan di Bandung',
+    message: 'Halo iBiru, saya ingin menanyakan pengiriman air bersih tangki. Lokasi saya: ',
+  },
+  {
+    title: 'Air Bersih Bandung Timur',
+    description:
+      'Tanyakan layanan untuk Cibiru dan kawasan Bandung Timur. Harga dan ketersediaan tetap dikonfirmasi berdasarkan alamat serta kondisi akses.',
+    image: '/images/uploads/air-bersih-bandung-timur/image.jpg',
+    alt: 'Layanan air bersih tangki untuk kawasan Bandung Timur',
+    message: 'Halo iBiru, saya ingin menanyakan layanan air tangki di Bandung Timur. Lokasi saya: ',
+  },
+  {
+    title: 'Beli Air 1 Tangki Bandung',
+    description:
+      'Butuh pasokan untuk rumah, tempat usaha, atau proyek? Sampaikan kebutuhan, kapasitas penampungan, dan waktu yang diinginkan untuk mendapat konfirmasi.',
+    image: '/images/uploads/beli-air-1-tangki-bandung/image.jpg',
+    alt: 'Pemesanan satu tangki air bersih untuk kebutuhan rumah dan usaha di Bandung',
+    message: 'Halo iBiru, saya ingin beli air 1 tangki di Bandung. Lokasi dan kebutuhan saya: ',
+  },
+];
+const waterServices = (item.services?.length ? item.services : defaultWaterServices).map(
+  (service, index) => {
+    const defaultService = defaultWaterServices[index % defaultWaterServices.length];
+    const image = service.image || defaultService.image;
+    const message = 'whatsappMessage' in service ? service.whatsappMessage : service.message;
+
+    return {
+      ...service,
+      image,
+      alt: service.alt || defaultService.alt,
+      whatsappHref: `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
+        message || defaultService.message,
+      )}`,
+    };
+  },
+);
 
 const components = {
   img: Image,
@@ -55,7 +107,8 @@ const components = {
             </span>
           </a>
           <nav class="hidden items-center gap-7 sm:flex" aria-label="Navigasi landing page">
-            <a href="#detail-layanan" class="text-sm text-gray-300 hover:text-white">Detail layanan</a>
+            <a href="#pilihan-layanan" class="text-sm text-gray-300 hover:text-white">Pilihan layanan</a>
+            <a href="#detail-layanan" class="text-sm text-gray-300 hover:text-white">Informasi</a>
             <a href="#kontak" class="btn-primary px-4 py-2.5">Chat WhatsApp</a>
           </nav>
           <a href="#kontak" class="btn-primary px-4 py-2.5 text-xs sm:hidden">Hubungi kami</a>
@@ -84,7 +137,7 @@ const components = {
                 <span aria-hidden="true">↗</span>
               </a>
               <a href="#detail-layanan" class="btn-secondary min-h-12 justify-center px-6">
-                Lihat detail layanan
+                Baca informasi layanan
               </a>
             </div>
             <p class="mt-4 text-xs leading-5 text-gray-400">
@@ -122,18 +175,58 @@ const components = {
         </div>
       </section>
 
+      <section id="pilihan-layanan" class="scroll-mt-8 border-y border-white/10 bg-white/[0.02]">
+        <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+          <div class="mb-8 max-w-2xl">
+            <p class="eyebrow mb-2">Pilih kebutuhan Anda</p>
+            <h2 class="text-2xl font-bold text-white sm:text-3xl">Layanan air bersih tangki Bandung</h2>
+            <p class="mt-3 leading-7 text-gray-400">
+              Hubungi iBiru untuk mengecek harga, jangkauan, dan jadwal berdasarkan alamat pengiriman.
+            </p>
+          </div>
+          <div class="grid items-stretch gap-5 sm:grid-cols-2 xl:grid-cols-4">
+            {waterServices.map((service) => (
+              <article class="group flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-dark-primary shadow-lg shadow-black/10 transition hover:-translate-y-1 hover:border-brand/40">
+                <div class="overflow-hidden bg-dark-secondary">
+                  <ProductImage
+                    src={service.image}
+                    alt={service.alt}
+                    sizes="(min-width: 1280px) 25vw, (min-width: 640px) 50vw, 100vw"
+                    widths={[400, 800]}
+                    width={800}
+                    height={500}
+                    imgClass="aspect-[16/10] w-full object-cover transition duration-500 group-hover:scale-105"
+                  />
+                </div>
+                <div class="flex flex-1 flex-col p-5">
+                  <h3 class="text-lg font-semibold leading-snug text-white">{service.title}</h3>
+                  <p class="mt-3 flex-1 text-sm leading-6 text-gray-400">{service.description}</p>
+                  <a
+                    href={service.whatsappHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn-primary mt-5 min-h-11 w-full justify-center px-4 text-sm"
+                  >
+                    Tanya via WhatsApp
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section class="mx-auto grid max-w-7xl gap-3 px-4 py-8 sm:grid-cols-3 sm:px-6 lg:px-8" aria-label="Ringkasan layanan">
         <div class="rounded-xl border border-white/10 bg-white/[0.03] p-5">
-          <p class="text-sm text-gray-400">Harga mulai</p>
-          <p class="mt-1 text-2xl font-bold text-white">Rp 250.000<span class="text-brand">*</span></p>
-          <p class="mt-1 text-xs text-gray-500">Dari area Cibiru, konfirmasi berdasarkan lokasi</p>
+          <p class="text-sm text-gray-400">Harga indikatif terdekat</p>
+          <p class="mt-1 text-2xl font-bold text-white">Sekitar Rp250.000<span class="text-brand">*</span></p>
+          <p class="mt-1 text-xs text-gray-500">Dari Cibiru; harga akhir mengikuti alamat dan akses</p>
         </div>
         <div class="rounded-xl border border-white/10 bg-white/[0.03] p-5">
-          <p class="text-sm text-gray-400">Pilihan kapasitas</p>
-          <p class="mt-1 text-xl font-bold text-white sm:text-2xl">
-            1.000, 2.000 & 5.000 <span class="text-base font-medium text-gray-300">liter</span>
-          </p>
-          <p class="mt-1 text-xs text-gray-500">Ceritakan kebutuhan Anda kepada admin</p>
+          <p class="text-sm text-gray-400">Kapasitas layanan</p>
+          <p class="mt-1 text-2xl font-bold text-white">Sekitar 5.000 liter</p>
+          <p class="mt-1 text-xs text-gray-500">Konfirmasikan volume dan ketersediaan saat memesan</p>
         </div>
         <div class="rounded-xl border border-white/10 bg-white/[0.03] p-5">
           <p class="text-sm text-gray-400">Cara pemesanan</p>

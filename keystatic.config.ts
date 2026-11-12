@@ -200,6 +200,36 @@ export default config({
           description: 'Jika dicentang, halaman ini akan tampil kosongan tanpa navbar dan footer toko.',
           defaultValue: false,
         }),
+        landingWhatsapp: fields.text({
+          label: 'Nomor WhatsApp Landing Page',
+          description:
+            'Gunakan format internasional hanya dengan angka, tanpa tanda + atau spasi. Nomor ini dipakai oleh semua tombol WhatsApp pada landing page.',
+        }),
+        services: fields.array(
+          fields.object({
+            title: fields.text({ label: 'Judul Layanan' }),
+            description: fields.text({ label: 'Deskripsi Layanan', multiline: true }),
+            image: fields.image({
+              label: 'Gambar Layanan',
+              directory: 'public/images/uploads',
+              publicPath: '/images/uploads',
+            }),
+            alt: fields.text({
+              label: 'Teks Alternatif Gambar',
+              description: 'Deskripsikan gambar secara singkat untuk aksesibilitas dan SEO gambar.',
+            }),
+            whatsappMessage: fields.text({
+              label: 'Pesan WhatsApp',
+              description: 'Pesan awal yang sudah terisi saat pengunjung menekan tombol layanan ini.',
+              multiline: true,
+            }),
+          }),
+          {
+            label: 'Kartu Layanan Landing Page',
+            description: 'Atur judul, deskripsi, gambar, dan pesan WhatsApp untuk setiap kartu layanan.',
+            itemLabel: (props) => props.fields.title.value || 'Layanan baru',
+          }
+        ),
         seo: fields.object(
           {
             metaTitle: fields.text({

@@ -26,13 +26,14 @@ const {
 } = Astro.props;
 
 const isRaster = /\.(png|jpe?g|webp|avif)$/i.test(src);
+const useResponsiveSources = !import.meta.env.DEV;
 const variantSrcset = (format: 'avif' | 'webp') =>
   widths
     .map((variantWidth) => `${src.replace(/\.[^./?#]+$/, `-${variantWidth}.${format}`)} ${variantWidth}w`)
     .join(', ');
 ---
 
-{isRaster ? (
+{isRaster && useResponsiveSources ? (
   <picture>
     <source type="image/avif" srcset={variantSrcset('avif')} sizes={sizes} />
     <source type="image/webp" srcset={variantSrcset('webp')} sizes={sizes} />
