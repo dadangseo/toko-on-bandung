@@ -68,7 +68,7 @@ const breadcrumbSchema = {
       {services.map((service) => (
         <article class="group flex flex-col overflow-hidden rounded-xl border border-dark-secondary bg-dark-primary transition-all hover:-translate-y-1 hover:border-brand/60">
           <a href={`/jasa/${service.id}/`} class="block">
-            <div class="aspect-[16/8] w-full">
+            <div class="aspect-[16/9] w-full">
               <ProductImage
                 src={service.data.image ?? site.defaultOgImage}
                 alt={`Ilustrasi layanan: ${service.data.title}`}
