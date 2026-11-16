@@ -25,6 +25,7 @@ services:
     description: >-
       Solusi air bersih untuk apartemen, gedung perkantoran, proyek konstruksi,
       pabrik menengah.
+    image: /images/uploads/jasa-pengiriman-air-bersih-bandung/services/2/image.jpg
     alt: Jasa tangki air bersih di bandung
     whatsappMessage: >-
       Halo iBiru, saya ingin pesan air tangki sekitar 6.000 liter. Lokasi saya
