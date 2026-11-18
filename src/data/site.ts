@@ -12,7 +12,7 @@ export const site = {
   ogLocale: 'id_ID',
   themeColor: '#050912',
   logo: '/images/logo.png',
-  logoMark: '/images/logo-mark.png',
+  logoMark: '/images/logo-mark.avif',
   defaultOgImage: '/images/og-default.png',
   ogImageWidth: 1200,
   ogImageHeight: 630,

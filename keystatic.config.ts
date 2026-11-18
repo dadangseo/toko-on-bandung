@@ -1,4 +1,5 @@
 import { config, fields, collection } from '@keystatic/core';
+import { SHIPPING_METHOD_OPTIONS, SHIPPING_METHODS } from './src/data/shipping';
 
 export default config({
   // Mode lokal saat develop, otomatis beralih ke cloud saat deploy
@@ -116,6 +117,13 @@ export default config({
           description:
             'Jika dimatikan, metode COD disembunyikan di halaman produk dan dinonaktifkan saat checkout produk ini.',
           defaultValue: true,
+        }),
+        shippingMethods: fields.multiselect({
+          label: 'Metode Pengiriman',
+          description:
+            'Pilih jasa pengiriman yang tersedia untuk produk ini. COD diatur terpisah melalui checkbox COD di atas.',
+          options: SHIPPING_METHOD_OPTIONS,
+          defaultValue: SHIPPING_METHODS,
         }),
         content: fields.markdoc({ label: 'Detail & Spesifikasi Lengkap Produk', extension: 'md' }),
       },
@@ -251,7 +259,7 @@ export default config({
             description: 'Pengaturan Meta Tags khusus halaman ini untuk Google',
           }
         ),
-        content: fields.markdoc({ label: 'Isi Konten Landing Page', extension: 'md' }),
+        content: fields.markdoc({ label: 'Isi Konten Landing Page', extension: 'mdoc' }),
       },
     }),
   },

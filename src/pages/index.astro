@@ -104,7 +104,8 @@ const breadcrumbSchema = {
 
       <!-- Hero Image Slider -->
       <div
-        class="hero-slider relative h-[26rem] w-full max-w-md overflow-hidden rounded-md border border-dark-secondary bg-dark-primary shadow-2xl shadow-black/30 lg:justify-self-end"
+        class="hero-slider relative aspect-square w-full max-w-[416px] overflow-hidden rounded-md border border-dark-secondary bg-dark-primary shadow-2xl shadow-black/30 lg:justify-self-end"
+        id="hero-slider"
         data-hero-slider
         role="region"
         aria-roledescription="carousel"
@@ -168,18 +169,32 @@ const breadcrumbSchema = {
           </div>
         ))}
 
-        <div class="absolute right-3 top-3 flex items-center gap-1.5 rounded-full bg-dark-bg/70 p-1.5 backdrop-blur">
-          {products.map((product, index) => (
-            <button
-              type="button"
-              class="hero-slider-dot h-2 w-2 rounded-full border border-white/50 bg-white/30 transition-colors"
-              data-slide-to={index}
-              aria-controls={`hero-slide-${index}`}
-              aria-label={`Tampilkan ${product.name}`}
-              aria-current={index === 0 ? 'true' : 'false'}
-            ></button>
-          ))}
-        </div>
+        {products.length > 1 && (
+          <button
+            type="button"
+            class="absolute left-3 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-dark-bg/70 text-white transition-colors hover:bg-dark-bg/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+            data-slide-prev
+            aria-controls="hero-slider"
+            aria-label="Slide sebelumnya"
+          >
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M15 18l-6-6 6-6"></path>
+            </svg>
+          </button>
+        )}
+        {products.length > 1 && (
+          <button
+            type="button"
+            class="absolute right-3 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-dark-bg/70 text-white transition-colors hover:bg-dark-bg/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+            data-slide-next
+            aria-controls="hero-slider"
+            aria-label="Slide berikutnya"
+          >
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M9 18l6-6-6-6"></path>
+            </svg>
+          </button>
+        )}
       </div>
     </div>
 
@@ -209,7 +224,7 @@ const breadcrumbSchema = {
               <div class="p-3">
                 <h3 class="truncate text-xs font-semibold text-white">{product.name}</h3>
                 <p class="mt-1 text-xs font-bold text-brand">{priceLabel(product)}</p>
-                <p class="mt-1 text-[10px] text-gray-500">
+                <p class="mt-1 text-[10px] text-gray-300">
                   <span class="text-amber-300" aria-hidden="true">★</span> {product.rating} ({formatSold(product.sold)} Terjual)
                 </p>
               </div>
@@ -244,7 +259,7 @@ const breadcrumbSchema = {
               <div class="p-3">
                 <h3 class="truncate text-xs font-semibold text-white">{product.name}</h3>
                 <p class="mt-1 text-xs font-bold text-brand">{priceLabel(product)}</p>
-                <p class="mt-1 text-[10px] text-gray-500">
+                <p class="mt-1 text-[10px] text-gray-300">
                   <span class="text-amber-300" aria-hidden="true">★</span> {product.rating} ({formatSold(product.sold)} Terjual)
                 </p>
               </div>
@@ -324,7 +339,8 @@ const breadcrumbSchema = {
 
   if (slider) {
     const slides = Array.from(slider.querySelectorAll<HTMLElement>('.hero-slide'));
-    const dots = Array.from(slider.querySelectorAll<HTMLButtonElement>('.hero-slider-dot'));
+    const previous = slider.querySelector<HTMLButtonElement>('[data-slide-prev]');
+    const next = slider.querySelector<HTMLButtonElement>('[data-slide-next]');
     const total = slides.length;
     const interval = 5000;
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -340,10 +356,6 @@ const breadcrumbSchema = {
         slide.setAttribute('aria-hidden', String(!active));
       });
 
-      dots.forEach((dot, i) => {
-        dot.classList.toggle('is-active', i === current);
-        dot.setAttribute('aria-current', String(i === current));
-      });
     };
 
     const stop = () => {
@@ -358,11 +370,14 @@ const breadcrumbSchema = {
       }
     };
 
-    dots.forEach((dot, index) => {
-      dot.addEventListener('click', () => {
-        show(index);
-        start();
-      });
+    previous?.addEventListener('click', () => {
+      show(current - 1);
+      start();
+    });
+
+    next?.addEventListener('click', () => {
+      show(current + 1);
+      start();
     });
 
     slider.addEventListener('mouseenter', stop);

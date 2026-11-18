@@ -3,6 +3,7 @@ import MainLayout from '../layouts/MainLayout.astro';
 import RelatedProducts from '../components/RelatedProducts.astro';
 import { site, absoluteUrl } from '../data/site';
 import { getProducts } from '../data/products';
+import { SHIPPING_METHODS } from '../data/shipping';
 
 export const prerender = true;
 
@@ -13,12 +14,15 @@ const variantLabels = Object.fromEntries(
     { size: product.sizeLabel, color: product.colorLabel },
   ])
 );
+const shippingMethodsByProduct = Object.fromEntries(
+  products.map((product) => [product.slug, product.shippingMethods])
+);
 
 const title = `Checkout | ${site.name}`;
 const description = `Checkout produk ${site.name} dengan proses cepat dan aman`;
 
 const codLabel = 'COD (Cash On Delivery)';
-const shippingMethods = ['JNE Express', 'J&T Express', 'SiCepat Ekspres', 'CARGO', 'INSTANT (Kota Bandung)', codLabel];
+const shippingMethods = [...SHIPPING_METHODS, codLabel];
 const paymentMethods = ['QRIS', codLabel];
 ---
 
@@ -35,7 +39,12 @@ const paymentMethods = ['QRIS', codLabel];
             <h2 class="text-lg font-bold text-white">Ringkasan Pesanan</h2>
             <span class="text-xs text-gray-500">Keranjang Anda</span>
           </div>
-          <div id="variant-labels" data-labels={JSON.stringify(variantLabels)} hidden></div>
+          <div
+            id="variant-labels"
+            data-labels={JSON.stringify(variantLabels)}
+            data-shipping-methods={JSON.stringify(shippingMethodsByProduct)}
+            hidden
+          ></div>
           <div id="cart-items" class="space-y-3 border-b border-dark-secondary pb-5">
           </div>
           <div id="empty-message" class="pt-4 text-sm text-gray-400">
@@ -106,6 +115,9 @@ const paymentMethods = ['QRIS', codLabel];
               </button>
             ))}
           </div>
+          <p data-no-shipping-note class="mt-4 hidden text-xs text-gray-500" aria-live="polite">
+            Tidak ada metode pengiriman yang cocok untuk semua produk di keranjang. Silakan buat pesanan terpisah atau hubungi kami.
+          </p>
           <p data-cod-disabled-note class="mt-4 hidden text-xs text-gray-500" aria-live="polite">
             COD tidak tersedia karena ada produk di keranjang yang tidak mendukung COD.
           </p>
@@ -193,6 +205,7 @@ const paymentMethods = ['QRIS', codLabel];
   } from '../store/cart';
   import type { Cart, CartItem } from '../store/cart';
   import { site } from '../data/site';
+  import { SHIPPING_METHODS } from '../data/shipping';
 
   const cartItems = document.querySelector<HTMLElement>('#cart-items');
   const subtotalElement = document.querySelector<HTMLElement>('#subtotal');
@@ -213,6 +226,9 @@ const paymentMethods = ['QRIS', codLabel];
   const variantLabelsElement = document.querySelector<HTMLElement>('#variant-labels');
   const variantLabels: Record<string, { size?: string; color?: string }> = JSON.parse(
     variantLabelsElement?.dataset.labels ?? '{}'
+  );
+  const shippingMethodsByProduct: Record<string, string[]> = JSON.parse(
+    variantLabelsElement?.dataset.shippingMethods ?? '{}'
   );
 
   const renderCart = (cart: Cart) => {
@@ -307,6 +323,7 @@ const paymentMethods = ['QRIS', codLabel];
   const codDisabledNotes = Array.from(
     document.querySelectorAll<HTMLElement>('[data-cod-disabled-note]')
   );
+  const noShippingNote = document.querySelector<HTMLElement>('[data-no-shipping-note]');
 
   const SELECTED_STYLE = ['border-brand', 'bg-brand/10', 'text-emerald-300'];
   const IDLE_STYLE = ['border-dark-secondary', 'bg-dark-primary', 'text-gray-300'];
@@ -329,6 +346,13 @@ const paymentMethods = ['QRIS', codLabel];
   let selectedPayment = paymentButtons[0]?.getAttribute('data-payment-option') ?? '';
   let codAllowed = true;
 
+  const getAvailableShippingMethods = (cart: Cart) =>
+    cart.items.length === 0
+      ? [...SHIPPING_METHODS]
+      : SHIPPING_METHODS.filter((method) =>
+          cart.items.every((item) => shippingMethodsByProduct[item.id]?.includes(method) ?? true)
+        );
+
   const applyStyle = (button: HTMLButtonElement, styles: string[]) => {
     button.classList.remove(
       ...SELECTED_STYLE,
@@ -343,11 +367,15 @@ const paymentMethods = ['QRIS', codLabel];
 
   const renderSelectors = () => {
     const locked = isCodShipping();
+    const availableMethods = getAvailableShippingMethods(cartStore.get());
 
     shippingButtons.forEach((button) => {
-      const isCodButton = button.getAttribute('data-shipping-option') === codValue;
-      const isSelected = button.getAttribute('data-shipping-option') === selectedShipping;
-      const disabled = !codAllowed && isCodButton;
+      const method = button.getAttribute('data-shipping-option') ?? '';
+      const isCodButton = method === codValue;
+      const isSelected = method === selectedShipping;
+      const unavailable = !isCodButton && !availableMethods.includes(method);
+      const disabled = unavailable || (isCodButton && !codAllowed);
+      button.hidden = unavailable;
       button.disabled = disabled;
       button.setAttribute('aria-disabled', String(disabled));
       applyStyle(button, disabled ? DISABLED_STYLE : isSelected ? SELECTED_STYLE : IDLE_STYLE);
@@ -365,18 +393,23 @@ const paymentMethods = ['QRIS', codLabel];
     });
 
     paymentLockNote?.classList.toggle('hidden', !locked);
+    noShippingNote?.classList.toggle('hidden', availableMethods.length > 0 || codAllowed);
   };
 
   const renderCodAvailability = (cart: Cart) => {
     codAllowed = cart.items.every((item) => item.cod !== false);
+    const availableMethods = getAvailableShippingMethods(cart);
+    const selectionAvailable =
+      selectedShipping === codValue ? codAllowed : availableMethods.includes(selectedShipping);
 
-    if (!codAllowed) {
-      if (selectedShipping === codValue) {
-        selectedShipping = shippingButtons[0]?.getAttribute('data-shipping-option') ?? '';
-      }
-      if (selectedPayment === codValue) {
-        selectedPayment = paymentButtons[0]?.getAttribute('data-payment-option') ?? '';
-      }
+    if (!selectionAvailable) {
+      selectedShipping = availableMethods[0] ?? (codAllowed ? codValue : '');
+    }
+
+    if (selectedShipping === codValue) {
+      selectedPayment = codValue;
+    } else if (selectedPayment === codValue) {
+      selectedPayment = paymentButtons[0]?.getAttribute('data-payment-option') ?? '';
     }
 
     codDisabledNotes.forEach((note) => note.classList.toggle('hidden', codAllowed));
@@ -421,6 +454,10 @@ const paymentMethods = ['QRIS', codLabel];
     const cart = cartStore.get();
     if (!cart.items.length) {
       window.alert('Keranjang masih kosong. Tambahkan produk untuk melanjutkan.');
+      return;
+    }
+    if (!selectedShipping) {
+      window.alert('Tidak ada metode pengiriman yang cocok untuk semua produk di keranjang.');
       return;
     }
 

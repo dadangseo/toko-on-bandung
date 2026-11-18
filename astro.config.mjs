@@ -1,6 +1,7 @@
 import { defineConfig } from 'astro/config';
 import tailwind from '@astrojs/tailwind';
 import cloudflare from '@astrojs/cloudflare';
+import markdoc from '@astrojs/markdoc';
 import react from '@astrojs/react';
 import keystatic from '@keystatic/astro';
 import sitemap from '@astrojs/sitemap';
@@ -15,6 +16,7 @@ export default defineConfig({
     }),
     react(),
     keystatic(),
+    markdoc(),
     sitemap({
       filter: (page) =>
         !page.includes('/checkout') &&

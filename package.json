@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
+    "dev:local": "astro dev --config .astro.local.config.mjs --host 127.0.0.1",
     "images": "node scripts/generate-images.mjs",
     "build": "node scripts/generate-images.mjs && astro build",
     "preview": "astro dev",
@@ -14,6 +15,7 @@
   },
   "dependencies": {
     "@astrojs/cloudflare": "12.2.0",
+    "@astrojs/markdoc": "0.12.11",
     "@astrojs/react": "^4.4.2",
     "@astrojs/rss": "^4.0.19",
     "@astrojs/sitemap": "^3.7.4",

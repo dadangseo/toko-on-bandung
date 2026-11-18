@@ -4,7 +4,6 @@ import MainLayout from '../layouts/MainLayout.astro'; // Menggunakan ../ karena 
 import ProductImage from '../components/ProductImage.astro';
 import { CONTENT_IMAGE_WIDTHS } from '../data/images.mjs';
 import { getCollection, render } from 'astro:content';
-import { Image } from 'astro:assets';
 import { site, absoluteUrl } from '../data/site'; // Menggunakan ../ karena hanya naik 1 tingkat folder
 
 export const prerender = true;
@@ -82,9 +81,6 @@ const waterServices = (item.services?.length ? item.services : defaultWaterServi
   },
 );
 
-const components = {
-  img: Image,
-};
 ---
 
 <MainLayout 
@@ -244,7 +240,7 @@ const components = {
           </p>
         </div>
         <div class="article-body text-sm leading-7 text-gray-300 sm:text-base">
-          <Content components={components} />
+          <Content />
         </div>
       </section>
 
@@ -275,7 +271,7 @@ const components = {
         <h1 class="text-3xl font-bold tracking-tight text-white sm:text-5xl">{item.title}</h1>
       </header>
       <div class="article-body text-sm leading-7 text-gray-300 sm:text-base">
-        <Content components={components} />
+        <Content />
       </div>
     </article>
   )}
@@ -308,5 +304,18 @@ const components = {
 
   .landing-page .article-body :global(strong) {
     @apply font-semibold text-white;
+  }
+
+  .landing-page .article-body :global(table) {
+    @apply my-6 w-full table-fixed border-collapse;
+  }
+
+  .landing-page .article-body :global(th),
+  .landing-page .article-body :global(td) {
+    @apply border border-white/10 px-3 py-2 text-left align-top;
+  }
+
+  .landing-page .article-body :global(th) {
+    @apply bg-white/[0.05] font-semibold text-white;
   }
 </style>

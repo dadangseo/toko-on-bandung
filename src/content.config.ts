@@ -1,5 +1,6 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
+import { SHIPPING_METHODS } from './data/shipping';
 
 const blog = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/blog' }),
@@ -56,12 +57,13 @@ const products = defineCollection({
     colors: z.array(z.string()).default([]),
     description: z.string().default(''),
     cod: z.boolean().default(true),
+    shippingMethods: z.array(z.enum(SHIPPING_METHODS)).default([...SHIPPING_METHODS]),
   }),
 });
 
 // 👇 4. SKEMA VALIDASI BARU UNTUK LANDING PAGE (ROOT-LEVEL & SUPER SEO)
 const pages = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/pages' }),
+  loader: glob({ pattern: '**/*.{md,mdoc}', base: './src/content/pages' }),
   schema: z.object({
     title: z.string(),
     isLandingPage: z.boolean().optional().default(false),

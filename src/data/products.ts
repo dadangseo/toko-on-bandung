@@ -1,4 +1,5 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
+import type { ShippingMethod } from './shipping';
 
 export type ProductSize = {
   size: string;
@@ -31,6 +32,7 @@ export type Product = {
   colors: string[];
   weight: number;
   cod: boolean;
+  shippingMethods: ShippingMethod[];
   order: number;
   category: string;
   reviews: ProductReview[];
@@ -69,6 +71,7 @@ const toProduct = (entry: CollectionEntry<'products'>): Product => {
     colors: entry.data.colors,
     weight: entry.data.weight,
     cod: entry.data.cod,
+    shippingMethods: entry.data.shippingMethods,
     order: entry.data.order,
     category: entry.data.category,
     reviews: entry.data.reviews,

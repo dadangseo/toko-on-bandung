@@ -49,13 +49,13 @@
   }
 
   .hero-slide {
-    @apply opacity-0;
+    @apply translate-x-2 opacity-0;
     visibility: hidden;
-    transition: opacity 700ms ease-out, visibility 700ms ease-out;
+    transition: opacity 450ms ease-out, transform 450ms ease-out, visibility 450ms ease-out;
   }
 
   .hero-slide.is-active {
-    @apply opacity-100;
+    @apply translate-x-0 opacity-100;
     visibility: visible;
   }
 
@@ -72,9 +72,6 @@
     animation: slide-caption-in 600ms ease-out 200ms both;
   }
 
-  .hero-slider-dot.is-active {
-    @apply border-brand bg-brand;
-  }
 }
 
 @keyframes slide-caption-in {
