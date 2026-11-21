@@ -6,6 +6,7 @@ import { formatSold } from '../utils/format';
 
 interface Props {
   excludeSlug?: string;
+  category?: string;
   limit?: number;
   title?: string;
   eyebrow?: string;
@@ -13,14 +14,17 @@ interface Props {
 
 const {
   excludeSlug,
+  category,
   limit = 4,
   title = 'Produk Terkait',
   eyebrow = 'Pilihan lainnya',
 } = Astro.props;
 const headingId = `section-${title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
-const relatedProducts = (await getProducts())
-  .filter((product) => product.slug !== excludeSlug)
-  .slice(0, limit);
+const allProducts = (await getProducts()).filter((product) => product.slug !== excludeSlug);
+const sameCategory = category
+  ? allProducts.filter((product) => product.category === category)
+  : [];
+const relatedProducts = (category ? sameCategory : allProducts).slice(0, limit);
 ---
 
 <section class="section-shell" aria-labelledby={headingId}>

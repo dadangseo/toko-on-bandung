@@ -113,24 +113,38 @@ const productSchema = {
   sku: `KPB-${productData.slug}`,
   mpn: `KPB-${productData.slug}`,
   brand: { '@type': 'Brand', name: site.name },
-  category: 'Apparel & Accessories > Clothing > Shirts & Tops',
-  material: 'Cotton',
-  color: productData.colors.join(', '),
-  size: productData.sizes.map((variant) => variant.size),
-  audience: {
-    '@type': 'PeopleAudience',
-    suggestedGender: 'Unisex',
-    suggestedMinAge: 13,
-  },
-  weight: { '@type': 'QuantitativeValue', value: productData.weight, unitCode: 'GRM' },
-  additionalProperty: [
-    {
-      '@type': 'PropertyValue',
-      name: 'Available sizes',
-      value: productData.sizes.map((variant) => variant.size).join(', '),
-    },
-    { '@type': 'PropertyValue', name: 'Weight', value: `${productData.weight} g` },
-  ],
+  ...(productData.category ? { category: productData.category } : {}),
+  ...(productData.colors.length > 0 ? { color: productData.colors.join(', ') } : {}),
+  ...(productData.sizes.length > 0
+    ? { size: productData.sizes.map((variant) => variant.size) }
+    : {}),
+  ...(productData.weight > 0
+    ? {
+        weight: {
+          '@type': 'QuantitativeValue',
+          value: productData.weight,
+          unitCode: 'GRM',
+        },
+      }
+    : {}),
+  ...(productData.sizes.length > 0 || productData.weight > 0
+    ? {
+        additionalProperty: [
+          ...(productData.sizes.length > 0
+            ? [
+                {
+                  '@type': 'PropertyValue',
+                  name: 'Available sizes',
+                  value: productData.sizes.map((variant) => variant.size).join(', '),
+                },
+              ]
+            : []),
+          ...(productData.weight > 0
+            ? [{ '@type': 'PropertyValue', name: 'Weight', value: `${productData.weight} g` }]
+            : []),
+        ],
+      }
+    : {}),
   ...(aggregateRating ? { aggregateRating } : {}),
   ...(reviewSchema.length > 0 ? { review: reviewSchema } : {}),
   offers,
@@ -353,7 +367,7 @@ const paymentMethods = [
             id="seller-note"
             name="seller-note"
             rows="3"
-            placeholder="Contoh: mohon dikemas rapi dan disertakan kartu ucapan."
+            placeholder="Tulis catatan disini"
             class="input w-full resize-y text-sm"
           ></textarea>
         </div>
@@ -438,7 +452,10 @@ const paymentMethods = [
   </section>
 
   <div class="mx-auto max-w-7xl px-4 pb-14 sm:px-6 lg:px-8">
-    <RelatedProducts excludeSlug={productData.slug} />
+    <RelatedProducts
+      excludeSlug={productData.slug}
+      category={productData.category}
+    />
   </div>
 
   <div id="product-data" data-product={JSON.stringify(cartProduct)} hidden></div>

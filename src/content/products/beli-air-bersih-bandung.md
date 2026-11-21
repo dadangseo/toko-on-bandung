@@ -13,7 +13,7 @@ reviews:
     body: >-
       Beli air bersih di iBiru online mudah pelayanan dan kualitas air bagus
       sangat puas ibu nayra antapi kidul
-category: ''
+category: 'Food, Beverages & Tobacco > Beverages'
 image: /images/products/beli-air-bersih-bandung/image.avif
 gallery:
   - /images/products/beli-air-bersih-bandung/gallery/0.avif
