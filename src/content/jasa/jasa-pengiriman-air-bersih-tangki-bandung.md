@@ -81,7 +81,7 @@ Pastikan penutup toren atau bak dapat dibuka dengan aman dan titik masuk selang 
 
 ## Harga [Air Tangki Bandung](https://onlinebandung.com/jasa/pelayanan-air-tangki-bandung/): Berapa Biaya Satu Tangki?
 
-Salah satu pertanyaan yang sering muncul adalah berapa biaya untuk membeli satu tangki air bersih di Bandung. Untuk titik yang relatif dekat dari Kecamatan Cibiru, iBiru memiliki **harga indikatif sekitar Rp250.000 per tangki 5.000 liter**. Perlu diperhatikan bahwa angka ini adalah perkiraan awal, bukan jaminan harga untuk setiap kecamatan atau alamat.
+Salah satu pertanyaan yang sering muncul adalah berapa biaya [**beli air bersih di Bandung**](https://onlinebandung.com/product/beli-air-bersih-bandung/) untuk 1 tangki. Untuk titik yang relatif dekat dari Kecamatan Cibiru, iBiru memiliki **harga indikatif sekitar Rp250.000 per tangki 5.000 liter**. Perlu diperhatikan bahwa angka ini adalah perkiraan awal, bukan jaminan harga untuk setiap kecamatan atau alamat.
 
 Harga akhir mengikuti lokasi pemesan dan hasil koordinasi admin dengan driver tangki. Lokasi yang lebih jauh, akses kendaraan yang sulit, perubahan rute, atau kondisi pengiriman tertentu bisa menyebabkan biaya berbeda. Oleh karena itu, jangan hanya berpatokan pada perkiraan harga dari lokasi lain. Informasikan alamat lengkap agar estimasi yang diterima lebih sesuai dengan kebutuhan Anda.
 
@@ -107,7 +107,7 @@ Pelanggan yang ingin **pesan air tangki Bandung** sebaiknya tidak hanya menanyak
 
 Pemesanan satu tangki 5.000 liter dapat membantu ketika penampungan hampir kosong. Ketersediaan jadwal dapat berubah, jadi pesan lebih awal, terutama untuk lokasi yang sulit dijangkau.
 
-Saat menghubungi iBiru, sebutkan bahwa Anda ingin **beli air 1 tangki Bandung**, lalu sertakan alamat dan kondisi akses. Minta estimasi serta konfirmasi jadwal dan tarif akhir sebelum pesanan disepakati.
+Saat menghubungi iBiru, sebutkan bahwa Anda ingin [**beli air bersih 1 tangki Bandung**](https://onlinebandung.com/product/beli-air-bersih-bandung/), lalu sertakan alamat dan kondisi akses. Minta estimasi serta konfirmasi jadwal dan tarif akhir sebelum pesanan disepakati.
 
 ## [Layanan Air Tangki Bandung Timur](https://onlinebandung.com/jasa/pelayanan-air-tangki-bandung/)
 
@@ -173,6 +173,6 @@ Saat membutuhkan tambahan pasokan, **iBiru dapat menjadi pilihan [layanan air be
 
 Untuk memulai pemesanan, siapkan alamat lengkap, titik lokasi, jumlah tangki yang diperlukan, kapasitas penampungan, kondisi akses jalan, dan jadwal yang diharapkan. Harga indikatif terdekat dari Kecamatan Cibiru adalah sekitar **Rp250.000 per tangki**, sedangkan harga akhir ditentukan berdasarkan alamat pemesan dan hasil koordinasi admin dengan driver tangki.
 
-Hubungi admin iBiru untuk menanyakan ketersediaan pengiriman dan meminta estimasi yang sesuai dengan lokasi Anda. Dengan detail yang lengkap dan konfirmasi harga sebelum pemesanan, proses **beli air bersih Bandung**, pesan air tangki, dan pengiriman ke alamat tujuan dapat direncanakan dengan lebih jelas.
+Hubungi admin iBiru untuk menanyakan ketersediaan pengiriman dan meminta estimasi yang sesuai dengan lokasi Anda. Dengan detail yang lengkap dan konfirmasi harga sebelum pemesanan, proses [**beli air bersih Bandung**](https://onlinebandung.com/product/beli-air-bersih-bandung/), pesan air tangki, dan pengiriman ke alamat tujuan dapat direncanakan dengan lebih jelas.
 
 **iBiru: [*Layanan air tangki dari mata air pegunungan Manglayang, Cibiru, Bandung*](https://onlinebandung.com/jasa/pelayanan-air-tangki-bandung/).** Konfirmasikan alamat, kapasitas, biaya, dan jadwal terlebih dahulu sebelum pesanan diproses.
