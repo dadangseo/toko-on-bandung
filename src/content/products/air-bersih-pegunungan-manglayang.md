@@ -32,8 +32,6 @@ sizes:
     price: 300000
   - size: 6000 Liter
     price: 350000
-  - size: 8000 Liter
-    price: 450000
 colors: []
 description: >-
   jual air bersih pegunungan manglayang Bandung online 24 jam langsung antar.
