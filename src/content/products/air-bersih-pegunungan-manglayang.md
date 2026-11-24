@@ -52,11 +52,11 @@ Menjawab kebutuhan krusial tersebut, **iBiru** hadir sebagai pionir layanan [**j
 
 ## Mengapa? Kualitas [Air Bersih Pegunungan Manglayang](https://onlinebandung.com/product/air-bersih-pegunungan-manglayang/) Begitu Istimewa
 
-Ketika Anda mencari layanan **jual air bersih manglayang di Bandung**, hal pertama yang wajib Anda perhatikan bukanlah sekadar harga murah, melainkan dari mana sumber air tersebut berasal. Banyak penyedia air tangki yang mengambil air dari sumur bor dangkal di area perkotaan yang rentan tercemar limbah domestik maupun industri, atau bahkan air sungai yang diproses secara instan dengan bahan kimia berlebihan.
+Ketika Anda mencari layanan [**jual air bersih gunung manglayang**](https://onlinebandung.com/product/air-bersih-gunung-manglayang/)**di Bandung**, hal pertama yang wajib Anda perhatikan bukanlah sekadar harga murah, melainkan dari mana sumber air tersebut berasal. Banyak penyedia air tangki yang mengambil air dari sumur bor dangkal di area perkotaan yang rentan tercemar limbah domestik maupun industri, atau bahkan air sungai yang diproses secara instan dengan bahan kimia berlebihan.
 
 iBiru mengambil pendekatan yang sama sekali berbeda. Seluruh pasokan air kami bersumber langsung dari kawasan **air bersih Gunung Manglayang**, tepatnya di dataran tinggi Cibiru Atas, Bandung Timur.
 
-### Keunggulan Alami Air Gunung Manglayang:
+### Keunggulan Alami [Air Gunung Manglayang](https://onlinebandung.com/product/air-bersih-gunung-manglayang/):
 
 1. **Filtrasi Alami Bebatuan Vulkanik:** Air hujan yang jatuh di kawasan hutan lindung Gunung Manglayang meresap jauh ke dalam lapisan tanah dan bebatuan vulkanik selama bertahun-tahun. Proses filtrasi alami ini menyaring kotoran secara sempurna sekaligus memperkaya air dengan mineral-mineral alami yang seimbang.
 1. **Jernih, Tidak Berbau, dan Tidak Berasa:** Secara organoleptik, air dari kawasan Manglayang memiliki tingkat kejernihan kristal (*crystal clear*), bebas dari bau kaporit yang menyengat, bebas bau besi atau belerang, serta memiliki rasa segar alami khas air pegunungan.
@@ -236,8 +236,7 @@ Kami merancang alur pemesanan yang sangat ringkas dan bebas birokrasi agar Anda 
    Informasikan kapasitas tangki yang Anda inginkan (1.000 L, 2.000 L, 5.000 L, atau 6.000 L) beserta peruntukannya (misal: isi toren rumah, depot air minum, atau proyek). Kirimkan fitur *Share Location* WhatsApp untuk akurasi titik pengiriman, serta informasikan jika ada kondisi jalan khusus (misal: portal komplek atau gang sempit).
 1. **Konfirmasi Rincian Harga & Jadwal:**
    Admin kami akan langsung mengkalkulasi jarak dari pangkalan Cibiru Atas dan memberikan informasi **harga 1 tangki air bersih Bandung** yang pasti untuk alamat Anda. Anda dapat memilih pengiriman instan (langsung jalan saat itu juga) atau menjadwalkan pengiriman pada jam tertentu.
-1. **Armada Meluncur dari Gunung Manglayang:**
-   Setelah konfirmasi disetujui, armada tangki yang telah terisi penuh dengan air pegunungan segar akan segera berangkat menuju lokasi Anda. Anda akan mendapatkan informasi estimasi waktu tiba (*ETA*).
+1. **Armada Meluncur dari Kaki Gunung Manglayang:** Setelah konfirmasi disetujui, armada tangki yang telah terisi penuh dengan air pegunungan segar akan segera berangkat menuju lokasi Anda. Anda akan mendapatkan informasi estimasi waktu tiba (*ETA*).
 1. **Proses Pengisian Tuntas & Pembayaran:**
    Setibanya di lokasi, kru kami akan menarik selang ke bak penampungan atau toren Anda dan memompa air hingga seluruh kapasitas tangki berpindah dengan sempurna. Setelah pengecekan selesai, Anda dapat menyelesaikan pembayaran secara tunai di tempat atau via transfer bank.
 
