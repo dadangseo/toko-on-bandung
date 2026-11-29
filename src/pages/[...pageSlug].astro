@@ -21,6 +21,10 @@ const { page } = Astro.props;
 const { Content } = await render(page);
 const item = page.data;
 
+const brandLogo = item.brandLogo || site.logoMark;
+const brandName = item.brandName || 'iBiru';
+const brandTagline = item.brandTagline || 'Air bersih Bandung';
+
 const title = item.seo?.metaTitle || `${item.title} | ${site.name}`;
 const description = item.seo?.metaDescription || site.description;
 const canonicalUrl = absoluteUrl(`/${page.id}`);
@@ -95,11 +99,11 @@ const waterServices = (item.services?.length ? item.services : defaultWaterServi
     <article id="top" class="landing-page">
       <header class="border-b border-white/10 bg-dark-bg/80">
         <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
-          <a href="#top" class="flex min-w-0 items-center gap-3" aria-label="iBiru, kembali ke bagian atas">
-            <img src={site.logoMark} alt="" width="44" height="44" class="h-11 w-11 rounded-lg" />
+          <a href="#top" class="flex min-w-0 items-center gap-3" aria-label={`${brandName}, kembali ke bagian atas`}>
+            <img src={brandLogo} alt="" width="44" height="44" class="h-11 w-11 rounded-lg object-cover" />
             <span class="min-w-0">
-              <span class="block font-bold leading-tight text-white">iBiru</span>
-              <span class="mt-1 block text-xs text-gray-400">Air bersih Bandung</span>
+              <span class="block font-bold leading-tight text-white">{brandName}</span>
+              <span class="mt-1 block text-xs text-gray-400">{brandTagline}</span>
             </span>
           </a>
           <nav class="hidden items-center gap-7 sm:flex" aria-label="Navigasi landing page">

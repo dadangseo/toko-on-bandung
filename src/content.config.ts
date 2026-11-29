@@ -68,6 +68,13 @@ const pages = defineCollection({
     title: z.string(),
     isLandingPage: z.boolean().optional().default(false),
     landingWhatsapp: z.string().optional().default(''),
+
+    // 👇 TAMBAHAN BARU: BRANDING HEADER LANDING PAGE
+    brandLogo: z.string().nullable().optional().default(null),
+    brandName: z.string().optional().default(''),
+    brandTagline: z.string().optional().default(''),
+    // 👆 AKHIR TAMBAHAN BARU
+
     services: z
       .array(
         z.object({

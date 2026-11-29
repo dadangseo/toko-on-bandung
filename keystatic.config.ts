@@ -216,6 +216,26 @@ export default config({
           description:
             'Gunakan format internasional hanya dengan angka, tanpa tanda + atau spasi. Nomor ini dipakai oleh semua tombol WhatsApp pada landing page.',
         }),
+
+        // 👇 TAMBAHAN BARU: BRANDING HEADER LANDING PAGE (AMAN & OPSIONAL)
+        brandLogo: fields.image({
+          label: 'Logo Brand Landing Page (Header)',
+          description: 'Kosongkan jika ingin tetap menggunakan logo default (/images/logo-mark.avif).',
+          directory: 'public/images/uploads',
+          publicPath: '/images/uploads',
+        }),
+        brandName: fields.text({
+          label: 'Nama Brand Landing Page (Header)',
+          description: 'Teks utama di sebelah logo header (contoh: iBiru).',
+          defaultValue: 'iBiru',
+        }),
+        brandTagline: fields.text({
+          label: 'Tagline Brand Landing Page (Header)',
+          description: 'Teks kecil di bawah nama brand (contoh: Air bersih Bandung).',
+          defaultValue: 'Air bersih Bandung',
+        }),
+        // 👆 AKHIR TAMBAHAN BARU
+
         services: fields.array(
           fields.object({
             title: fields.text({ label: 'Judul Layanan' }),
