@@ -10,6 +10,7 @@ const lastmod = new Date().toISOString();
 
 export default defineConfig({
   site: 'https://onlinebandung.com',
+  trailingSlash: 'always',
   integrations: [
     tailwind({
       applyBaseStyles: false,

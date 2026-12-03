@@ -8,10 +8,20 @@ const title = `Kontak | ${site.name}`;
 const description = 'Hubungi OnlineBandung.com untuk pertanyaan produk, konsultasi layanan jasa, atau kebutuhan lainnya.';
 const keywords = 'kontak OnlineBandung.com, hubungi layanan jasa Bandung, toko online Bandung';
 const whatsappUrl = `https://wa.me/${site.whatsapp}`;
+const contactPageSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ContactPage',
+  '@id': `${absoluteUrl('/contact')}#contactpage`,
+  url: absoluteUrl('/contact'),
+  name: title,
+  description,
+  isPartOf: { '@id': `${site.url}/#website` },
+  about: { '@id': `${site.url}/#organization` },
+};
 const contactSchema = {
   '@context': 'https://schema.org',
-  '@type': 'ClothingStore',
-  '@id': `${site.url}/#localbusiness`,
+  '@type': 'Organization',
+  '@id': `${site.url}/#organization`,
   name: site.name,
   url: site.url,
   image: absoluteUrl(site.logo),
@@ -44,7 +54,13 @@ const breadcrumbSchema = {
 };
 ---
 
-<MainLayout {title} {description} {keywords} canonicalUrl={absoluteUrl('/contact')} schema={[contactSchema, breadcrumbSchema]}>
+<MainLayout
+  {title}
+  {description}
+  {keywords}
+  canonicalUrl={absoluteUrl('/contact')}
+  schema={[contactPageSchema, contactSchema, breadcrumbSchema]}
+>
   <section class="mx-auto max-w-5xl px-4 py-20 sm:px-6 lg:px-8">
     <div class="mb-12 text-center">
       <p class="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-indigo-300">Kontak</p>

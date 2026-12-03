@@ -1,0 +1,113 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import { site, absoluteUrl } from '../data/site';
+
+export const prerender = true;
+
+const title = `Kebijakan Privasi | ${site.name}`;
+const description = `Kebijakan privasi ${site.name} menjelaskan informasi yang digunakan saat Anda menjelajahi situs, menghubungi kami, atau mengajukan pesanan.`;
+const whatsappUrl = `https://wa.me/${site.whatsapp}`;
+---
+
+<MainLayout {title} {description} canonicalUrl={absoluteUrl('/privacy-policy')}>
+  <article class="mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:px-8">
+    <header class="mb-10">
+      <p class="eyebrow mb-3">Informasi Legal</p>
+      <h1 class="text-3xl font-bold text-white sm:text-4xl">Kebijakan Privasi</h1>
+      <p class="mt-4 text-gray-400">
+        Halaman ini menjelaskan bagaimana informasi digunakan saat Anda memakai situs dan
+        menghubungi pengelola {site.name}.
+      </p>
+    </header>
+
+    <div class="space-y-8 text-gray-300">
+      <section>
+        <h2 class="mb-3 text-xl font-semibold text-white">Informasi yang digunakan</h2>
+        <p>
+          Informasi yang Anda masukkan pada checkout meliputi nama penerima, nomor telepon, alamat,
+          kota atau kabupaten, provinsi, dan kode pos. Rincian keranjang dapat berisi produk, varian,
+          jumlah, catatan pesanan, serta pilihan pengiriman dan pembayaran. Anda juga dapat
+          menyampaikan informasi secara langsung saat menghubungi kami.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="mb-3 text-xl font-semibold text-white">Keranjang di perangkat Anda</h2>
+        <p>
+          Untuk menjaga keranjang tetap tersedia saat Anda berpindah halaman atau kembali ke situs,
+          situs menyimpan data keranjang di penyimpanan lokal browser (<code>localStorage</code>)
+          pada perangkat Anda. Data ini dapat bertahan sampai Anda menghapus isi keranjang atau
+          data situs melalui pengaturan browser. Jangan gunakan perangkat bersama jika Anda tidak
+          ingin orang lain yang memakai browser tersebut melihat keranjang Anda.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="mb-3 text-xl font-semibold text-white">Checkout melalui WhatsApp</h2>
+        <p>
+          Saat Anda memilih untuk melanjutkan checkout, situs menyusun ringkasan pesanan dan
+          informasi penerima lalu membuka WhatsApp dengan pesan yang telah disiapkan. Anda dapat
+          meninjau pesan tersebut sebelum mengirimkannya. Informasi yang Anda kirim melalui
+          WhatsApp diproses oleh WhatsApp sesuai
+          <a
+            class="text-brand underline"
+            href="https://www.whatsapp.com/legal/privacy-policy"
+            target="_blank"
+            rel="noopener noreferrer"
+          >kebijakan privasi WhatsApp</a>.
+          Checkout situs tidak meminta nomor kartu atau kredensial perbankan.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="mb-3 text-xl font-semibold text-white">Tujuan dan penggunaan</h2>
+        <p>
+          Informasi digunakan untuk menanggapi pertanyaan, mengonfirmasi ketersediaan dan rincian
+          pesanan, berkomunikasi dengan Anda, serta mengatur pengiriman atau pelaksanaan layanan.
+          Informasi alamat dan kontak dapat diteruskan kepada penyedia pengiriman yang relevan
+          apabila diperlukan untuk memenuhi pesanan Anda.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="mb-3 text-xl font-semibold text-white">Penyimpanan dan keamanan</h2>
+        <p>
+          Data keranjang disimpan pada browser Anda sebagaimana dijelaskan di atas. Pesan pesanan
+          yang Anda kirim dapat tersimpan di percakapan WhatsApp Anda dan pada saluran komunikasi
+          pengelola. Kami menggunakan informasi tersebut untuk menangani permintaan dan pesanan,
+          serta menyimpan catatan yang diperlukan untuk administrasi atau kewajiban yang berlaku.
+          Jangan mengirimkan informasi sensitif yang tidak diperlukan untuk pesanan.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="mb-3 text-xl font-semibold text-white">Permintaan terkait informasi Anda</h2>
+        <p>
+          Untuk meminta akses, koreksi, atau penghapusan informasi yang Anda kirim kepada kami,
+          hubungi pengelola melalui
+          <a class="text-brand underline" href={whatsappUrl}>WhatsApp</a>.
+          Permintaan dapat memerlukan verifikasi dan tetap tunduk pada kewajiban penyimpanan yang
+          berlaku. Data keranjang lokal dapat Anda hapus melalui browser.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="mb-3 text-xl font-semibold text-white">Perubahan kebijakan</h2>
+        <p>
+          Kebijakan ini dapat diperbarui apabila alur situs atau cara pengelolaan informasi
+          berubah. Versi terbaru akan tersedia pada halaman ini.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="mb-3 text-xl font-semibold text-white">Hubungi pengelola</h2>
+        <p>
+          Untuk pertanyaan privasi, hubungi {site.name} melalui
+          <a class="text-brand underline" href={whatsappUrl}>WhatsApp</a>
+          di nomor {site.contact.telephone}. Layanan berlokasi di {site.address.locality},
+          {site.address.region}, Indonesia.
+        </p>
+      </section>
+    </div>
+  </article>
+</MainLayout>

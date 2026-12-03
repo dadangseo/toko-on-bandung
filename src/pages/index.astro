@@ -33,7 +33,7 @@ const heroVariantSrcset = (src: string, format: 'avif' | 'webp') =>
 
 const itemListSchema = {
   '@context': 'https://schema.org',
-  '@type': 'ItemList',
+  '@type': 'OfferCatalog',
   '@id': `${absoluteUrl('/')}#koleksi`,
   name: `Koleksi Produk ${site.name}`,
   numberOfItems: products.length,
@@ -43,6 +43,7 @@ const itemListSchema = {
     url: absoluteUrl(`/product/${product.slug}`),
     item: {
       '@type': 'Product',
+      '@id': `${absoluteUrl(`/product/${product.slug}`)}#product`,
       name: product.name,
       image: absoluteUrl(product.image),
       offers: {

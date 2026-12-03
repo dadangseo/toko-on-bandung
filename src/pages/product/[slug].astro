@@ -109,10 +109,12 @@ const productSchema = {
   name: productData.name,
   description: productData.description,
   url: canonicalUrl,
+  mainEntityOfPage: { '@id': `${canonicalUrl}#webpage` },
   image: galleryImages.map((img) => absoluteUrl(img)),
   sku: `KPB-${productData.slug}`,
   mpn: `KPB-${productData.slug}`,
-  brand: { '@type': 'Brand', name: site.name },
+  brand: { '@id': `${site.url}/#organization` },
+  seller: { '@id': `${site.url}/#organization` },
   ...(productData.category ? { category: productData.category } : {}),
   ...(productData.colors.length > 0 ? { color: productData.colors.join(', ') } : {}),
   ...(productData.sizes.length > 0

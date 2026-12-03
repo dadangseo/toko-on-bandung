@@ -8,11 +8,13 @@ export const productMention = (product: Product) => {
 
   return {
     '@type': 'Product',
+    '@id': `${absoluteUrl(`/product/${product.slug}`)}#product`,
     name: product.name,
     description: product.description,
     image: absoluteUrl(product.gallery[0] ?? product.image),
     url: absoluteUrl(`/product/${product.slug}`),
-    brand: { '@type': 'Brand', name: site.name },
+    brand: { '@id': `${site.url}/#organization` },
+    seller: { '@id': `${site.url}/#organization` },
     ...(reviewCount > 0
       ? {
           aggregateRating: {

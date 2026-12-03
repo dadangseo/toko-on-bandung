@@ -14,7 +14,8 @@ const aboutSchema = {
   url: absoluteUrl('/about'),
   name: title,
   description,
-  about: { '@type': 'Organization', '@id': `${site.url}/#organization`, name: site.name },
+  isPartOf: { '@id': `${site.url}/#website` },
+  mainEntity: { '@id': `${site.url}/#organization` },
 };
 const breadcrumbSchema = {
   '@context': 'https://schema.org',

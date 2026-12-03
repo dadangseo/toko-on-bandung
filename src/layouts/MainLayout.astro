@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
+import SchemaGraph from '../components/SchemaGraph.astro';
 import { site, absoluteUrl, resolveImageUrl, imageMimeType } from '../data/site';
 
 interface Props {
@@ -39,68 +40,7 @@ const {
 const currentUrl = canonicalUrl || absoluteUrl(Astro.url.pathname);
 const ogImageUrl = resolveImageUrl(ogImage);
 const ogImageType = imageMimeType(ogImageUrl);
-const logoUrl = resolveImageUrl(site.logo);
 const pageSchemas = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
-const globalSchema = {
-  '@context': 'https://schema.org',
-  '@graph': [
-    {
-      '@type': 'Organization',
-      '@id': `${site.url}/#organization`,
-      name: site.name,
-      url: site.url,
-      logo: {
-        '@type': 'ImageObject',
-        url: logoUrl,
-        width: 512,
-        height: 512,
-      },
-      image: logoUrl,
-      description: site.description,
-      address: {
-        '@type': 'PostalAddress',
-        addressLocality: site.address.locality,
-        addressRegion: site.address.region,
-        addressCountry: site.address.country,
-      },
-      areaServed: { '@type': 'Country', name: 'Indonesia' },
-      contactPoint: {
-        '@type': 'ContactPoint',
-        contactType: 'sales',
-        telephone: site.contact.telephone,
-        areaServed: 'ID',
-        availableLanguage: ['id'],
-      },
-    },
-    {
-      '@type': 'WebSite',
-      '@id': `${site.url}/#website`,
-      url: site.url,
-      name: site.name,
-      description: site.description,
-      publisher: { '@id': `${site.url}/#organization` },
-      inLanguage: site.locale,
-      potentialAction: {
-        '@type': 'SearchAction',
-        target: {
-          '@type': 'EntryPoint',
-          urlTemplate: `${site.url}/search?q={search_term_string}`,
-        },
-        'query-input': 'required name=search_term_string',
-      },
-    },
-    {
-      '@type': 'WebPage',
-      '@id': `${currentUrl}#webpage`,
-      url: currentUrl,
-      name: title,
-      description,
-      isPartOf: { '@id': `${site.url}/#website` },
-      about: { '@id': `${site.url}/#organization` },
-      inLanguage: site.locale,
-    },
-  ],
-};
 ---
 
 <!doctype html>
@@ -153,10 +93,12 @@ const globalSchema = {
     {site.twitter && <meta name="twitter:site" content={site.twitter} />}
     {site.twitter && <meta name="twitter:creator" content={site.twitter} />}
 
-    <script type="application/ld+json" set:html={JSON.stringify(globalSchema)} />
-    {pageSchemas.map((pageSchema) => (
-      <script type="application/ld+json" set:html={JSON.stringify(pageSchema)} />
-    ))}
+    <SchemaGraph
+      {currentUrl}
+      {title}
+      {description}
+      pageSchemas={pageSchemas}
+    />
 
     <slot name="head" />
   </head>
