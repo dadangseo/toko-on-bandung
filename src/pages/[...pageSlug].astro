@@ -24,6 +24,7 @@ const item = page.data;
 const brandLogo = item.brandLogo || site.logoMark;
 const brandName = item.brandName || 'iBiru';
 const brandTagline = item.brandTagline || 'Air bersih Bandung';
+const landingTitle = item.title.split('|')[0].trim();
 
 const title = item.seo?.metaTitle || `${item.title} | ${site.name}`;
 const description = item.seo?.metaDescription || site.description;
@@ -32,7 +33,7 @@ const ogImage = item.seo?.openGraphImage ? absoluteUrl(item.seo.openGraphImage) 
 const configuredWhatsapp = item.landingWhatsapp?.replace(/\D/g, '');
 const whatsappNumber = configuredWhatsapp || site.whatsapp;
 const whatsappHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
-  'Halo iBiru, saya ingin pesan air bersih tangki di Bandung. Mohon info harga dan jadwal. Lokasi saya: ',
+  `Halo ${brandName}, saya tertarik dengan ${landingTitle}. Mohon informasi mengenai harga, ketersediaan, dan cara pemesanan.`,
 )}`;
 const defaultWaterServices = [
   {
@@ -119,7 +120,6 @@ const waterServices = (item.services?.length ? item.services : defaultWaterServi
         <div class="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_15%_20%,rgba(16,185,129,0.16),transparent_42%),radial-gradient(ellipse_at_90%_80%,rgba(14,165,233,0.12),transparent_38%)]" />
         <div class="mx-auto grid max-w-7xl items-center gap-10 px-4 py-14 sm:px-6 sm:py-20 lg:grid-cols-[1fr_1.05fr] lg:gap-14 lg:px-8 lg:py-24">
           <div class="max-w-2xl">
-            <p class="eyebrow mb-5">Layanan air bersih · Bandung Raya</p>
             <h1 class="text-4xl font-black leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl">
               {item.title}
             </h1>
@@ -140,9 +140,6 @@ const waterServices = (item.services?.length ? item.services : defaultWaterServi
                 Baca informasi layanan
               </a>
             </div>
-            <p class="mt-4 text-xs leading-5 text-gray-400">
-              Kirim lokasi Anda untuk konfirmasi harga dan jangkauan pengiriman.
-            </p>
           </div>
 
           <div class="relative">
@@ -177,13 +174,6 @@ const waterServices = (item.services?.length ? item.services : defaultWaterServi
 
       <section id="pilihan-layanan" class="scroll-mt-8 border-y border-white/10 bg-white/[0.02]">
         <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-          <div class="mb-8 max-w-2xl">
-            <p class="eyebrow mb-2">Pilih kebutuhan Anda</p>
-            <h2 class="text-2xl font-bold text-white sm:text-3xl">Layanan air bersih tangki Bandung</h2>
-            <p class="mt-3 leading-7 text-gray-400">
-              Hubungi iBiru untuk mengecek harga, jangkauan, dan jadwal berdasarkan alamat pengiriman.
-            </p>
-          </div>
           <div class="grid items-stretch gap-5 sm:grid-cols-2 xl:grid-cols-4">
             {waterServices.map((service) => (
               <article class="group flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-dark-primary shadow-lg shadow-black/10 transition hover:-translate-y-1 hover:border-brand/40">
@@ -218,13 +208,6 @@ const waterServices = (item.services?.length ? item.services : defaultWaterServi
       </section>
 
       <section id="detail-layanan" class="mx-auto max-w-4xl scroll-mt-8 px-4 pb-14 pt-8 sm:px-6 lg:px-8">
-        <div class="mb-8 border-b border-dark-secondary pb-6">
-          <p class="eyebrow mb-2">Informasi lengkap</p>
-          <h2 class="text-2xl font-bold text-white sm:text-3xl">Layanan air bersih tangki iBiru</h2>
-          <p class="mt-3 leading-7 text-gray-400">
-            Pelajari kapasitas, area pengiriman, harga, dan cara memesan sebelum menghubungi tim kami.
-          </p>
-        </div>
         <div class="article-body text-sm leading-7 text-gray-300 sm:text-base">
           <Content />
         </div>
@@ -233,10 +216,10 @@ const waterServices = (item.services?.length ? item.services : defaultWaterServi
       <section id="kontak" class="scroll-mt-8 border-t border-dark-secondary bg-white/[0.02]">
         <div class="mx-auto flex max-w-7xl flex-col items-start justify-between gap-5 px-4 py-10 sm:px-6 md:flex-row md:items-center lg:px-8">
           <div>
-            <p class="eyebrow mb-2">Siap memesan?</p>
-            <h2 class="text-2xl font-bold text-white">Cek harga dan jadwal pengiriman</h2>
+            <p class="eyebrow mb-2">Butuh bantuan?</p>
+            <h2 class="text-2xl font-bold text-white">Siap membantu kebutuhan Anda</h2>
             <p class="mt-2 max-w-2xl text-sm leading-6 text-gray-400">
-              Kirim alamat atau lokasi tujuan. Tim iBiru akan membantu mengonfirmasi jangkauan dan biaya.
+              Hubungi {brandName} untuk bertanya tentang produk, layanan, ketersediaan, atau proses pemesanan.
             </p>
           </div>
           <a
@@ -245,7 +228,7 @@ const waterServices = (item.services?.length ? item.services : defaultWaterServi
             rel="noopener noreferrer"
             class="btn-primary min-h-12 shrink-0 justify-center px-6"
           >
-            Hubungi iBiru
+            Hubungi {brandName}
             <span aria-hidden="true">↗</span>
           </a>
         </div>
