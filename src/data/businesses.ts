@@ -7,6 +7,9 @@ export const ibiruBusiness = {
   alternateName: 'iBiru',
   url: absoluteUrl('/jasa/air-bersih-bandung'),
   sameAs: ['https://g.page/r/CefuLnpu8ZYoEBM'],
+  image: absoluteUrl('/images/uploads/pemasok-air-bersih-bandung/seo/openGraphImage.jpg'),
+  priceRange:
+    'Mulai sekitar Rp250.000 per tangki untuk area dekat Cibiru; harga bergantung kapasitas dan lokasi',
   telephone: '+62-813-2000-6104',
   address: {
     '@type': 'PostalAddress',
@@ -25,6 +28,8 @@ export const kaosStoreBusiness = {
   alternateName: 'ADD+',
   url: absoluteUrl('/toko-kaos-polos-bandung'),
   sameAs: ['https://g.page/r/CQNy3zuUEnGREBM'],
+  image: absoluteUrl('/images/uploads/toko-kaos-polos-bandung/seo/openGraphImage.avif'),
+  priceRange: 'Harga grosir bergantung pada model dan jumlah pesanan',
   telephone: '+62-857-2100-0205',
   address: {
     '@type': 'PostalAddress',

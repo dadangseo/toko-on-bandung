@@ -68,6 +68,36 @@ const pages = defineCollection({
     title: z.string(),
     isLandingPage: z.boolean().optional().default(false),
     landingType: z.enum(['product', 'service']).optional().default('service'),
+    businessProfile: z
+      .enum(['generic', 'ibiru', 'kaosStore', 'custom'])
+      .optional()
+      .default('generic'),
+    customBusinessProfile: z
+      .object({
+        type: z.enum(['Organization', 'LocalBusiness', 'ClothingStore']).default('Organization'),
+        name: z.string().default(''),
+        alternateName: z.string().default(''),
+        telephone: z.string().default(''),
+        sameAs: z.array(z.string()).default([]),
+        image: z.string().nullable().default(null),
+        priceRange: z.string().default(''),
+        address: z
+          .object({
+            streetAddress: z.string().default(''),
+            addressLocality: z.string().default(''),
+            addressRegion: z.string().default(''),
+            postalCode: z.string().default(''),
+            addressCountry: z.string().default('ID'),
+          })
+          .default({
+            streetAddress: '',
+            addressLocality: '',
+            addressRegion: '',
+            postalCode: '',
+            addressCountry: 'ID',
+          }),
+      })
+      .optional(),
     landingWhatsapp: z.string().optional().default(''),
 
     // 👇 TAMBAHAN BARU: BRANDING HEADER LANDING PAGE

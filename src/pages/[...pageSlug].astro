@@ -23,8 +23,10 @@ const { Content } = await render(page);
 const item = page.data;
 
 const brandLogo = item.brandLogo || site.logoMark;
-const brandName = item.brandName || 'iBiru';
-const brandTagline = item.brandTagline || 'Air bersih Bandung';
+const brandName = item.brandName || (item.businessProfile === 'ibiru' ? 'iBiru' : site.name);
+const brandTagline =
+  item.brandTagline ||
+  (item.businessProfile === 'ibiru' ? 'Air bersih Bandung' : site.tagline);
 const landingTitle = item.title.split('|')[0].trim();
 
 const title = item.seo?.metaTitle || `${item.title} | ${site.name}`;
@@ -89,23 +91,95 @@ const waterServices = (item.services?.length ? item.services : defaultWaterServi
 
 const landingSchemas = item.isLandingPage
   ? (() => {
-      const business = item.landingType === 'product' ? kaosStoreBusiness : ibiruBusiness;
-      const providerId = business['@id'];
-      const providerSchema = {
-        '@context': 'https://schema.org',
-        ...business,
-        ...(brandName && brandName !== business.alternateName
-          ? { alternateName: [business.alternateName, brandName] }
-          : {}),
-        ...(item.brandLogo ? { logo: absoluteUrl(item.brandLogo) } : {}),
-        contactPoint: {
-          '@type': 'ContactPoint',
-          contactType: 'sales',
-          telephone: `+${whatsappNumber}`,
-          url: `https://wa.me/${whatsappNumber}`,
-          availableLanguage: ['id'],
-        },
+      const business =
+        item.businessProfile === 'ibiru'
+          ? ibiruBusiness
+          : item.businessProfile === 'kaosStore'
+            ? kaosStoreBusiness
+            : undefined;
+      const customBusiness =
+        item.businessProfile === 'custom' ? item.customBusinessProfile : undefined;
+      if (item.businessProfile === 'custom' && !customBusiness) {
+        throw new Error(`Custom business profile is missing for landing page: ${page.id}`);
+      }
+      const customImage = customBusiness?.image || item.seo?.openGraphImage;
+      if (customBusiness && customBusiness.type !== 'Organization') {
+        const address = customBusiness.address;
+        const requiredAddressFields: (keyof typeof address)[] = [
+          'streetAddress',
+          'addressLocality',
+          'addressRegion',
+          'postalCode',
+          'addressCountry',
+        ];
+        const missingAddressFields = requiredAddressFields.filter(
+          (field) => !address[field].trim(),
+        );
+        const missingBusinessFields = [
+          ...(!customBusiness.name.trim() ? ['business name'] : []),
+          ...(!customBusiness.priceRange.trim() ? ['price range'] : []),
+          ...(!customImage ? ['business image or page OG image'] : []),
+          ...missingAddressFields.map((field) => `address.${field}`),
+        ];
+        if (missingBusinessFields.length > 0) {
+          throw new Error(
+            `Local business profile for "${page.id}" is incomplete: ${missingBusinessFields.join(', ')}.`,
+          );
+        }
+      }
+      const providerId = business?.['@id'] ?? `${canonicalUrl}#provider`;
+      const contactPoint = {
+        '@type': 'ContactPoint',
+        contactType: 'sales',
+        telephone: `+${whatsappNumber}`,
+        url: `https://wa.me/${whatsappNumber}`,
+        availableLanguage: ['id'],
       };
+      const providerSchema = business
+        ? {
+            '@context': 'https://schema.org',
+            ...business,
+            ...(brandName && brandName !== business.alternateName
+              ? { alternateName: [business.alternateName, brandName] }
+              : {}),
+            ...(item.brandLogo ? { logo: absoluteUrl(item.brandLogo) } : {}),
+            contactPoint,
+          }
+        : customBusiness
+        ? {
+            '@context': 'https://schema.org',
+            '@type': customBusiness.type,
+            '@id': providerId,
+            name: customBusiness.name || brandName,
+            ...(customBusiness.alternateName
+              ? { alternateName: customBusiness.alternateName }
+              : {}),
+            url: canonicalUrl,
+            ...(customBusiness.sameAs.length > 0
+              ? { sameAs: customBusiness.sameAs }
+              : {}),
+            ...(customImage ? { image: absoluteUrl(customImage) } : {}),
+            ...(customBusiness.priceRange
+              ? { priceRange: customBusiness.priceRange }
+              : {}),
+            telephone: customBusiness.telephone || `+${whatsappNumber}`,
+            ...(customBusiness.type !== 'Organization'
+              ? { address: { '@type': 'PostalAddress', ...customBusiness.address } }
+              : {}),
+            contactPoint,
+          }
+        : {
+            '@context': 'https://schema.org',
+            '@type': 'Organization',
+            '@id': providerId,
+            name: brandName,
+            url: canonicalUrl,
+            ...(item.brandLogo ? { logo: absoluteUrl(item.brandLogo) } : {}),
+            ...(item.seo?.openGraphImage
+              ? { image: absoluteUrl(item.seo.openGraphImage) }
+              : {}),
+            contactPoint,
+          };
       const listingSchema = {
         '@context': 'https://schema.org',
         '@type': 'ItemList',
@@ -116,16 +190,16 @@ const landingSchemas = item.isLandingPage
           '@type': 'ListItem',
           position: index + 1,
           item: {
-            '@type': item.landingType === 'product' ? 'Product' : 'Service',
+            '@type': item.landingType === 'product' ? 'Thing' : 'Service',
             name: service.title,
             description: service.description,
             ...(service.image ? { image: absoluteUrl(service.image) } : {}),
-            ...(item.landingType === 'product'
-              ? { brand: { '@id': providerId } }
-              : {
+            ...(item.landingType === 'service'
+              ? {
                   provider: { '@id': providerId },
                   areaServed: { '@type': 'City', name: site.address.locality },
-                }),
+                }
+              : {}),
           },
         })),
         mainEntityOfPage: { '@id': `${canonicalUrl}#webpage` },

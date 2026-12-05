@@ -211,6 +211,75 @@ export default config({
           description: 'Jika dicentang, halaman ini akan tampil kosongan tanpa navbar dan footer toko.',
           defaultValue: false,
         }),
+        landingType: fields.select({
+          label: 'Jenis konten schema',
+          description:
+            'Pilih layanan atau katalog produk. Kartu produk katalog tidak memakai Product rich result tanpa data harga/penawaran.',
+          options: [
+            { label: 'Layanan', value: 'service' },
+            { label: 'Katalog produk', value: 'product' },
+          ],
+          defaultValue: 'service',
+        }),
+        businessProfile: fields.select({
+          label: 'Profil bisnis schema',
+          description:
+            'Pilih profil yang benar-benar sesuai. Brand lain memakai schema Organization tanpa alamat bisnis yang belum diverifikasi.',
+          options: [
+            { label: 'Brand lain / belum ada profil terverifikasi', value: 'generic' },
+            { label: 'Air Bersih Online Bandung | iBiru', value: 'ibiru' },
+            { label: 'Toko Kaos Polos Bandung - TKP Bandung', value: 'kaosStore' },
+            { label: 'Isi profil bisnis baru', value: 'custom' },
+          ],
+          defaultValue: 'generic',
+        }),
+        customBusinessProfile: fields.object(
+          {
+            type: fields.select({
+              label: 'Jenis bisnis schema',
+              options: [
+                { label: 'Organization', value: 'Organization' },
+                { label: 'LocalBusiness', value: 'LocalBusiness' },
+                { label: 'ClothingStore', value: 'ClothingStore' },
+              ],
+              defaultValue: 'Organization',
+            }),
+            name: fields.text({ label: 'Nama bisnis', defaultValue: '' }),
+            alternateName: fields.text({ label: 'Nama alternatif (opsional)', defaultValue: '' }),
+            telephone: fields.text({
+              label: 'Telepon bisnis (opsional)',
+              description: 'Format internasional, misalnya +62-812-3456-7890.',
+              defaultValue: '',
+            }),
+            sameAs: fields.array(fields.text({ label: 'URL profil bisnis' }), {
+              label: 'Profil resmi (sameAs)',
+              description: 'Masukkan tautan Google Maps atau profil resmi lain yang benar.',
+            }),
+            image: fields.image({
+              label: 'Gambar bisnis (opsional jika OG image tersedia)',
+              directory: 'public/images/uploads',
+              publicPath: '/images/uploads',
+              validation: { isRequired: false },
+            }),
+            priceRange: fields.text({
+              label: 'Rentang harga bisnis',
+              description: 'Isi keterangan harga yang benar; jangan mengarang nilai atau rentang.',
+              defaultValue: '',
+            }),
+            address: fields.object({
+              streetAddress: fields.text({ label: 'Alamat jalan', defaultValue: '' }),
+              addressLocality: fields.text({ label: 'Kota/Kabupaten', defaultValue: '' }),
+              addressRegion: fields.text({ label: 'Provinsi', defaultValue: '' }),
+              postalCode: fields.text({ label: 'Kode pos', defaultValue: '' }),
+              addressCountry: fields.text({ label: 'Kode negara', defaultValue: 'ID' }),
+            }),
+          },
+          {
+            label: 'Form profil bisnis baru',
+            description:
+              'Dipakai jika Profil bisnis schema di atas memilih "Isi profil bisnis baru". LocalBusiness/ClothingStore harus memiliki nama, gambar, rentang harga, dan alamat lengkap.',
+          },
+        ),
         landingWhatsapp: fields.text({
           label: 'Nomor WhatsApp Landing Page',
           description:
@@ -227,12 +296,12 @@ export default config({
         brandName: fields.text({
           label: 'Nama Brand Landing Page (Header)',
           description: 'Teks utama di sebelah logo header (contoh: iBiru).',
-          defaultValue: 'iBiru',
+          defaultValue: '',
         }),
         brandTagline: fields.text({
           label: 'Tagline Brand Landing Page (Header)',
           description: 'Teks kecil di bawah nama brand (contoh: Air bersih Bandung).',
-          defaultValue: 'Air bersih Bandung',
+          defaultValue: '',
         }),
         // 👆 AKHIR TAMBAHAN BARU
 
