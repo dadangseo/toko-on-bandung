@@ -9,6 +9,7 @@
     "images": "node scripts/generate-images.mjs",
     "build": "node scripts/generate-images.mjs && astro build",
     "preview": "astro dev",
+    "test:indexnow": "node --test scripts/submit-indexnow.test.mjs",
     "astro": "astro",
     "deploy": "git push",
     "cf-typegen": "wrangler types"

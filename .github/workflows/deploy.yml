@@ -39,6 +39,5 @@ jobs:
 
       - name: Notify IndexNow
         run: node scripts/submit-indexnow.mjs
-        continue-on-error: true
         env:
           GITHUB_EVENT_BEFORE: ${{ github.event.before }}

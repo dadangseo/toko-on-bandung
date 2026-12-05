@@ -172,8 +172,18 @@ const waterServices = (item.services?.length ? item.services : defaultWaterServi
         </div>
       </section>
 
-      <section id="pilihan-layanan" class="scroll-mt-8 border-y border-white/10 bg-white/[0.02]">
+      <section
+        id="pilihan-layanan"
+        class="scroll-mt-8 border-y border-white/10 bg-white/[0.02]"
+        aria-labelledby="pilihan-layanan-heading"
+      >
         <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+          <h2
+            id="pilihan-layanan-heading"
+            class="mb-6 text-2xl font-bold tracking-tight text-white sm:text-3xl"
+          >
+            Pilihan layanan
+          </h2>
           <div class="grid items-stretch gap-5 sm:grid-cols-2 xl:grid-cols-4">
             {waterServices.map((service) => (
               <article class="group flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-dark-primary shadow-lg shadow-black/10 transition hover:-translate-y-1 hover:border-brand/40">

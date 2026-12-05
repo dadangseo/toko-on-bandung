@@ -13,26 +13,36 @@ const CONTENT_PATHS = [
 export const contentPathToUrl = (filePath) => {
   const normalizedPath = filePath.replaceAll('\\', '/');
   const match = CONTENT_PATHS.find(([prefix]) => normalizedPath.startsWith(prefix));
-  if (!match || !normalizedPath.endsWith('.md')) return null;
+  const extension = normalizedPath.endsWith('.mdoc') ? '.mdoc' : '.md';
+  if (
+    !match ||
+    (extension === '.mdoc' && !normalizedPath.startsWith('src/content/pages/')) ||
+    !normalizedPath.endsWith(extension)
+  ) {
+    return null;
+  }
 
   const [prefix, routePrefix] = match;
-  const slug = normalizedPath.slice(prefix.length, -'.md'.length);
+  const slug = normalizedPath.slice(prefix.length, -extension.length);
   if (!slug || slug.split('/').some((part) => !part || part === '.' || part === '..')) return null;
 
   const path = [routePrefix, ...slug.split('/')].filter(Boolean).map(encodeURIComponent).join('/');
   return new URL(`/${path}/`, SITE_URL).href;
 };
 
-const getChangedContentUrls = (before, current) => {
-  if (!before || /^0+$/.test(before)) {
+export const getChangedContentUrls = (before, current) => {
+  if (!before) {
     throw new Error('Push event is missing its previous commit SHA; cannot determine changed URLs.');
   }
+  if (!current) {
+    throw new Error('Push event is missing its current commit SHA; cannot determine changed URLs.');
+  }
 
-  const changedPaths = execFileSync(
-    'git',
-    ['diff', '--name-only', '-z', '--diff-filter=ACMRT', before, current, '--'],
-    { encoding: 'utf8' }
-  )
+  const initialPush = /^0+$/.test(before);
+  const gitArgs = initialPush
+    ? ['ls-files', '-z', '--', ...CONTENT_PATHS.map(([prefix]) => prefix.slice(0, -1))]
+    : ['diff', '--name-only', '-z', '--diff-filter=ACMRT', before, current, '--'];
+  const changedPaths = execFileSync('git', gitArgs, { encoding: 'utf8' })
     .split('\0')
     .filter(Boolean);
 
