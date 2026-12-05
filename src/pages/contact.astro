@@ -27,12 +27,6 @@ const contactSchema = {
   image: absoluteUrl(site.logo),
   logo: absoluteUrl(site.logo),
   telephone: site.contact.telephone,
-  address: {
-    '@type': 'PostalAddress',
-    addressLocality: site.address.locality,
-    addressRegion: site.address.region,
-    addressCountry: site.address.country,
-  },
   areaServed: { '@type': 'City', name: site.address.locality },
   priceRange: 'Rp',
   currenciesAccepted: 'IDR',

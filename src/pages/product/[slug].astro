@@ -5,6 +5,7 @@ import { getCollection, render } from 'astro:content';
 import { getProductBySlug } from '../../data/products';
 import { site, absoluteUrl } from '../../data/site';
 import { shippingDetails, merchantReturnPolicy } from '../../data/offers';
+import { ibiruBusiness } from '../../data/businesses';
 import { formatSold } from '../../utils/format';
 
 export const prerender = true;
@@ -34,6 +35,10 @@ const ogImage = mainImageIsRaster
   : absoluteUrl(site.defaultOgImage);
 const ogImageWidth = mainImageIsRaster ? 800 : site.ogImageWidth;
 const ogImageHeight = mainImageIsRaster ? 800 : site.ogImageHeight;
+const waterBusiness = productData.category.startsWith('Food, Beverages & Tobacco')
+  ? ibiruBusiness
+  : undefined;
+const sellerId = waterBusiness?.['@id'] ?? `${site.url}/#organization`;
 const gallerySizes = '(min-width: 1024px) 45vw, 100vw';
 const thumbSizes = '(min-width: 1024px) 8rem, 25vw';
 const variantSrcset = (src: string, format: 'avif' | 'webp') =>
@@ -113,8 +118,8 @@ const productSchema = {
   image: galleryImages.map((img) => absoluteUrl(img)),
   sku: `KPB-${productData.slug}`,
   mpn: `KPB-${productData.slug}`,
-  brand: { '@id': `${site.url}/#organization` },
-  seller: { '@id': `${site.url}/#organization` },
+  brand: { '@id': sellerId },
+  seller: { '@id': sellerId },
   ...(productData.category ? { category: productData.category } : {}),
   ...(productData.colors.length > 0 ? { color: productData.colors.join(', ') } : {}),
   ...(productData.sizes.length > 0
@@ -179,7 +184,7 @@ const paymentMethods = [
   {ogImageWidth}
   {ogImageHeight}
   ogImageAlt={productData.name}
-  schema={[productSchema, breadcrumbSchema]}
+  schema={[...(waterBusiness ? [waterBusiness] : []), productSchema, breadcrumbSchema]}
 >
   <section class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
     <nav aria-label="Breadcrumb" class="mb-6">

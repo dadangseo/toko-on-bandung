@@ -7,6 +7,7 @@ import { getCollection, render } from 'astro:content';
 import { getProductBySlug, priceLabel } from '../../data/products';
 import { site, absoluteUrl } from '../../data/site';
 import { productMention } from '../../data/schema';
+import { ibiruBusiness } from '../../data/businesses';
 
 export const prerender = true;
 
@@ -23,6 +24,7 @@ const title = `${item.title} | ${site.name}`;
 const description = item.description;
 const canonicalUrl = absoluteUrl(`/jasa/${service.id}`);
 const ogImage = absoluteUrl(item.image ?? site.defaultOgImage);
+const isWaterService = item.serviceType.toLowerCase().includes('air');
 const whatsappNumber = item.whatsapp.replace(/\D/g, '') || site.whatsapp;
 const whatsappHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
   `Halo ${site.name}, saya ingin konsultasi tentang ${item.title}.`,
@@ -41,10 +43,10 @@ const serviceSchema = {
   mainEntityOfPage: { '@type': 'WebPage', '@id': canonicalUrl },
   image: [ogImage],
   provider: {
-    '@type': 'Organization',
-    '@id': `${site.url}/#organization`,
-    name: site.name,
-    url: site.url,
+    '@id': isWaterService ? ibiruBusiness['@id'] : `${site.url}/#organization`,
+    ...(!isWaterService
+      ? { '@type': 'Organization', name: site.name, url: site.url }
+      : {}),
   },
   areaServed: [
     { '@type': 'City', name: site.address.locality },
@@ -84,7 +86,14 @@ const breadcrumbSchema = {
 };
 ---
 
-<MainLayout {title} {description} {canonicalUrl} {ogImage} ogImageAlt={item.title} schema={[serviceSchema, breadcrumbSchema]}>
+<MainLayout
+  {title}
+  {description}
+  {canonicalUrl}
+  {ogImage}
+  ogImageAlt={item.title}
+  schema={[...(isWaterService ? [ibiruBusiness] : []), serviceSchema, breadcrumbSchema]}
+>
   <article class="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
     <nav aria-label="Breadcrumb" class="mb-8">
       <ol class="flex flex-nowrap items-center gap-2 text-xs text-gray-500">

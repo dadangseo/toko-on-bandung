@@ -36,13 +36,10 @@ const schemaGraph = {
       },
       image: logoUrl,
       description: site.description,
-      address: {
-        '@type': 'PostalAddress',
-        addressLocality: site.address.locality,
-        addressRegion: site.address.region,
-        addressCountry: site.address.country,
-      },
-      areaServed: { '@type': 'Country', name: 'Indonesia' },
+      areaServed: [
+        { '@type': 'City', name: site.address.locality },
+        { '@type': 'Country', name: 'Indonesia' },
+      ],
       contactPoint: {
         '@type': 'ContactPoint',
         contactType: 'sales',

@@ -7,6 +7,7 @@ import { getCollection, render } from 'astro:content';
 import { getProductBySlug, priceLabel } from '../../data/products';
 import { site, absoluteUrl } from '../../data/site';
 import { productMention } from '../../data/schema';
+import { ibiruBusiness } from '../../data/businesses';
 
 export const prerender = true;
 
@@ -26,6 +27,9 @@ const ogImage = absoluteUrl(article.image ?? site.defaultOgImage);
 const mentionedProducts = (
   await Promise.all(article.relatedProducts.map((slug) => getProductBySlug(slug)))
 ).filter((product) => product !== undefined);
+const mentionsWaterProducts = mentionedProducts.some((product) =>
+  product.category.startsWith('Food, Beverages & Tobacco'),
+);
 const articleSchema = {
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
@@ -64,7 +68,11 @@ const breadcrumbSchema = {
   ogType="article"
   {ogImage}
   ogImageAlt={article.title}
-  schema={[articleSchema, breadcrumbSchema]}
+  schema={[
+    ...(mentionsWaterProducts ? [ibiruBusiness] : []),
+    articleSchema,
+    breadcrumbSchema,
+  ]}
 >
   <article class="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
     <nav aria-label="Breadcrumb" class="mb-8">

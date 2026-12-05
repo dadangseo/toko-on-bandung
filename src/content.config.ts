@@ -67,6 +67,7 @@ const pages = defineCollection({
   schema: z.object({
     title: z.string(),
     isLandingPage: z.boolean().optional().default(false),
+    landingType: z.enum(['product', 'service']).optional().default('service'),
     landingWhatsapp: z.string().optional().default(''),
 
     // 👇 TAMBAHAN BARU: BRANDING HEADER LANDING PAGE
