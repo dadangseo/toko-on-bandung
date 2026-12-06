@@ -24,18 +24,7 @@ const itemListSchema = {
     '@type': 'ListItem',
     position: index + 1,
     url: absoluteUrl(`/product/${product.slug}`),
-    item: {
-      '@type': 'Product',
-      name: product.name,
-      image: absoluteUrl(product.image),
-      offers: {
-        '@type': 'Offer',
-        price: product.minPrice,
-        priceCurrency: 'IDR',
-        availability: 'https://schema.org/InStock',
-        url: absoluteUrl(`/product/${product.slug}`),
-      },
-    },
+    item: { '@id': `${absoluteUrl(`/product/${product.slug}`)}#product` },
   })),
 };
 const breadcrumbSchema = {

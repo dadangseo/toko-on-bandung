@@ -6,9 +6,10 @@ interface Props {
   title: string;
   description: string;
   pageSchemas?: Record<string, unknown> | Record<string, unknown>[];
+  schemaMode?: 'default' | 'website-only';
 }
 
-const { currentUrl, title, description, pageSchemas } = Astro.props;
+const { currentUrl, title, description, pageSchemas, schemaMode = 'default' } = Astro.props;
 const schemas = pageSchemas
   ? (Array.isArray(pageSchemas) ? pageSchemas : [pageSchemas])
   : [];
@@ -20,64 +21,61 @@ const organizationId = `${site.url}/#organization`;
 const websiteId = `${site.url}/#website`;
 const logoUrl = resolveImageUrl(site.logo);
 
+const organizationSchema = {
+  '@type': 'Organization',
+  '@id': organizationId,
+  name: site.name,
+  url: site.url,
+  logo: {
+    '@type': 'ImageObject',
+    url: logoUrl,
+    width: 512,
+    height: 512,
+  },
+  image: logoUrl,
+  description: site.description,
+  areaServed: [
+    { '@type': 'City', name: site.address.locality },
+    { '@type': 'Country', name: 'Indonesia' },
+  ],
+  contactPoint: {
+    '@type': 'ContactPoint',
+    contactType: 'sales',
+    telephone: site.contact.telephone,
+    areaServed: 'ID',
+    availableLanguage: ['id'],
+  },
+};
+const websiteSchema = {
+  '@type': 'WebSite',
+  '@id': websiteId,
+  url: site.url,
+  name: site.name,
+  description: site.description,
+  publisher: { '@id': organizationId },
+  inLanguage: site.locale,
+};
+const schemaNodes =
+  schemaMode === 'website-only'
+    ? [websiteSchema]
+    : [
+        organizationSchema,
+        websiteSchema,
+        {
+          '@type': 'WebPage',
+          '@id': `${currentUrl}#webpage`,
+          url: currentUrl,
+          name: title,
+          description,
+          isPartOf: { '@id': websiteId },
+          about: { '@id': organizationId },
+          inLanguage: site.locale,
+        },
+        ...pageNodes,
+      ];
 const schemaGraph = {
   '@context': 'https://schema.org',
-  '@graph': [
-    {
-      '@type': 'Organization',
-      '@id': organizationId,
-      name: site.name,
-      url: site.url,
-      logo: {
-        '@type': 'ImageObject',
-        url: logoUrl,
-        width: 512,
-        height: 512,
-      },
-      image: logoUrl,
-      description: site.description,
-      areaServed: [
-        { '@type': 'City', name: site.address.locality },
-        { '@type': 'Country', name: 'Indonesia' },
-      ],
-      contactPoint: {
-        '@type': 'ContactPoint',
-        contactType: 'sales',
-        telephone: site.contact.telephone,
-        areaServed: 'ID',
-        availableLanguage: ['id'],
-      },
-      hasOfferCatalog: { '@id': `${site.url}/#koleksi` },
-    },
-    {
-      '@type': 'WebSite',
-      '@id': websiteId,
-      url: site.url,
-      name: site.name,
-      description: site.description,
-      publisher: { '@id': organizationId },
-      inLanguage: site.locale,
-      potentialAction: {
-        '@type': 'SearchAction',
-        target: {
-          '@type': 'EntryPoint',
-          urlTemplate: `${site.url}/search?q={search_term_string}`,
-        },
-        'query-input': 'required name=search_term_string',
-      },
-    },
-    {
-      '@type': 'WebPage',
-      '@id': `${currentUrl}#webpage`,
-      url: currentUrl,
-      name: title,
-      description,
-      isPartOf: { '@id': websiteId },
-      about: { '@id': organizationId },
-      inLanguage: site.locale,
-    },
-    ...pageNodes,
-  ],
+  '@graph': schemaNodes,
 };
 ---
 

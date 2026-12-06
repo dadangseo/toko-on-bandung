@@ -31,41 +31,15 @@ const heroVariantSrcset = (src: string, format: 'avif' | 'webp') =>
     .map((width) => `${src.replace(/\.[^./?#]+$/, `-${width}.${format}`)} ${width}w`)
     .join(', ');
 
-const itemListSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'OfferCatalog',
-  '@id': `${absoluteUrl('/')}#koleksi`,
-  name: `Koleksi Produk ${site.name}`,
-  numberOfItems: products.length,
-  itemListElement: products.map((product, index) => ({
-    '@type': 'ListItem',
-    position: index + 1,
-    url: absoluteUrl(`/product/${product.slug}`),
-    item: {
-      '@type': 'Product',
-      '@id': `${absoluteUrl(`/product/${product.slug}`)}#product`,
-      name: product.name,
-      image: absoluteUrl(product.image),
-      offers: {
-        '@type': 'Offer',
-        price: product.minPrice,
-        priceCurrency: 'IDR',
-        availability: 'https://schema.org/InStock',
-        url: absoluteUrl(`/product/${product.slug}`),
-      },
-    },
-  })),
-};
-const breadcrumbSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'BreadcrumbList',
-  itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Home', item: absoluteUrl('/') },
-  ],
-};
 ---
 
-<MainLayout {title} {description} {keywords} canonicalUrl={absoluteUrl('/')} schema={[itemListSchema, breadcrumbSchema]}>
+<MainLayout
+  {title}
+  {description}
+  {keywords}
+  canonicalUrl={absoluteUrl('/')}
+  schemaMode="website-only"
+>
   {products.length > 0 && (
     <Fragment slot="head">
       <link rel="preload" as="image" href="/images/hero-background.svg" fetchpriority="high" />

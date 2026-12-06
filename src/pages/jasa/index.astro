@@ -23,25 +23,7 @@ const serviceListSchema = {
     '@type': 'ListItem',
     position: index + 1,
     url: absoluteUrl(`/jasa/${service.id}`),
-    item: {
-      '@type': 'Service',
-      name: service.data.title,
-      serviceType: service.data.serviceType,
-      description: service.data.description,
-      url: absoluteUrl(`/jasa/${service.id}`),
-      provider: { '@type': 'Organization', '@id': `${site.url}/#organization` },
-      areaServed: [
-        { '@type': 'City', name: site.address.locality },
-        { '@type': 'Country', name: 'Indonesia' },
-      ],
-      offers: {
-        '@type': 'Offer',
-        price: service.data.price,
-        priceCurrency: 'IDR',
-        availability: 'https://schema.org/InStock',
-        url: absoluteUrl(`/jasa/${service.id}`),
-      },
-    },
+    item: { '@id': `${absoluteUrl(`/jasa/${service.id}`)}#service` },
   })),
 };
 const breadcrumbSchema = {

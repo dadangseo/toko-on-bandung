@@ -22,15 +22,7 @@ const blogSchema = {
   description,
   inLanguage: site.locale,
   publisher: { '@id': `${site.url}/#organization` },
-  blogPost: posts.map((post) => ({
-    '@type': 'BlogPosting',
-    '@id': `${absoluteUrl(`/blog/${post.id}`)}#article`,
-    headline: post.data.title,
-    description: post.data.description,
-    url: absoluteUrl(`/blog/${post.id}`),
-    image: absoluteUrl(post.data.image ?? site.defaultOgImage),
-    author: { '@type': 'Person', name: site.author.name, url: absoluteUrl(site.author.url) },
-  })),
+  blogPost: posts.map((post) => ({ '@id': `${absoluteUrl(`/blog/${post.id}`)}#article` })),
 };
 const breadcrumbSchema = {
   '@context': 'https://schema.org',
