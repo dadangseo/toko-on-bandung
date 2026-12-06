@@ -6,7 +6,7 @@ interface Props {
   title: string;
   description: string;
   pageSchemas?: Record<string, unknown> | Record<string, unknown>[];
-  schemaMode?: 'default' | 'website-only';
+  schemaMode?: 'default' | 'website-only' | 'page-only';
 }
 
 const { currentUrl, title, description, pageSchemas, schemaMode = 'default' } = Astro.props;
@@ -56,7 +56,9 @@ const websiteSchema = {
   inLanguage: site.locale,
 };
 const schemaNodes =
-  schemaMode === 'website-only'
+  schemaMode === 'page-only'
+    ? pageNodes
+    : schemaMode === 'website-only'
     ? [websiteSchema]
     : [
         organizationSchema,

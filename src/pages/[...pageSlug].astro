@@ -127,7 +127,6 @@ const landingSchemas = item.isLandingPage
           );
         }
       }
-      const providerId = business?.['@id'] ?? `${canonicalUrl}#provider`;
       const contactPoint = {
         '@type': 'ContactPoint',
         contactType: 'sales',
@@ -145,11 +144,11 @@ const landingSchemas = item.isLandingPage
             ...(item.brandLogo ? { logo: absoluteUrl(item.brandLogo) } : {}),
             contactPoint,
           }
-        : customBusiness
+        : customBusiness && customBusiness.type !== 'Organization'
         ? {
             '@context': 'https://schema.org',
             '@type': customBusiness.type,
-            '@id': providerId,
+            '@id': `${canonicalUrl}#business`,
             name: customBusiness.name || brandName,
             ...(customBusiness.alternateName
               ? { alternateName: customBusiness.alternateName }
@@ -163,46 +162,18 @@ const landingSchemas = item.isLandingPage
               ? { priceRange: customBusiness.priceRange }
               : {}),
             telephone: customBusiness.telephone || `+${whatsappNumber}`,
-            ...(customBusiness.type !== 'Organization'
-              ? { address: { '@type': 'PostalAddress', ...customBusiness.address } }
-              : {}),
+            address: { '@type': 'PostalAddress', ...customBusiness.address },
             contactPoint,
           }
-        : {
-            '@context': 'https://schema.org',
-            '@type': 'Organization',
-            '@id': providerId,
-            name: brandName,
-            url: canonicalUrl,
-            ...(item.brandLogo ? { logo: absoluteUrl(item.brandLogo) } : {}),
-            ...(item.seo?.openGraphImage
-              ? { image: absoluteUrl(item.seo.openGraphImage) }
-              : {}),
-            contactPoint,
-          };
-      const listingSchema = {
+        : undefined;
+      const webpageSchema = {
         '@context': 'https://schema.org',
-        '@type': 'ItemList',
-        '@id': `${canonicalUrl}#daftar`,
+        '@type': 'WebPage',
+        '@id': `${canonicalUrl}#webpage`,
+        url: canonicalUrl,
         name: item.title,
-        numberOfItems: waterServices.length,
-        itemListElement: waterServices.map((service, index) => ({
-          '@type': 'ListItem',
-          position: index + 1,
-          item: {
-            '@type': item.landingType === 'product' ? 'Thing' : 'Service',
-            name: service.title,
-            description: service.description,
-            ...(service.image ? { image: absoluteUrl(service.image) } : {}),
-            ...(item.landingType === 'service'
-              ? {
-                  provider: { '@id': providerId },
-                  areaServed: { '@type': 'City', name: site.address.locality },
-                }
-              : {}),
-          },
-        })),
-        mainEntityOfPage: { '@id': `${canonicalUrl}#webpage` },
+        description,
+        inLanguage: site.locale,
       };
       const breadcrumbSchema = {
         '@context': 'https://schema.org',
@@ -213,7 +184,7 @@ const landingSchemas = item.isLandingPage
         ],
       };
 
-      return [providerSchema, listingSchema, breadcrumbSchema];
+      return [webpageSchema, ...(providerSchema ? [providerSchema] : []), breadcrumbSchema];
     })()
   : undefined;
 ---
@@ -224,6 +195,7 @@ const landingSchemas = item.isLandingPage
   {canonicalUrl} 
   {ogImage} 
   ogImageAlt={item.title}
+  schemaMode={item.isLandingPage ? 'page-only' : 'default'}
   schema={landingSchemas}
   showNavbar={!item.isLandingPage}
 >
