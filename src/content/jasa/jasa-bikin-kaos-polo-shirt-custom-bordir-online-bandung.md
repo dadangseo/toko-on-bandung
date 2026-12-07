@@ -69,7 +69,7 @@ Di SK Konveksi, spesifikasi tersebut dapat didiskusikan sebelum produksi agar pe
 
 ## Jasa Konveksi Polo Shirt Custom Bandung untuk Berbagai Kebutuhan
 
-SK Konveksi Est. SINCE 1999 melayani kebutuhan pembuatan polo shirt custom untuk berbagai jenis usaha, instansi, komunitas, dan kegiatan.
+SK Konveksi Est. SINCE 1999 melayani kebutuhan pembuatan [**kaos polo shirt custom di Bandung**](https://onlinebandung.com/kaos-polo-custom-bandung-jasa-konveksi-polo-shirt-bordir/) untuk berbagai jenis usaha, instansi, komunitas, dan kegiatan.
 
 Berikut beberapa kebutuhan yang dapat direncanakan melalui layanan konveksi.
 
