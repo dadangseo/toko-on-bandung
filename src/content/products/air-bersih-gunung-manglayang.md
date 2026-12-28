@@ -12,6 +12,12 @@ reviews:
     body: >-
       Beli Air Bersih Gunung Manglayang di iBiru sangat puas pelayanan bagus
       recommended pokoknya
+  - author: Teh eti
+    rating: 5
+    date: '2026-12-29'
+    body: >-
+      Beli air bersih gunung manglayang dari iBiru bagus pengiriman cepat
+      layanan baik.
 category: Food, Beverages & Tobacco > Beverages
 image: /images/products/air-bersih-gunung-manglayang/image.avif
 gallery:
