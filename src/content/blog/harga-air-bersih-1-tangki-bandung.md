@@ -69,7 +69,7 @@ Periksa kapasitas dan kondisi penampungan sebelum mobil datang. Pastikan titik p
 
 ## Jual Air Bersih Online Bandung dengan Pengiriman ke Alamat Tujuan
 
-Membeli air dalam jumlah besar akan lebih praktis ketika pelanggan dapat melakukan pemesanan tanpa harus mengambil air sendiri. iBiru menyediakan layanan [**jual air bersih online Bandung**](https://onlinebandung.com/pesan-air-bersih-tangki-bandung/) dengan sistem pemesanan melalui admin dan pengantaran menggunakan mobil tangki ke alamat yang telah disepakati.
+Membeli air dalam jumlah besar akan lebih praktis ketika pelanggan dapat melakukan pemesanan tanpa harus mengambil air sendiri. iBiru menyediakan layanan [**jual air bersih online Bandung dari pegunungan manglayang**](https://onlinebandung.com/product/jual-air-bersih-bandung-dari-pegunungan-manglayang/) dengan sistem pemesanan melalui admin dan pengantaran menggunakan mobil tangki ke alamat yang telah disepakati.
 
 Sistem online membantu pelanggan menyampaikan kebutuhan dari awal, mulai dari lokasi, kapasitas, hingga waktu pengiriman yang diharapkan. Setelah detail diterima, pelanggan dapat meminta informasi harga dan ketersediaan layanan. Proses ini juga memberi kesempatan untuk menjelaskan keadaan lokasi sebelum pengiriman dilakukan.
 
@@ -125,4 +125,4 @@ Sebagai gambaran awal, harga untuk lokasi terdekat dari Kecamatan Cibiru berada 
 
 Untuk informasi layanan secara lebih lengkap, kunjungi juga halaman [Beli Air 1 Tangki Bandung](https://onlinebandung.com/jasa/beli-air-1-tangki-bandung/). Siapkan alamat, jumlah tangki, dan kapasitas penampungan sebelum menghubungi admin iBiru.
 
-**iBiru – Layanan jual air bersih per tangki sekitar 5.000 liter dengan pemesanan online dan pengiriman ke alamat tujuan.** Konfirmasikan harga dan jadwal terlebih dahulu agar pesanan sesuai dengan kebutuhan Anda.
+**iBiru – Layanan [jual air bersih Bandung per tangki](https://onlinebandung.com/product/jual-air-bersih-bandung-dari-pegunungan-manglayang/) sekitar 5000 liter dengan pemesanan online dan pengiriman ke alamat tujuan.** Konfirmasikan harga dan jadwal terlebih dahulu agar pesanan sesuai dengan kebutuhan Anda.
