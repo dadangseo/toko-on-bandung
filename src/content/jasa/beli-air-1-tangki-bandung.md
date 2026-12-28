@@ -144,3 +144,5 @@ Ketika membutuhkan pasokan air dalam jumlah besar, **iBiru menyediakan layanan [
 Untuk mendapatkan estimasi, kirimkan alamat lengkap, titik peta, jumlah tangki, dan keterangan akses kendaraan kepada admin. Harga terdekat dari Kecamatan Cibiru dapat dijadikan gambaran awal sekitar **Rp250.000 per tangki**, sedangkan harga pasti mengikuti alamat tujuan pengiriman. Konfirmasikan biaya akhir sebelum pesanan disetujui agar tidak terjadi perbedaan informasi.
 
 **iBiru – Layanan jual air bersih per tangki, pesan online, langsung antar ke alamat tujuan.** Hubungi admin iBiru untuk menanyakan ketersediaan layanan dan harga pengiriman sesuai lokasi Anda.
+
+Untuk melihat pilihan kapasitas lain dan informasi layanan jual air bersih, kunjungi halaman [jual air bersih Bandung dari Pegunungan Manglayang](https://onlinebandung.com/product/jual-air-bersih-bandung-dari-pegunungan-manglayang/). Harga tetap mengikuti kapasitas dan alamat pengiriman, jadi mintalah konfirmasi sebelum memesan.

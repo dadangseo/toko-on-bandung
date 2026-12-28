@@ -297,6 +297,12 @@ Anda dapat menyampaikan kebutuhan berulang kepada admin, misalnya volume per pen
 
 Jangan menganggap air tangki otomatis layak diminum. Untuk konsumsi, pastikan mutu air memenuhi persyaratan yang berlaku dan telah diverifikasi melalui pengujian serta pengolahan yang sesuai.
 
+## Panduan Terkait Air Bersih Bandung
+
+Setiap halaman berikut membahas kebutuhan yang berbeda. Pelajari [layanan air bersih Bandung 24 jam](https://onlinebandung.com/air-bersih-bandung-24-jam-ibiru/) untuk informasi pemesanan, [pemasok air bersih Bandung](https://onlinebandung.com/pemasok-air-bersih-bandung/) untuk mengenal layanan pemasok, atau [air bersih Pegunungan Manglayang](https://onlinebandung.com/product/air-bersih-pegunungan-manglayang/) untuk pilihan produk terkait.
+
+Untuk pertimbangan pembelian, baca panduan [beli air 1 tangki Bandung](https://onlinebandung.com/jasa/beli-air-1-tangki-bandung/) dan informasi [harga air bersih 1 tangki Bandung](https://onlinebandung.com/blog/harga-air-bersih-1-tangki-bandung/). Harga pada halaman tersebut merupakan informasi terkait; biaya pesanan Anda tetap perlu dikonfirmasi berdasarkan kapasitas dan alamat tujuan.
+
 ## Pesan Air Bersih Online Bandung dari iBiru Sekarang
 
 Ketika rumah, depot, tempat usaha, hotel, atau proyek membutuhkan tambahan pasokan, iBiru menyediakan layanan pemesanan air bersih online dengan pengiriman dari kawasan Pegunungan Manglayang, Cibiru Atas, Bandung Timur. Anda dapat menanyakan pilihan kapasitas sekitar **1000 liter, 2000 liter, 5000 liter, dan 6000 liter** sesuai kebutuhan dan ruang penampungan.

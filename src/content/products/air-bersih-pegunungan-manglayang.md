@@ -288,3 +288,5 @@ Air bersih yang berkualitas adalah investasi vital bagi kesehatan keluarga dan k
 Baik untuk mengisi ulang toren rumah tangga yang mendadak kering, menjaga stok air baku depot isi ulang galon tetap melimpah, menopang operasional tempat usaha, maupun mempercepat progres proyek konstruksi Anda, iBiru selalu siap menjadi mitra andalan Anda di seluruh penjuru Bandung Raya.
 
 **Butuh pasokan air bersih segera? Simpan nomor layanan iBiru sekarang juga dan rasakan kemudahan pesan antar [*air bersih pegunungan manglayang*](https://onlinebandung.com/product/air-bersih-pegunungan-manglayang/) langsung ke alamat Anda dalam hitungan jam!**
+
+Untuk membandingkan pilihan kapasitas dan informasi pemesanan lainnya, kunjungi halaman [jual air bersih Bandung dari Pegunungan Manglayang](https://onlinebandung.com/product/jual-air-bersih-bandung-dari-pegunungan-manglayang/). Konfirmasikan kapasitas dan ketersediaan pengiriman berdasarkan alamat tujuan.

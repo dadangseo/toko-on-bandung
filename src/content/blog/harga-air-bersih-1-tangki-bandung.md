@@ -69,7 +69,7 @@ Periksa kapasitas dan kondisi penampungan sebelum mobil datang. Pastikan titik p
 
 ## Jual Air Bersih Online Bandung dengan Pengiriman ke Alamat Tujuan
 
-Membeli air dalam jumlah besar akan lebih praktis ketika pelanggan dapat melakukan pemesanan tanpa harus mengambil air sendiri. iBiru menyediakan layanan [**jual air bersih online Bandung dari pegunungan manglayang**](https://onlinebandung.com/product/jual-air-bersih-bandung-dari-pegunungan-manglayang/) dengan sistem pemesanan melalui admin dan pengantaran menggunakan mobil tangki ke alamat yang telah disepakati.
+Membeli air dalam jumlah besar akan lebih praktis ketika pelanggan dapat melakukan pemesanan tanpa harus mengambil air sendiri. iBiru menyediakan layanan [**jual air bersih Bandung dari Pegunungan Manglayang**](https://onlinebandung.com/product/jual-air-bersih-bandung-dari-pegunungan-manglayang/) dengan sistem pemesanan melalui admin dan pengantaran menggunakan mobil tangki ke alamat yang telah disepakati.
 
 Sistem online membantu pelanggan menyampaikan kebutuhan dari awal, mulai dari lokasi, kapasitas, hingga waktu pengiriman yang diharapkan. Setelah detail diterima, pelanggan dapat meminta informasi harga dan ketersediaan layanan. Proses ini juga memberi kesempatan untuk menjelaskan keadaan lokasi sebelum pengiriman dilakukan.
 
