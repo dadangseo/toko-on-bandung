@@ -31,7 +31,7 @@ Sebagai layanan **jual air bersih [online Bandung](https://onlinebandung.com)**,
 
 ## Jual Air Tangki Bandung Kapasitas 5.000 Liter
 
-Memilih layanan air tangki perlu mempertimbangkan kapasitas, akses menuju lokasi, serta kecocokan air untuk kebutuhan penggunaannya. iBiru melayani pemesanan per tangki berkapasitas sekitar **5.000 liter**. Jumlah tersebut dapat membantu mengisi toren besar, bak penampungan, reservoir, atau penampungan lain yang sesuai dengan volume kiriman.
+Memilih layanan [***jual air bersih dari pegunungan manglayang***](https://onlinebandung.com/product/jual-air-bersih-bandung-dari-pegunungan-manglayang/) iBiru perlu mempertimbangkan kapasitas, akses menuju lokasi, serta kecocokan air untuk kebutuhan penggunaannya. iBiru melayani pemesanan per tangki berkapasitas sekitar **5.000 liter**. Jumlah tersebut dapat membantu mengisi toren besar, bak penampungan, reservoir, atau penampungan lain yang sesuai dengan volume kiriman.
 
 Sebelum memesan, periksa kapasitas penampungan agar air tidak meluap. Jika kapasitasnya kurang dari 5.000 liter, siapkan pengawasan saat pengisian. Beri tahu admin jika titik penampungan jauh dari tempat mobil tangki dapat berhenti.
 
