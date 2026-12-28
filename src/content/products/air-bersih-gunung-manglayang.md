@@ -83,7 +83,7 @@ Tangki sekitar **2.000 liter** dapat menjadi opsi menengah untuk rumah, tempat u
 
 Informasikan ukuran penampungan, perkiraan kebutuhan, dan akses menuju lokasi. Pastikan jalur pengisian telah disiapkan sebelum kendaraan tiba. Jika penampungan digunakan bersama sistem pompa atau instalasi tertentu, beri tahu petugas di lokasi agar proses pengisian dapat diawasi.
 
-### Jual Air Bersih 5000 Liter Bandung
+### [Jual Air Bersih 5000 Liter Bandung](https://onlinebandung.com/product/jual-air-bersih-bandung-dari-pegunungan-manglayang/)
 
 Kapasitas sekitar **5.000 liter** dapat dipertimbangkan untuk rumah dengan beberapa toren, tempat usaha, kebutuhan kebersihan, atau lokasi yang membutuhkan volume cukup besar. Sebelum memesan, pastikan penampungan memiliki ruang cukup dan tidak melampaui kapasitas aman.
 
@@ -153,7 +153,7 @@ Untuk kawasan permukiman, sebutkan apakah alamat berada di jalan utama, kompleks
 
 Pengiriman ke luar area terdekat Cibiru perlu dikonfirmasi terlebih dahulu. Jangan menggunakan estimasi harga area Cibiru sebagai tarif otomatis untuk seluruh Bandung. Admin perlu memeriksa alamat, kapasitas tangki yang tersedia, dan kemungkinan perjalanan sebelum dapat memberikan informasi yang lebih pasti.
 
-## Cara Pesan Air Bersih Tangki Pegunungan Manglayang
+## Cara [Pesan Air Bersih Tangki Pegunungan Manglayang](https://onlinebandung.com/product/jual-air-bersih-bandung-dari-pegunungan-manglayang/)
 
 Proses pemesanan dapat dimulai dengan menghubungi admin iBiru secara online. Agar pengecekan tidak berulang, siapkan data pesanan sejak awal.
 
