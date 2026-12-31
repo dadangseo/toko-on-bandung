@@ -6,8 +6,15 @@ weight: 3000
 rating: 4
 ratingCount: 1358
 sold: 1873
+reviews:
+  - author: Salwa
+    rating: 5
+    date: '2026-12-31'
+    body: >-
+      Barang sampai dengan baik. Jadi bagus obras manual pakai dinamo servo,
+      suaranya halus banget. Sangat bermanfaat
+category: Business & Industrial
 image: /images/products/dinamo-servo-mesin-obras/image.jpg
-category: 'Business & Industrial'
 gallery:
   - /images/products/dinamo-servo-mesin-obras/gallery/0.jpg
 sizes: []
@@ -17,6 +24,12 @@ description: >-
   dinamo modern yang hemat listrik hingga 70%, cepat, serta sangat halus tanpa
   bising!
 cod: false
+shippingMethods:
+  - J&T Express
+  - JNE Express
+  - INSTANT (Kota Bandung)
+  - CARGO
+  - SiCepat Ekspres
 ---
 Tingkatkan produktivitas jahitan Anda dengan [Dinamo **Servo Mesin Jahit** Obras](https://onlinebandung.com/product/dinamo-servo-mesin-obras/). Solusi dinamo modern yang hemat listrik hingga 70%, cepat, serta sangat halus tanpa bising!
 
